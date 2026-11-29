@@ -8,6 +8,12 @@
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function track(n) { try { if (window.umami) umami.track(n); } catch (e) {} }
+  // winter look preview (Desk d-winter): ?winter=on|snow|off is stored by the head snippet; others never load it
+  try {
+    if (localStorage.getItem("ts_winter") && document.currentScript) {
+      var ws = document.createElement("script"); ws.src = document.currentScript.src.replace(/thanks\.js.*$/, "winter.js"); document.head.appendChild(ws);
+    }
+  } catch (e) {}
   if (/[?&]expert=1/.test(location.search)) return;
   var now = Date.now(), last = +get("ts_vt") || 0, n = +get("ts_vn") || 0;
   if (!last || now - last > GAP) { n++; set("ts_vn", String(n)); }

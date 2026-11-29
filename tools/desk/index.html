@@ -141,7 +141,7 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
 
 <script>
 {
-const UPDATED="Sat 28 Nov 2026, 23:10";
+const UPDATED="Sun 29 Nov 2026, 12:40";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- NOW ---------- */
@@ -156,8 +156,6 @@ const WEEK=[["Tue 24","Spec guides live for Priest, Paladin, Mage · headers wai
 const DEC=[
  {id:"d-shockadin",t:"Short Shockadin guide",s:"Preview ready – hidden from Google",
   b:`<p>One page for the people who already come for Shockadin: the three Shockadin builds as point bars, <b>when to take what</b> (Seal of Command 20, Divine Strength 26, Holy Shock 46, Vengeance 51…), why a two-hander, the level-60 swap (hit or more damage, folded) and the best race. Every number comes from the live talent texts and our racial scores.</p><p>Try it: <a href="https://talentsmith.app/classes/paladin-shockadin-guide.html">talentsmith.app/classes/paladin-shockadin-guide.html</a></p><figure><img src="shots/shock-phone.webp" alt="Shockadin guide on phone" style="width:100%;max-width:390px;border-radius:10px"><figcaption>Phone</figcaption></figure><p><b>Approve</b> = Google can find it, it goes in the sitemap, and the Paladin page and the three Shockadin build pages link to it. <b>Change it</b> + a note = I rework it first.</p>`},
- {id:"d-headers",t:"Page headers on Builds, Class guides and Changes",s:"Your three pictures, mockups ready",
-  b:`<p>Your pictures cropped to a wide strip (all weapons whole), edges fading into the page, title sitting on the bottom edge. Class guides uses try 2, warmed up to match the other two.</p><figure><img src="shots/hdr-phone.webp" alt="Headers on phone" style="width:100%;border-radius:10px"><figcaption>Phone</figcaption></figure><figure><img src="shots/hdr-desktop.webp" alt="Headers on PC" style="width:100%;border-radius:10px"><figcaption>PC</figcaption></figure><p><b>Approve</b> = live on the three pages (about 35 KB each on phones). <b>Reject</b> or a note = I change it first.</p>`},
  {id:"d-vs-classic",t:"“Forever vs Classic talents” page",s:"On ice – your 23 Nov note: few people care about Classic now",ice:1,
   b:`<p>Class by class: 149 new talents, 135 moved or re-ranked, 114 Classic talents that are gone. Classic players coming back search for exactly this.</p><p>Try it: <a href="https://talentsmith.app/vs-classic.html">talentsmith.app/vs-classic.html</a></p><p><b>If approved</b> (after the test week): Google can find it, it goes in the sitemap, and the Changes page links to it.</p>`},
  {id:"d-talents-az",t:"“Every talent A–Z” search page",s:"On ice since 19 Nov",
@@ -169,6 +167,12 @@ const DEC=[
 /* ---------- PROMPTS ---------- */
 const TAIL="The edges fade smoothly to almost black (#0b0e15) on all sides.";
 const PR=[
+ {id:"header-classes-3",t:"Class guides header – try 3 (WoW style, not gritty)",f:"header-classes.png",where:"shots/hdr-phone.webp",
+  p:`A wide landscape image (3:2), not transparent, World of Warcraft style: bright, colourful, hand-painted like the game's own art, chunky stylised shapes, clean edges, warm and friendly. Not gritty, not realistic, not dark fantasy, no grime or scratches.
+
+Nine class weapons hang side by side in one straight row on a warm wooden wall, evenly spaced, all the same height, each shown whole from tip to end: a big two-handed sword, a gold paladin mace, a hunting bow, two crossed daggers, a mage staff with a glowing blue crystal, a shaman totem staff with feathers (no face), a priest staff with a white-gold orb, a warlock staff with a green-glowing horned skull, a druid staff of living wood with green leaves.
+
+Soft warm light from candles below, the weapons' colours clear and saturated. Keep all nine weapons in the middle band of the picture; the top and bottom quarter are only plain wall. The edges fade smoothly to almost black (#0b0e15) on all sides. No text, letters or logos.`},
  {id:"supporter-badge",t:"Supporter badge – 10 ideas on one sheet (clean style)",f:"supporter-badges.png",where:"shots/proto-picture.webp",
   p:`One sheet with 10 different small badge designs for “Talentsmith”, a fan site for World of Warcraft talent builds (a forge theme: anvil, hammer, sparks, talents).
 
@@ -204,7 +208,7 @@ const TD=[
 ];
 
 /* ---------- DONE ---------- */
-const DONE=[["27 Nov","Support ideas live: thank-you note on the 3rd visit (once); “Your name” button next to Save picture on build pages and in the Build complete bar – name and supporter badge go on saved pictures and videos. Test codes work only with ?preview=on"],["27 Nov","Build complete bar test: picture saves 6 → 46 in a week (17 from the bar); bar and small button both stay"],["24 Nov","Spec guides (version C) live on all 9 Priest, Paladin and Mage spec pages; spec pages list their own build first"],["24 Nov","New Talentsmith podium and stocks on the Changes page"],["23 Nov","Paladin, Mage and Priest: builds and racial scores after your review; Troll Beast Slaying and Dwarf Big Game Hunter 0 in PvP for all"],["23 Nov","Holy Priest guide previews A and B (hidden from Google)"],["23 Nov","Saved pictures and videos: class-colour glow + thin gold frame (option B, stronger for Warrior and Priest); tree names no longer overlap the points"],["23 Nov","Saved build pictures and videos: clean bottom – small talentsmith.app left, bigdforever.com right"],["20 Nov","Build complete bar in the calculator (test running)"],["20–21 Nov","Hotfixes 19 and 20 Nov put live by the night scan"],["19 Nov","Best race on every build page"],["19 Nov","Shorter page titles for Google"],["19 Nov","Lighter pages on phones (home 1004 → 811 KB)"],["19 Nov","Tidy-ups: phone tables, tap sizes, talent lists, footer, 3×3 class grid and more"],["19 Nov","New war horn, 3-step seal animation, compare-page banners and VS medallion"],["19 Nov","Race picker faction banners"],["19 Nov","Dark send-a-build window"]];
+const DONE=[["29 Nov","Builds and Changes page headers live (Class guides header waits for a less gritty version)"],["27 Nov","Support ideas live: thank-you note on the 3rd visit (once); “Your name” button next to Save picture on build pages and in the Build complete bar – name and supporter badge go on saved pictures and videos. Test codes work only with ?preview=on"],["27 Nov","Build complete bar test: picture saves 6 → 46 in a week (17 from the bar); bar and small button both stay"],["24 Nov","Spec guides (version C) live on all 9 Priest, Paladin and Mage spec pages; spec pages list their own build first"],["24 Nov","New Talentsmith podium and stocks on the Changes page"],["23 Nov","Paladin, Mage and Priest: builds and racial scores after your review; Troll Beast Slaying and Dwarf Big Game Hunter 0 in PvP for all"],["23 Nov","Holy Priest guide previews A and B (hidden from Google)"],["23 Nov","Saved pictures and videos: class-colour glow + thin gold frame (option B, stronger for Warrior and Priest); tree names no longer overlap the points"],["23 Nov","Saved build pictures and videos: clean bottom – small talentsmith.app left, bigdforever.com right"],["20 Nov","Build complete bar in the calculator (test running)"],["20–21 Nov","Hotfixes 19 and 20 Nov put live by the night scan"],["19 Nov","Best race on every build page"],["19 Nov","Shorter page titles for Google"],["19 Nov","Lighter pages on phones (home 1004 → 811 KB)"],["19 Nov","Tidy-ups: phone tables, tap sizes, talent lists, footer, 3×3 class grid and more"],["19 Nov","New war horn, 3-step seal animation, compare-page banners and VS medallion"],["19 Nov","Race picker faction banners"],["19 Nov","Dark send-a-build window"]];
 
 /* ---------- render ---------- */
 const $=id=>document.getElementById(id);

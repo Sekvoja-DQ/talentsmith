@@ -141,7 +141,7 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
 
 <script>
 {
-const UPDATED="Sun 29 Nov 2026, 12:40";
+const UPDATED="Sun 29 Nov 2026, 12:45";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- NOW ---------- */
@@ -154,7 +154,7 @@ const WEEK=[["Tue 24","Spec guides live for Priest, Paladin, Mage · headers wai
 
 /* ---------- DECIDE ---------- */
 const DEC=[
- {id:"d-shockadin",t:"Short Shockadin guide",s:"Preview ready – hidden from Google",
+ {id:"d-shockadin",t:"Short Shockadin guide",s:"On ice – your 29 Nov note: one guide means all of them, too much work",ice:1,
   b:`<p>One page for the people who already come for Shockadin: the three Shockadin builds as point bars, <b>when to take what</b> (Seal of Command 20, Divine Strength 26, Holy Shock 46, Vengeance 51…), why a two-hander, the level-60 swap (hit or more damage, folded) and the best race. Every number comes from the live talent texts and our racial scores.</p><p>Try it: <a href="https://talentsmith.app/classes/paladin-shockadin-guide.html">talentsmith.app/classes/paladin-shockadin-guide.html</a></p><figure><img src="shots/shock-phone.webp" alt="Shockadin guide on phone" style="width:100%;max-width:390px;border-radius:10px"><figcaption>Phone</figcaption></figure><p><b>Approve</b> = Google can find it, it goes in the sitemap, and the Paladin page and the three Shockadin build pages link to it. <b>Change it</b> + a note = I rework it first.</p>`},
  {id:"d-vs-classic",t:"“Forever vs Classic talents” page",s:"On ice – your 23 Nov note: few people care about Classic now",ice:1,
   b:`<p>Class by class: 149 new talents, 135 moved or re-ranked, 114 Classic talents that are gone. Classic players coming back search for exactly this.</p><p>Try it: <a href="https://talentsmith.app/vs-classic.html">talentsmith.app/vs-classic.html</a></p><p><b>If approved</b> (after the test week): Google can find it, it goes in the sitemap, and the Changes page links to it.</p>`},
@@ -203,7 +203,6 @@ const DL=[{t:"Talentsmith share card",s:"For Reddit, Discord or forum posts",img
 const TD=[
  {who:"You",g:2,t:"Review the other six classes",s:"Warrior, Shaman, Hunter, Warlock, Druid, Rogue",b:"Same as Paladin, Mage and Priest: talents and racial scores, one class at a time. Say “<class> finished” and I put it live."},
  {who:"Claude",g:2,t:"Spec guides for the other six classes",s:"After each class review",b:"Priest, Paladin and Mage have the new guide. Each other class gets it once you say it is finished."},
- {who:"Claude",g:3,t:"Short Shockadin guide",s:"Preview ready – see Decide",b:"Five Shockadin pages are in the top 15. A short guide – when to take what, which weapon, which race – for the people who already come for it."},
  {who:"Claude",g:4,t:"Check whether Google finds the spec pages",s:"Around 8 Dec",b:"The 27 spec pages had almost no visits so far. Check again once Google has had time."}
 ];
 

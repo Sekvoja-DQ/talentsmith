@@ -49,12 +49,20 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .you{margin-top:44px;padding-top:28px;border-top:1px solid var(--edge)}
 .you h2{font-size:clamp(22px,4.6vw,28px)}
 .empty{color:var(--muted);margin:12px 0 0}
-ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-ol li{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--plate);border:1px solid var(--edge);border-radius:10px;font-size:18px}
+ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ol li{position:relative;display:flex;align-items:center;gap:8px;padding:6px 4px 6px 0;background:var(--plate);border:1px solid var(--edge);border-radius:10px;font-size:18px;touch-action:auto}
 ol li i{font-style:normal;color:var(--gold-soft);font-weight:700;min-width:22px}
-ol li img{width:30px;height:30px;border-radius:5px}
-ol li span{flex:1}
-ol li button{background:none;border:0;color:var(--muted);font-size:22px;line-height:1;padding:2px 6px}
+ol li img{width:30px;height:30px;border-radius:5px;flex:none}
+ol li span{flex:1;min-width:0;line-height:1.15;overflow-wrap:anywhere}
+ol li button{flex:none;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;width:32px;height:34px;padding:0;border-radius:7px}
+ol li button:hover{color:var(--gold-soft);background:var(--deep)}
+ol li button:disabled{opacity:.25;pointer-events:none}
+ol li .mv{font-size:14px;width:34px;height:22px;border-radius:5px}
+ol li .ud{flex:none;display:flex;flex-direction:column;gap:2px}
+ol li .h{flex:none;display:flex;align-items:center;justify-content:center;width:34px;align-self:stretch;margin:-6px -4px -6px 0;color:var(--muted);font-size:22px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+ol li.drag{z-index:2;border-color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.5);background:color-mix(in srgb,var(--gold) 10%,var(--plate))}
+ol li.drag .h{cursor:grabbing;color:var(--gold-soft)}
+ol.dragging li:not(.drag){transition:transform .12s}
 .times{margin:14px 0 0;display:grid;gap:6px}
 .times div{display:flex;justify-content:space-between;gap:12px;font-size:18px}
 .times em{font-style:normal;color:var(--gold-soft);font-weight:700}
@@ -65,7 +73,8 @@ ol li button{background:none;border:0;color:var(--muted);font-size:22px;line-hei
 .msg{text-align:center;color:var(--muted);margin:12px 0 0;min-height:1.4em}
 .done .msg{color:var(--gold-soft);font-weight:700;font-size:18px;margin:0 0 -10px;padding-top:18px}
 .done .cls button,.done .specs button,.done .seg button,.done .reset,.done ol li button{pointer-events:none}
-.done .reset,.done ol li button{visibility:hidden}
+.done .reset,.done ol li button,.done ol li .h{visibility:hidden}
+@media(max-width:420px){ol li{font-size:17px}}
 @media(min-width:700px){.cls{gap:14px}.cls button{font-size:19px;padding:22px 6px 18px}.cls img{width:54px;height:54px}}
 </style>
 </head><body>
@@ -115,7 +124,7 @@ function draw(){
  if(open&&!st.sent){var c=cl(open);sp.classList.add("open");$("sp-h").textContent="Which "+c[1]+" spec?";$("sp").innerHTML=c[3].map(function(s){var used=st.pick.some(function(p){return p[0]===c[0]&&p[1]===s});return '<button type="button" data-s="'+esc(s)+'"'+(used?" disabled":"")+'><img src="'+sic(c[0],s)+'" alt="">'+esc(s)+'</button>'}).join("")}else sp.classList.remove("open");
  $("raids").innerHTML=R.map(function(r){return '<div class="raid"><b>'+r[1]+' <span>· '+r[2]+'</span></b><div class="seg">'+T.map(function(t){return '<button type="button" data-r="'+r[0]+'" data-t="'+t+'" class="'+(st.t[r[0]]===t?"on":"")+'">'+t+'</button>'}).join("")+'</div></div>'}).join("");
  $("e1").style.display=st.pick.length?"none":"";
- $("list").innerHTML=st.pick.map(function(p,i){var c=cl(p[0]);return '<li><i>'+(i+1)+'.</i><img src="'+sic(c[0],p[1])+'" alt=""><span>'+esc(p[1])+' '+c[1]+'</span><button type="button" data-x="'+i+'" aria-label="Remove">×</button></li>'}).join("");
+ var nP=st.pick.length;$("list").innerHTML=st.pick.map(function(p,i){var c=cl(p[0]);return '<li data-i="'+i+'"><span class="h" aria-hidden="true">⠿</span><i>'+(i+1)+'.</i><img src="'+sic(c[0],p[1])+'" alt=""><span>'+esc(p[1])+' '+c[1]+'</span><span class="ud"><button type="button" class="mv" data-u="'+i+'" aria-label="Move up"'+(i?'':' disabled')+'>▲</button><button type="button" class="mv" data-d="'+i+'" aria-label="Move down"'+(i<nP-1?'':' disabled')+'>▼</button></span><button type="button" data-x="'+i+'" aria-label="Remove">×</button></li>'}).join("");
  $("times").innerHTML=R.filter(function(r){return st.t[r[0]]}).map(function(r){return '<div><span>'+r[1]+' ('+r[2]+')</span><em>'+st.t[r[0]]+'</em></div>'}).join("");
  var ok=st.pick.length>0&&R.every(function(r){return st.t[r[0]]});
  var b=$("send");b.disabled=!st.sent&&!ok;b.textContent=st.sent?"See current results":"Send my vote";$("chg").hidden=!st.sent;
@@ -124,7 +133,25 @@ function draw(){
 $("cls").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;open=open===b.dataset.k?null:b.dataset.k;draw();if(open)$("specs").scrollIntoView({block:"nearest",behavior:"smooth"})});
 $("sp").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;st.pick.push([open,b.dataset.s]);open=null;save();draw()});
 $("raids").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.t[b.dataset.r]=b.dataset.t;save();draw()});
-$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.pick.splice(+b.dataset.x,1);save();draw()});
+function mv(a,b){if(b<0||b>=st.pick.length)return;var x=st.pick.splice(a,1)[0];st.pick.splice(b,0,x);save();draw()}
+$("list").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.u!=null){var i=+b.dataset.u;mv(i,i-1);var t=$("list").children[i-1];t&&t.querySelector(i-1?"[data-u]":"[data-d]").focus();return}
+ if(b.dataset.d!=null){var j=+b.dataset.d;mv(j,j+1);var u=$("list").children[j+1];u&&u.querySelector(j+1<st.pick.length-1?"[data-d]":"[data-u]").focus();return}
+ st.pick.splice(+b.dataset.x,1);save();draw()});
+/* drag to reorder: pointer events on the ⠿ handle only, so the page still scrolls normally (works on touch) */
+(function(){var L=$("list"),dr=null;
+ function num(){Array.prototype.forEach.call(L.children,function(li,k){li.querySelector("i").textContent=(k+1)+"."})}
+ function step(){if(!dr)return;var vy=dr.y,ed=70,sp=0;if(vy<ed)sp=-Math.ceil((ed-vy)/6);else if(vy>innerHeight-ed)sp=Math.ceil((vy-innerHeight+ed)/6);if(sp)scrollBy(0,sp);
+  var el=dr.el,dy=vy+scrollY-dr.y0;
+  var nx=el.nextElementSibling,pv=el.previousElementSibling,g=8;
+  if(nx&&dy>nx.offsetHeight/2+g/2){L.insertBefore(nx,el);dr.y0+=nx.offsetHeight+g;dy=vy+scrollY-dr.y0;num()}
+  else if(pv&&dy<-(pv.offsetHeight/2+g/2)){L.insertBefore(pv,el.nextSibling);dr.y0-=pv.offsetHeight+g;dy=vy+scrollY-dr.y0;num()}
+  el.style.transform="translateY("+dy+"px)";dr.raf=requestAnimationFrame(step)}
+ L.addEventListener("pointerdown",function(e){var h=e.target.closest(".h");if(!h||st.sent||e.button>0)return;e.preventDefault();var el=h.closest("li");
+  dr={el:el,id:e.pointerId,y:e.clientY,y0:e.clientY+scrollY};try{h.setPointerCapture(e.pointerId)}catch(x){}el.classList.add("drag");L.classList.add("dragging");dr.raf=requestAnimationFrame(step)});
+ L.addEventListener("pointermove",function(e){if(dr&&e.pointerId===dr.id){dr.y=e.clientY;e.preventDefault()}});
+ function end(e){if(!dr||(e&&e.pointerId!==dr.id))return;cancelAnimationFrame(dr.raf);var order=Array.prototype.map.call(L.children,function(li){return st.pick[+li.dataset.i]});dr.el.style.transform="";dr=null;L.classList.remove("dragging");st.pick=order;save();draw()}
+ L.addEventListener("pointerup",end);L.addEventListener("pointercancel",end);L.addEventListener("lostpointercapture",end)})();
 $("r1").addEventListener("click",function(){st.pick=[];open=null;save();draw()});
 $("r2").addEventListener("click",function(){st.t={};save();draw()});
 $("send").addEventListener("click",function(){

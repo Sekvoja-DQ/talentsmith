@@ -582,14 +582,6 @@ ${R0?`<h2 style="margin-top:24px">Best race</h2><div class="sg-rw"><div class="c
 <h2 style="margin-top:24px">Shockadin FAQ</h2>${faq.map(([q,a])=>`<details class="sg-fold"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`;
  fs.writeFileSync(R+'classes/paladin-shockadin-guide.html',page(true,'Shockadin Guide – Builds, Holy Shock & Best Race | WoW Forever','WoW Forever Shockadin guide: three two-hander Holy Shock builds, when each key talent lands while leveling, why a two-hander, and the best race.',body,'classes/paladin-shockadin-guide.html',null,true));}
-// ---- /vote/ raid week one poll (Dec 1): Tally form 4axXkA embedded so voters stay on talentsmith.app. Hidden: noindex, not linked, not in the sitemap
-{fs.mkdirSync(R+'vote',{recursive:true});
- const body=`<style>.vote-f{margin:6px -2px 0;min-height:520px}.vote-f iframe{display:block;border:0;width:100%}</style>
-<h1>Raid week one – your prediction</h1>
-<div class="vote-f"><iframe data-tally-src="https://tally.so/embed/4axXkA?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="560" title="Raid week one – your prediction"></iframe></div>
-<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s)}
-addEventListener('message',function(e){try{if(e.origin==='https://tally.so'&&String(e.data).indexOf('Tally.FormSubmitted')>-1&&window.umami)umami.track('raid-poll-vote')}catch(x){}});</script>`;
- fs.writeFileSync(R+'vote/index.html',page(true,'Raid week one – your prediction | Talentsmith','WoW Forever raid week one: which class tops damage, and how fast Barrow Deeps, Hyjal and Onyxia fall. Vote in 20 seconds.',body,'vote/',null,true));}
 fs.writeFileSync(R+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(R+'robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 console.log('pages',urls.length);

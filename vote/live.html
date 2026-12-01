@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Raid poll – live</title>
+<meta name="theme-color" content="#0b0e15">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--night:#0b0e15;--deep:#11151f;--plate:#171c28;--edge:#2c3242;--ink:#ede4d3;--muted:#a39886;--gold:#e9b44c;--gold-soft:#f6d68e;--up:#7fd18b;--down:#e07a6a;--f-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-display:"Cinzel","Trajan Pro",Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1a2030 0%,var(--night) 60%) no-repeat,var(--night);color:var(--ink);font:17px/1.4 var(--f-body)}
+main{max-width:1100px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+h2{font-family:var(--f-display);color:var(--gold-soft);font-weight:700;font-size:22px;margin:0 0 10px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-size:52px;font-weight:800;color:var(--gold-soft);line-height:1}
+.big small{font-family:var(--f-body);font-size:20px;color:var(--muted);font-weight:500;margin-left:6px}
+.new{font-weight:700;font-size:20px;color:var(--up)}
+.st{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(127,209,139,.6);animation:p 2s infinite}
+.dot.off{background:var(--down);animation:none}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(127,209,139,0)}100%{box-shadow:0 0 0 0 rgba(127,209,139,0)}}
+.grid{display:grid;gap:26px;margin-top:22px}
+@media(min-width:900px){.grid{grid-template-columns:1.3fr 1fr;align-items:start}}
+table{width:100%;border-collapse:collapse}
+th{font-size:15px;color:var(--muted);font-weight:700;text-align:right;padding:0 8px 6px}
+th:nth-child(-n+2){text-align:left}
+td{padding:0 6px;height:40px;border-top:1px solid var(--edge);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{color:var(--gold-soft);font-weight:700;width:34px;text-align:center}
+td.n{text-align:left;font-weight:700;line-height:1.15;padding-top:6px;padding-bottom:6px}
+td.n img{width:24px;height:24px;border-radius:4px;float:left;margin:-3px 8px 0 0}
+td.p{font-weight:700;color:var(--gold-soft);position:relative;width:74px}
+td.p b{position:absolute;left:0;top:8px;bottom:8px;border-radius:3px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+td.p span{position:relative}
+.mv{font-size:15px;font-weight:700;width:36px;padding:0 2px!important}
+.mv.u{color:var(--up)}.mv.d{color:var(--down)}
+tr.flash td{animation:f 2.5s}
+@keyframes f{0%{background:rgba(233,180,76,.25)}100%{background:transparent}}
+.raid{margin-bottom:14px}
+.raid b{display:block;margin-bottom:6px}
+.raid b span{color:var(--muted);font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--plate)}
+.seg div{padding:8px 2px;text-align:center}
+.seg div+div{border-left:1px solid var(--edge)}
+.seg small{display:block;font-size:15px;color:var(--muted);font-weight:700}
+.seg strong{display:block;font-size:19px;color:var(--gold-soft)}
+.seg em{font-style:normal;color:var(--muted);font-size:15px}
+.seg div.on{background:var(--gold)}.seg div.on *{color:#1a1207}
+.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.log li{padding:7px 0;border-top:1px solid var(--edge);color:var(--muted)}
+.log li b{color:var(--ink)}
+.hint{color:var(--muted);margin:0}
+</style>
+</head><body>
+<main>
+<div class="top">
+ <div class="big" id="n">–<small>votes</small></div>
+ <div class="new" id="new"></div>
+ <div class="st"><span class="dot" id="dot"></span><span id="ago">connecting…</span></div>
+</div>
+<div class="grid">
+ <section>
+  <h2>DPS ranking</h2>
+  <table><thead><tr><th>#</th><th>Spec</th><th>Share</th><th>#1</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ </section>
+ <section>
+  <h2>First full clear</h2>
+  <div id="raids"></div>
+  <h2 style="margin-top:22px">Since you opened this</h2>
+  <ul class="log" id="log"><li>Watching for new votes…</li></ul>
+ </section>
+</div>
+</main>
+<script>
+(function(){
+var API="https://api.talentsmith.app",PTS=[14,12,10,8,6,5,4,3,2,1];
+var CC={Warrior:["warrior","#C69B6D"],Paladin:["paladin","#F48CBA"],Hunter:["hunter","#AAD372"],Rogue:["rogue","#FFF468"],Priest:["priest","#FFFFFF"],Shaman:["shaman","#0070DD"],Mage:["mage","#3FC7EB"],Warlock:["warlock","#8788EE"],Druid:["druid","#FF7C0A"]};
+var SI={"Holy (Smite)":"holy",Shockadin:"holy",Feral:"feral-combat"};
+var R=[["bd","Barrow Deeps","10"],["hy","Hyjal","20"],["on","Onyxia","40"]],T=["1–3 days","1 week","2 weeks","2+ weeks"];
+var n0=null,prevN=null,prevRank={},openRank=null,last=0;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(n){var k=n.lastIndexOf(" "),c=n.slice(k+1),s=n.slice(0,k),cc=CC[c]||["warrior","#e9b44c"];return{c:cc[1],icon:"../img/specs/"+cc[0]+"-"+(SI[s]||s.toLowerCase().replace(/[^a-z]+/g,"-"))+".webp"}}
+function hm(d){return d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+function render(j){
+ var n=j.n||0,pl=j.place||{},f=j.first||{},tot=0;
+ var L=Object.keys(pl).map(function(k){var p=0;pl[k].forEach(function(c,i){p+=c*(PTS[i]||1)});tot+=p;return{n:k,p:p,f:f[k]||0}});
+ L.sort(function(a,b){return b.p-a.p||b.f-a.f||(a.n<b.n?-1:1)});
+ var rank={};L.forEach(function(e,i){rank[e.n]=i+1});if(!openRank)openRank=rank;
+ if(n0===null)n0=n;
+ if(prevN!==null&&n!==prevN){var li=document.createElement("li"),d=n-prevN,moved=L.filter(function(e){return prevRank[e.n]&&prevRank[e.n]!==rank[e.n]}).slice(0,3).map(function(e){return e.n+" "+(prevRank[e.n]>rank[e.n]?"↑":"↓")+rank[e.n]}).join(", ");
+  li.innerHTML="<b>"+hm(new Date())+"</b> · "+(d>0?"+"+d:d)+" vote"+(Math.abs(d)===1?"":"s")+(moved?" · "+esc(moved):"");var lg=$("log");if(lg.firstChild&&lg.firstChild.textContent.indexOf("Watching")===0)lg.innerHTML="";lg.insertBefore(li,lg.firstChild)}
+ $("n").innerHTML=n+"<small>vote"+(n===1?"":"s")+"</small>";
+ var nw=n-n0;$("new").textContent=nw>0?"+"+nw+" since you opened this":"";
+ var mx=L.length?L[0].p:1;
+ $("rows").innerHTML=L.map(function(e,i){var p=parse(e.n),o=openRank[e.n],mv=o?o-(i+1):0,fl=prevRank[e.n]&&prevRank[e.n]!==i+1;
+  return '<tr class="'+(fl?"flash":"")+'"><td>'+(i+1)+'</td><td class="n"><img src="'+p.icon+'" alt="">'+esc(e.n)+'</td><td class="p" style="--c:'+p.c+'"><b style="width:'+(e.p/mx*100)+'%"></b><span>'+(tot?(e.p/tot*100).toFixed(1):"0.0")+'%</span></td><td>'+e.f+'</td><td class="mv '+(mv>0?"u":mv<0?"d":"")+'">'+(mv>0?"▲"+mv:mv<0?"▼"+(-mv):"")+'</td></tr>'}).join("")||'<tr><td colspan="5" style="text-align:left;color:var(--muted)">No votes yet.</td></tr>';
+ $("raids").innerHTML=R.map(function(x){var o=(j.raids||{})[x[0]]||{},sum=T.reduce(function(a,t){return a+(o[t]||0)},0),b=T.reduce(function(a,t){return (o[t]||0)>(o[a]||0)?t:a},T[0]);
+  return '<div class="raid"><b>'+x[1]+' <span>· '+x[2]+'</span></b><div class="seg">'+T.map(function(t){var c=o[t]||0;return '<div class="'+(t===b&&sum?"on":"")+'"><small>'+t+'</small><strong>'+(sum?Math.round(c/sum*100):0)+'%</strong><em>'+c+'</em></div>'}).join("")+'</div></div>'}).join("");
+ prevN=n;prevRank=rank;
+}
+function tick(){fetch(API+"/results?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){last=Date.now();$("dot").classList.remove("off");render(j)}).catch(function(){$("dot").classList.add("off")})}
+setInterval(function(){if(!last)return;var s=Math.round((Date.now()-last)/1000);$("ago").textContent=$("dot").classList.contains("off")?"offline – retrying":"updated "+(s<2?"just now":s+" s ago")},1000);
+tick();setInterval(function(){if(!document.hidden)tick()},10000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
+})();
+</script>
+</body></html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Raid week one – results</title>
+<meta name="theme-color" content="#0b0e15">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="514e18a2-39d1-4a61-b429-dae9f1b6f5bc"></script>
+<style>
+:root{--night:#0b0e15;--deep:#11151f;--plate:#171c28;--edge:#2c3242;--ink:#ede4d3;--muted:#a39886;--gold:#e9b44c;--gold-soft:#f6d68e;--f-body:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-display:"Cinzel","Trajan Pro",Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1a2030 0%,var(--night) 60%) no-repeat,var(--night);color:var(--ink);font:17px/1.45 var(--f-body)}
+main{max-width:760px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px calc(48px + env(safe-area-inset-bottom))}
+section+section{margin-top:44px}
+h1,h2{font-family:var(--f-display);color:var(--gold-soft);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,6.4vw,42px)}
+h2{font-size:clamp(24px,5.2vw,32px)}
+.how{color:var(--muted);font-size:17px;margin:10px 0 0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+ol li{display:grid;grid-template-columns:30px 32px 1fr auto;align-items:center;gap:4px 12px;padding:10px 14px;background:var(--plate);border:1px solid var(--edge);border-radius:10px}
+ol li i{font-style:normal;color:var(--gold-soft);font-weight:700;font-size:18px}
+ol li img{width:32px;height:32px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent)}
+ol li span{font-size:18px;font-weight:700;min-width:0}
+ol li em{font-style:normal;color:var(--muted);font-size:16px;text-align:right}
+ol li u{grid-column:3/5;display:block;height:6px;border-radius:3px;background:var(--deep);overflow:hidden;text-decoration:none}
+ol li u b{display:block;height:100%;border-radius:3px;background:var(--c)}
+ol li.top{border-color:color-mix(in srgb,var(--gold) 60%,var(--edge))}
+.more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px;background:none;border:1px dashed var(--edge);border-radius:10px;color:var(--gold-soft);font-size:17px;font-weight:700}
+.more:hover{border-color:var(--gold)}
+.raid+.raid{margin-top:20px}
+.raid b{display:block;font-size:18px;margin-bottom:8px}
+.raid b span{color:var(--muted);font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--plate)}
+.seg div{padding:10px 2px;text-align:center}
+.seg div+div{border-left:1px solid var(--edge)}
+.seg small{display:block;font-size:16px;font-weight:700}
+.seg strong{display:block;font-size:20px;color:var(--gold-soft)}
+.seg div.on{background:var(--gold);color:#1a1207}
+.seg div.on strong{color:#1a1207}
+.save{display:block;width:100%;margin-top:40px;padding:15px;border:0;border-radius:12px;background:var(--gold);color:#1a1207;font-size:19px;font-weight:700}
+.save:disabled{opacity:.5}
+.empty{color:var(--muted);margin:16px 0 0}
+</style>
+</head><body>
+<main>
+<section>
+<h1>Who tops the meters in week one?</h1>
+<p class="how" id="sub"></p>
+<ol id="list"></ol>
+<button class="more" id="more" type="button" hidden></button>
+</section>
+<section id="rs">
+<h2>First full clear</h2>
+<div id="raids" style="margin-top:20px"></div>
+</section>
+<button class="save" id="save" type="button">Save as picture</button>
+</main>
+<script>
+(function(){
+var CC={Warrior:["warrior","#C69B6D"],Paladin:["paladin","#F48CBA"],Hunter:["hunter","#AAD372"],Rogue:["rogue","#FFF468"],Priest:["priest","#FFFFFF"],Shaman:["shaman","#0070DD"],Mage:["mage","#3FC7EB"],Warlock:["warlock","#8788EE"],Druid:["druid","#FF7C0A"]};
+var SI={"Holy (Smite)":"holy",Shockadin:"holy",Feral:"feral-combat"};
+var R=[["bd","Barrow Deeps","10"],["hy","Hyjal","20"],["on","Onyxia","40"]],T=["1–3 days","1 week","2 weeks","2+ weeks"],PTS=[5,4,3,2,1];
+var TEST=/[?&]test\b/.test(location.search),open=false,D=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function parse(n){var k=n.lastIndexOf(" "),c=n.slice(k+1),s=n.slice(0,k),cc=CC[c]||["warrior","#e9b44c"];return{name:n,cls:c,spec:s,c:cc[1],icon:"../img/specs/"+cc[0]+"-"+(SI[s]||s.toLowerCase().replace(/[^a-z]+/g,"-"))+".webp"}}
+function tally(ballots){
+ var m={},r={};R.forEach(function(x){r[x[0]]={};T.forEach(function(t){r[x[0]][t]=0})});
+ ballots.forEach(function(b){(b.s||[]).slice(0,5).forEach(function(n,i){var e=m[n]||(m[n]={n:n,p:0,f:0});e.p+=PTS[i];if(!i)e.f++});R.forEach(function(x){if(r[x[0]][b[x[0]]]!=null)r[x[0]][b[x[0]]]++})});
+ var L=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.p-a.p||b.f-a.f||(a.n<b.n?-1:1)});
+ return{n:ballots.length,list:L,raids:r};
+}
+function testData(){var s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+ var W=[["Shadow Priest",14],["Fire Mage",13],["Fury Warrior",12],["Combat Rogue",10],["Destruction Warlock",9],["Arcane Mage",7],["Marksmanship Hunter",7],["Shockadin Paladin",6],["Enhancement Shaman",5],["Elemental Shaman",5],["Balance Druid",4],["Arms Warrior",4],["Retribution Paladin",3],["Feral Druid",3],["Affliction Warlock",3],["Survival Hunter",2],["Holy (Smite) Priest",2],["Frost Mage",2]],tot=W.reduce(function(a,w){return a+w[1]},0);
+ function pick(ex){for(var g=0;g<50;g++){var x=rnd()*tot;for(var i=0;i<W.length;i++){x-=W[i][1];if(x<=0)break}var n=W[Math.min(i,W.length-1)][0];if(ex.indexOf(n)<0)return n}return null}
+ function tm(w){var x=rnd()*w.reduce(function(a,b){return a+b},0);for(var i=0;i<4;i++){x-=w[i];if(x<=0)return T[i]}return T[3]}
+ var B=[];for(var v=0;v<143;v++){var k=1+Math.floor(rnd()*4),s2=[];for(var j=0;j<k;j++){var n=pick(s2);if(n)s2.push(n)}B.push({s:s2,bd:tm([6,3,1,.5]),hy:tm([2,5,3,1]),on:tm([1,3,5,3])})}
+ return{ballots:B};
+}
+function draw(){
+ $("sub").textContent=D.n?(D.n+" vote"+(D.n===1?"":"s")+" · 1st pick = 5 points, 2nd = 4, 3rd = 3, 4th = 2, 5th = 1"):"";
+ if(!D.n){$("list").innerHTML='<li style="display:block;color:var(--muted)">No votes yet.</li>';$("rs").hidden=true;$("save").hidden=true;$("more").hidden=true;return}
+ var top=D.list[0].p,L=open?D.list:D.list.slice(0,10);
+ $("list").innerHTML=L.map(function(e,i){var p=parse(e.n);return '<li class="'+(i?"":"top")+'" style="--c:'+p.c+'"><i>'+(i+1)+'</i><img src="'+p.icon+'" alt=""><span>'+esc(e.n)+'</span><em>'+e.p+' pts</em><u><b style="width:'+Math.max(2,Math.round(e.p/top*100))+'%"></b></u></li>'}).join("");
+ var rest=D.list.length-10,mb=$("more");mb.hidden=rest<=0;mb.textContent=open?"− Show top 10":"+ Show "+rest+" more";
+ $("raids").innerHTML=R.map(function(x){var o=D.raids[x[0]],sum=T.reduce(function(a,t){return a+o[t]},0)||1,best=T.reduce(function(a,t){return o[t]>o[a]?t:a},T[0]);return '<div class="raid"><b>'+x[1]+' <span>· '+x[2]+'</span></b><div class="seg">'+T.map(function(t){return '<div class="'+(t===best?"on":"")+'"><small>'+t+'</small><strong>'+Math.round(o[t]/sum*100)+'%</strong></div>'}).join("")+'</div></div>'}).join("");
+}
+$("more").addEventListener("click",function(){open=!open;draw()});
+/* ---- picture (same look as the calculator build picture) ---- */
+var FD='Cinzel, "Trajan Pro", Georgia, serif',FB='"Alegreya Sans", system-ui, sans-serif',GOLD="#e9b44c",GOLD2="#f6d68e",INK="#ede4d3",MUTED="#a39886",W=1080;
+function load(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function fit(g,t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…"}
+function picture(){
+ var L=open?D.list:D.list.slice(0,10);
+ return (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){return Promise.all([load("../img/apple-touch-icon.png"),load("../img/bigd-icon.webp")].concat(L.map(function(e){return load(parse(e.n).icon)})))}).then(function(A){
+  var RH=84,H=300+L.length*RH+80+R.length*150+40+190,c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");
+  var bg=g.createRadialGradient(W/2,-200,50,W/2,-200,1300);bg.addColorStop(0,"#1a2030");bg.addColorStop(.6,"#0b0e15");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.textBaseline="alphabetic";g.textAlign="left";
+  g.font="700 26px "+FB;g.fillStyle=MUTED;g.fillText("WOW FOREVER · RAID WEEK ONE",56,96);
+  g.font="700 54px "+FD;g.fillStyle=GOLD2;g.fillText("Who tops the meters?",56,166);
+  g.font="500 28px "+FB;g.fillStyle=MUTED;g.fillText(D.n+" vote"+(D.n===1?"":"s")+" · 1st pick 5 pts, 2nd 4, 3rd 3, 4th 2, 5th 1",56,214);
+  var y=262,top=L[0].p;
+  L.forEach(function(e,i){var p=parse(e.n);g.fillStyle="#171c28";rr(g,48,y,W-96,RH-12,12);g.fill();g.lineWidth=2;g.strokeStyle=i?"#2c3242":"rgba(233,180,76,.6)";g.stroke();
+   var cy=y+(RH-12)/2;g.textBaseline="middle";g.font="700 30px "+FB;g.fillStyle=GOLD2;g.textAlign="center";g.fillText(String(i+1),96,cy);g.textAlign="left";
+   var ic=A[2+i];if(ic){g.drawImage(ic,128,cy-24,48,48);g.lineWidth=2;g.strokeStyle=p.c;g.globalAlpha=.7;g.strokeRect(128,cy-24,48,48);g.globalAlpha=1}
+   g.font="700 30px "+FB;g.fillStyle=INK;g.fillText(fit(g,e.n,430),196,cy-8);
+   g.fillStyle="#11151f";rr(g,196,cy+16,600,8,4);g.fill();g.fillStyle=p.c;rr(g,196,cy+16,Math.max(8,600*e.p/top),8,4);g.fill();
+   g.font="600 28px "+FB;g.fillStyle=MUTED;g.textAlign="right";g.fillText(e.p+" pts",W-72,cy);g.textAlign="left";
+   y+=RH});
+  y+=40;g.textBaseline="alphabetic";g.font="700 44px "+FD;g.fillStyle=GOLD2;g.fillText("First full clear",56,y+40);y+=80;
+  R.forEach(function(x){var o=D.raids[x[0]],sum=T.reduce(function(a,t){return a+o[t]},0)||1,best=T.reduce(function(a,t){return o[t]>o[a]?t:a},T[0]);
+   g.textBaseline="alphabetic";g.font="700 30px "+FB;g.fillStyle=INK;g.fillText(x[1],56,y+30);var nw=g.measureText(x[1]).width;g.font="500 30px "+FB;g.fillStyle=MUTED;g.fillText(" · "+x[2],56+nw,y+30);
+   var cw=(W-96)/4,ty=y+48;g.fillStyle="#171c28";rr(g,48,ty,W-96,88,12);g.fill();
+   T.forEach(function(t,k){var x0=48+k*cw;if(t===best){g.save();rr(g,48,ty,W-96,88,12);g.clip();g.fillStyle=GOLD;g.fillRect(x0,ty,cw,88);g.restore()}
+    if(k){g.fillStyle="#2c3242";g.fillRect(x0,ty,2,88)}g.textAlign="center";g.textBaseline="middle";g.font="700 24px "+FB;g.fillStyle=t===best?"#1a1207":INK;g.fillText(t,x0+cw/2,ty+28);
+    g.font="700 32px "+FB;g.fillStyle=t===best?"#1a1207":GOLD2;g.fillText(Math.round(o[t]/sum*100)+"%",x0+cw/2,ty+62)});
+   g.lineWidth=2;g.strokeStyle="#2c3242";rr(g,48,ty,W-96,88,12);g.stroke();g.textAlign="left";y+=150});
+  // footer: talentsmith.app, BigD below – logo and name
+  var fy=H-150;g.textBaseline="middle";g.textAlign="left";
+  if(A[0])g.drawImage(A[0],56,fy-26,52,52);g.font="700 34px "+FD;g.fillStyle=GOLD2;g.fillText("talentsmith.app",122,fy);
+  g.globalAlpha=.75;if(A[1])g.drawImage(A[1],66,fy+50,32,32);g.font="600 26px "+FB;g.fillStyle=MUTED;g.fillText("bigdforever.com",122,fy+67);g.globalAlpha=1;
+  g.lineWidth=2;g.strokeStyle="rgba(233,180,76,.5)";rr(g,14,14,W-28,H-28,16);g.stroke();
+  return new Promise(function(res){c.toBlob(res,"image/png")});
+ }).then(function(blob){var name="talentsmith-raid-week-one.png";
+  try{var f=new File([blob],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia("(hover:none)").matches)return navigator.share({files:[f],title:"Raid week one"}).catch(function(){})}catch(e){}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)});
+}
+$("save").addEventListener("click",function(){var b=this;b.disabled=true;picture().then(function(){b.disabled=false;try{window.umami&&umami.track("raid-results-image")}catch(e){}},function(){b.disabled=false})});
+(TEST?Promise.resolve(testData()):fetch("results.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{ballots:[]}},function(){return{ballots:[]}})).then(function(j){D=tally(j.ballots||[]);draw()});
+})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87a25da520924d508c47601156b61bcc"}'></script>
+</body></html>

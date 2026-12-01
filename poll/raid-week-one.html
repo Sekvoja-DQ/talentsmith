@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Raid week one – results (hidden)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#0b0e15;--plate:#151922;--edge:#2a3040;--ink:#ede4d3;--muted:#a39886;--gold:#e9b44c;--gold2:#f6d68e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+h1{font:800 24px Cinzel,serif;color:var(--gold2);margin:4px 0 2px}h2{font:700 17px Cinzel,serif;color:var(--gold);margin:22px 0 10px;letter-spacing:.04em}
+.muted{color:var(--muted);font-size:15px}
+.wrap{display:grid;gap:22px}@media(min-width:900px){.wrap{grid-template-columns:1fr 440px;align-items:start}.prev{position:sticky;top:12px}}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cb{border:1px solid var(--edge);border-left:5px solid var(--c);background:var(--plate);color:var(--ink);border-radius:10px;padding:10px 10px;font:700 16px "Alegreya Sans",sans-serif;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.cb.on{outline:2px solid var(--c)}.cb small{color:var(--muted);font-weight:500}
+.specs{display:grid;gap:8px;margin-top:10px}
+.row{display:flex;align-items:center;gap:10px;border:1px solid var(--edge);border-radius:10px;background:var(--plate);padding:8px 10px}
+.row .n{flex:1;font-weight:700}.row .n i{font-style:normal;color:var(--muted);font-weight:500}
+.ct{display:flex;align-items:center;gap:6px}.ct button{width:42px;height:42px;border-radius:10px;border:1px solid var(--edge);background:#1d2230;color:var(--ink);font:700 22px sans-serif;cursor:pointer}
+.ct input{width:58px;height:42px;text-align:center;font:700 18px "Alegreya Sans",sans-serif;background:#0f131c;color:var(--ink);border:1px solid var(--edge);border-radius:10px}
+.raid{border:1px solid var(--edge);border-radius:12px;padding:10px;margin-bottom:10px;background:#11151d}.raid b{font-family:Cinzel,serif;color:var(--gold2)}
+.raid .row{margin-top:6px}
+input[type=text],textarea{width:100%;font:16px "Alegreya Sans",sans-serif;background:#0f131c;color:var(--ink);border:1px solid var(--edge);border-radius:10px;padding:10px}
+textarea{font:13px/1.35 ui-monospace,Menlo,monospace;min-height:220px}
+details{border:1px solid var(--edge);border-radius:10px;padding:8px 12px;background:var(--plate)}summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.b{font:700 16px "Alegreya Sans",sans-serif;padding:11px 16px;border-radius:10px;border:1px solid rgba(233,180,76,.6);background:transparent;color:var(--gold2);cursor:pointer}
+.b.gold{background:linear-gradient(#f3c86b,#d9992f);color:#1a1207;border:0}
+canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--edge);display:block}
+label.tg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--muted)}
+</style></head><body><main>
+<h1>Raid week one – results</h1>
+<p class="muted">Hidden page (no index, no links). Tally the votes here – everything saves on this device – then save the image.</p>
+<div class="wrap"><div>
+<h2>1 · Top damage week one</h2>
+<div class="cls" id="cls"></div>
+<div class="specs" id="specs"></div>
+
+<h2>2 · First full clear</h2>
+<div id="raids"></div>
+
+<h2>3 · Honourable mentions</h2>
+<input type="text" id="hm" maxlength="140" placeholder="e.g. Shockadin got 3 brave votes, someone said Holy Priest with a straight face">
+<label class="tg"><input type="checkbox" id="mark"> Small “talentsmith.app” mark in the corner</label>
+
+<h2>4 · Data block</h2>
+<details><summary>Copy or paste all counts</summary>
+<p class="muted">Main can paste a full tally here, then press Apply. Copy keeps a backup.</p>
+<textarea id="data" spellcheck="false"></textarea>
+<div class="btns"><button class="b" id="apply">Apply pasted data</button><button class="b" id="copy">Copy data</button><button class="b" id="reset">Reset all to 0</button></div>
+</details>
+</div>
+<div class="prev"><h2 style="margin-top:4px">Image</h2><canvas id="cv" width="1080" height="1350"></canvas>
+<div class="btns"><button class="b gold" id="save">Save image</button></div></div>
+</div></main>
+<script>
+const CL=[
+ ["Druid","#FF7C0A",["Balance","Feral"]],
+ ["Hunter","#AAD372",["Beast Mastery","Marksmanship","Survival"]],
+ ["Mage","#3FC7EB",["Arcane","Fire","Frost"]],
+ ["Paladin","#F48CBA",["Retribution","Shockadin"]],
+ ["Priest","#FFFFFF",["Shadow","Holy (Smite)"]],
+ ["Rogue","#FFF468",["Assassination","Combat","Subtlety"]],
+ ["Shaman","#0070DD",["Elemental","Enhancement"]],
+ ["Warlock","#8788EE",["Affliction","Demonology","Destruction"]],
+ ["Warrior","#C69B6D",["Arms","Fury"]]];
+const RAIDS=[["Barrow Deeps","10"],["Hyjal","20"],["Onyxia","40"]];
+const OPT=["1–3 days","1 week","2 weeks","2+ weeks"];
+const KEY="tsRaidPoll1";
+const blank=()=>({dps:Object.fromEntries(CL.flatMap(([c,,s])=>s.map(x=>[c+" · "+x,0]))),clear:Object.fromEntries(RAIDS.map(([r])=>[r,OPT.map(()=>0)])),mentions:"",mark:false});
+let D;try{D=Object.assign(blank(),JSON.parse(localStorage[KEY]||"{}"))}catch(e){D=blank()}
+const $=id=>document.getElementById(id);let open=null;
+const save=()=>{try{localStorage[KEY]=JSON.stringify(D)}catch(e){};$("data").value=JSON.stringify(D,null,1);draw()};
+const counter=(get,set)=>{const w=document.createElement("div");w.className="ct";const m=document.createElement("button"),p=document.createElement("button"),i=document.createElement("input");
+ m.textContent="−";p.textContent="+";i.type="number";i.min=0;i.inputMode="numeric";i.value=get();
+ m.onclick=()=>{set(Math.max(0,get()-1));i.value=get();save();renderCls()};p.onclick=()=>{set(get()+1);i.value=get();save();renderCls()};
+ i.oninput=()=>{set(Math.max(0,parseInt(i.value)||0));save();renderCls()};w.append(m,i,p);return w};
+function renderCls(){const box=$("cls");box.innerHTML="";CL.forEach(([c,col,s])=>{const n=s.reduce((a,x)=>a+(D.dps[c+" · "+x]||0),0);
+ const b=document.createElement("button");b.className="cb"+(open===c?" on":"");b.style.setProperty("--c",col);b.innerHTML=`${c}<small>${n||""}</small>`;b.onclick=()=>{open=open===c?null:c;renderCls();renderSpecs()};box.append(b)})}
+function renderSpecs(){const box=$("specs");box.innerHTML="";if(!open)return;const [c,col,s]=CL.find(x=>x[0]===open);
+ s.forEach(x=>{const k=c+" · "+x,r=document.createElement("div");r.className="row";r.style.borderLeft="5px solid "+col;r.innerHTML=`<span class="n">${x} <i>${c}</i></span>`;r.append(counter(()=>D.dps[k]||0,v=>D.dps[k]=v));box.append(r)})}
+function renderRaids(){const box=$("raids");box.innerHTML="";RAIDS.forEach(([r,sz])=>{const d=document.createElement("div");d.className="raid";d.innerHTML=`<b>${r}</b> <span class="muted">${sz}-player</span>`;
+ OPT.forEach((o,i)=>{const row=document.createElement("div");row.className="row";row.innerHTML=`<span class="n">${o}</span>`;row.append(counter(()=>D.clear[r][i]||0,v=>D.clear[r][i]=v));d.append(row)});box.append(d)})}
+// ---- image
+const W=1080,H=1350,FD="Cinzel,Georgia,serif",FB="'Alegreya Sans',Arial,sans-serif";
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function fit(g,t,max){let s=t;while(g.measureText(s).width>max&&s.length>3)s=s.slice(0,-2);return s===t?t:s.trim()+"…"}
+function draw(){const c=$("cv"),g=c.getContext("2d");g.clearRect(0,0,W,H);
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#141823");bg.addColorStop(1,"#0b0e15");g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.textBaseline="alphabetic";g.fillStyle="#a39886";g.font=`700 24px ${FB}`;g.fillText("R/WOWFOREVER PREDICTS",64,86);
+ g.fillStyle="#f6d68e";g.font=`800 58px ${FD}`;g.fillText("Raid week one",64,150);
+ const tv=Object.values(D.dps).reduce((a,b)=>a+b,0);g.fillStyle="#cfc6b6";g.font=`500 26px ${FB}`;g.fillText(`Raids open Dec 9 · ${tv} damage vote${tv===1?"":"s"}`,64,192);
+ // damage bars
+ g.fillStyle="#e9b44c";g.font=`700 30px ${FD}`;g.fillText("Top damage",64,262);
+ const col=Object.fromEntries(CL.map(([c,co])=>[c,co]));
+ const list=Object.entries(D.dps).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const mx=list.length?list[0][1]:1,x0=64,lw=330,bx=x0+lw,bw=W-64-bx-90;let y=290;
+ if(!list.length){g.fillStyle="#6f6658";g.font=`500 26px ${FB}`;g.fillText("No votes yet",x0,y+40);y+=60}
+ list.forEach(([k,v])=>{const [cls,sp]=k.split(" · ");const cc=col[cls];
+  g.fillStyle=cc;g.font=`700 27px ${FB}`;g.fillText(fit(g,sp,lw-14),x0,y+29);g.fillStyle="#8d8476";g.font=`500 19px ${FB}`;g.fillText(cls.toUpperCase(),x0,y+52);
+  rr(g,bx,y+8,bw,34,8);g.fillStyle="#1d2230";g.fill();const w=Math.max(10,bw*v/mx);rr(g,bx,y+8,w,34,8);g.fillStyle=cc;g.globalAlpha=.92;g.fill();g.globalAlpha=1;
+  g.fillStyle="#ede4d3";g.font=`700 26px ${FB}`;g.fillText(`${Math.round(100*v/tv)}%`,bx+bw+14,y+35);y+=60});
+ // clear times
+ y=Math.max(y+44,800);g.fillStyle="#e9b44c";g.font=`700 30px ${FD}`;g.fillText("First full clear",64,y);y+=22;
+ const shade=["#e9b44c","#c98f3a","#8c6a3d","#4b4436"];
+ RAIDS.forEach(([r,sz])=>{const a=D.clear[r],n=a.reduce((p,q)=>p+q,0);y+=16;
+  g.fillStyle="#f6d68e";g.font=`700 26px ${FD}`;g.fillText(r,64,y+26);g.fillStyle="#8d8476";g.font=`500 20px ${FB}`;g.fillText(`${sz}-player`,64,y+52);
+  const sx=330,sw=W-64-sx;let px=sx;
+  if(!n){rr(g,sx,y+4,sw,40,8);g.fillStyle="#1d2230";g.fill();g.fillStyle="#6f6658";g.font=`500 20px ${FB}`;g.fillText("no guesses yet",sx+14,y+31)}
+  else{const top=a.indexOf(Math.max(...a));g.save();rr(g,sx,y+4,sw,40,8);g.clip();a.forEach((v,i)=>{const w=sw*v/n;g.fillStyle=shade[i];g.fillRect(px,y+4,w,40);if(w>70){g.fillStyle=i<2?"#1a1207":"#ede4d3";g.font=`700 19px ${FB}`;g.fillText(`${Math.round(100*v/n)}%`,px+10,y+31)}px+=w});g.restore();
+   g.fillStyle="#cfc6b6";g.font=`500 21px ${FB}`;g.fillText(`Most say: ${OPT[top]}`,sx,y+70)}
+  y+=88});
+ // legend
+ let lx=330;g.font=`500 19px ${FB}`;OPT.forEach((o,i)=>{g.fillStyle=shade[i];rr(g,lx,y+2,18,18,4);g.fill();g.fillStyle="#a39886";g.fillText(o,lx+26,y+18);lx+=g.measureText(o).width+56});
+ // mentions
+ if(D.mentions){y+=58;g.fillStyle="#e9b44c";g.font=`700 22px ${FB}`;g.fillText("HONOURABLE MENTIONS",64,y);y+=34;g.fillStyle="#ede4d3";g.font=`500 25px ${FB}`;
+  const words=D.mentions.split(/\s+/);let line="";words.forEach(wd=>{const t=line?line+" "+wd:wd;if(g.measureText(t).width>W-128){g.fillText(line,64,y);y+=32;line=wd}else line=t});if(line)g.fillText(line,64,y)}
+ if(D.mark){g.globalAlpha=.75;g.fillStyle="#e9b44c";g.font=`700 22px ${FD}`;g.textAlign="right";g.fillText("talentsmith.app",W-40,H-34);g.textAlign="left";g.globalAlpha=1}
+ rr(g,14,14,W-28,H-28,16);g.strokeStyle="rgba(233,180,76,.45)";g.lineWidth=2;g.stroke()}
+$("hm").value=D.mentions;$("hm").oninput=e=>{D.mentions=e.target.value;save()};
+$("mark").checked=!!D.mark;$("mark").onchange=e=>{D.mark=e.target.checked;save()};
+$("apply").onclick=()=>{try{D=Object.assign(blank(),JSON.parse($("data").value));$("hm").value=D.mentions;$("mark").checked=!!D.mark;save();renderCls();renderSpecs();renderRaids()}catch(e){alertBox("That data isn't valid – check the brackets and commas.")}};
+$("copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("data").value);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy data",1500)};
+$("reset").onclick=()=>{if($("reset").dataset.sure){D=blank();$("hm").value="";$("mark").checked=false;save();renderCls();renderSpecs();renderRaids();$("reset").textContent="Reset all to 0";delete $("reset").dataset.sure}else{$("reset").dataset.sure=1;$("reset").textContent="Tap again to reset"}};
+function alertBox(t){const p=document.createElement("p");p.className="muted";p.style.color="#e98a6b";p.textContent=t;$("apply").parentNode.after(p);setTimeout(()=>p.remove(),4000)}
+$("save").onclick=()=>$("cv").toBlob(async b=>{const f=new File([b],"raid-week-one.png",{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia("(hover:none)").matches){try{await navigator.share({files:[f]});return}catch(e){}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="raid-week-one.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png");
+renderCls();renderRaids();(document.fonts&&document.fonts.ready||Promise.resolve()).then(save);save();
+</script></body></html>

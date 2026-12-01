@@ -593,7 +593,7 @@ function renderBuilds(){
   document.getElementById("buildBtns").innerHTML=BUILDS[cls].map(b=>`<button type="button" class="chip" data-build="${b.id}" aria-pressed="${b.id===bid}">${esc(b.name)}</button>`).join("");
   document.getElementById("ctxBtns").innerHTML=CTX.map(([k,n])=>`<button type="button" class="chip" data-ctx="${k}" aria-pressed="${k===ctx}">${n}</button>`).join("");
 }
-const pips=s=>`<span class="pips" aria-label="${s} of 5">${[1,2,3,4,5].map(i=>`<span class="${i<=s?"on":""}"></span>`).join("")}</span>`;
+const pips=s=>`<span class="pips" role="img" aria-label="${s} of 5">${[1,2,3,4,5].map(i=>`<span class="${i<=s?"on":""}"></span>`).join("")}</span>`;
 function renderPicks(){
   const b=BUILDS[cls].find(x=>x.id===bid), labels=["Best pick","Runner-up","Third"];
   const list=RACES.filter(r=>r.fac===fac&&r.cls.some(x=>x.replace("*","")===cls)).map(r=>scoreRace(r,cls,b,ctx)).sort((a,z)=>z.total-a.total);

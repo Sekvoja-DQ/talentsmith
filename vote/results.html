@@ -45,6 +45,7 @@ td.on{background:var(--gold);color:#1a1207}
 .meta{text-align:center;color:var(--muted);margin:12px 0 0}
 .save{display:block;width:100%;max-width:480px;margin:10px auto 0;padding:12px;border:0;border-radius:12px;background:var(--gold);color:#1a1207;font-size:18px;font-weight:700}
 .save:disabled{opacity:.5}
+.chg{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:17px;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:900px){.grid{grid-template-columns:1.15fr 1fr;align-items:start;gap:36px}}
 </style>
 </head><body>
@@ -56,6 +57,7 @@ td.on{background:var(--gold);color:#1a1207}
 </div>
 <p class="meta" id="meta"></p>
 <button class="save" id="save" type="button">Save as picture</button>
+<button class="chg" id="chg" type="button" hidden>Change my vote</button>
 </main>
 <script>
 (function(){
@@ -134,6 +136,9 @@ $("save").addEventListener("click",function(){var b=this;b.disabled=true;picture
 function get(){if(TEST)return Promise.resolve(testData());
  var live=API?fetch(API+"/results",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}):Promise.reject();
  return live.catch(function(){return fetch("results.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}},function(){return{}})})}
+/* returning voters: delete their vote and start again */
+var ME=null;try{ME=JSON.parse(localStorage.getItem("tsVote1"))}catch(e){}
+if(ME&&ME.sent&&!TEST){$("chg").hidden=false;$("chg").addEventListener("click",function(){var v=ME.v;if(API)fetch(API+"/vote?v="+v,{method:"DELETE"}).catch(function(){});try{window.umami&&umami.track("raid-unvote",{v:v})}catch(e){}try{localStorage.removeItem("tsVote1")}catch(e){}setTimeout(function(){location.href="./"},250)})}
 function tick(){get().then(function(j){D=rank(j||{});draw()})}
 tick();if(API&&!TEST)setInterval(function(){if(!document.hidden)tick()},15000);
 })();

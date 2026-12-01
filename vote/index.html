@@ -103,6 +103,7 @@ var K="tsVote1",st={pick:[],t:{},sent:false},open=null,MULTI=false,SH="d72e905b6
 function rid(){var a=new Uint8Array(9);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.random()*256|0;return x}}).getRandomValues(a);return Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
 try{if(/[?&]reset\b/.test(location.search))localStorage.removeItem(K);var o=JSON.parse(localStorage.getItem(K));if(o&&o.pick)st=o}catch(e){}
 if(!st.v)st.v=rid();
+if(st.sent&&!/[?&]seed=/.test(location.search)){location.replace("results.html");return}
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function cl(k){for(var i=0;i<C.length;i++)if(C[i][0]===k)return C[i]}
@@ -131,10 +132,12 @@ $("send").addEventListener("click",function(){
  var d={v:MULTI?rid():st.v,n:st.pick.length,top:st.pick[0][1]+" "+cl(st.pick[0][0])[1]};
  st.pick.forEach(function(p,i){d["s"+(i+1)]=p[1]+" "+cl(p[0])[1]});
  R.forEach(function(r){d[r[0]]=st.t[r[0]]});
- if(!window.umami||!umami.track){$("msg").textContent="Couldn't send – please try again in a moment.";return}
+ var um=window.umami&&umami.track;if(!API&&!um){$("msg").textContent="Couldn't send – please try again in a moment.";return}
  b.disabled=true;$("msg").textContent="";
- if(API)fetch(API+"/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({v:d.v,s:st.pick.map(function(p){return p[1]+" "+cl(p[0])[1]}),bd:d.bd,hy:d.hy,on:d.on})}).catch(function(){});
- Promise.resolve(umami.track("raid-vote",d)).then(function(){if(MULTI){var n=(+sessionStorage.tsSeedN||0)+1;try{sessionStorage.tsSeedN=n}catch(e){}st.pick=[];st.t={};open=null;draw();$("msg").textContent="Vote "+n+" sent – cast another";scrollTo({top:0,behavior:"smooth"});return}st.sent=true;save();draw()},function(){b.disabled=false;$("msg").textContent="Couldn't send – please try again in a moment."});
+ var hd={"Content-Type":"application/json"};if(MULTI)hd["X-Seed"]=decodeURIComponent(sk);
+ var go=API?fetch(API+"/vote",{method:"POST",headers:hd,body:JSON.stringify({v:d.v,s:st.pick.map(function(p){return p[1]+" "+cl(p[0])[1]}),bd:d.bd,hy:d.hy,on:d.on})}).then(function(r){if(!r.ok)throw 0}):Promise.resolve(umami.track("raid-vote",d));
+ if(API&&um)try{umami.track("raid-vote",d)}catch(e){}
+ go.then(function(){if(MULTI){var n=(+sessionStorage.tsSeedN||0)+1;try{sessionStorage.tsSeedN=n}catch(e){}st.pick=[];st.t={};open=null;draw();$("msg").textContent="Vote "+n+" sent – cast another";scrollTo({top:0,behavior:"smooth"});return}st.sent=true;save();draw()},function(){b.disabled=false;$("msg").textContent="Couldn't send – please try again in a moment."});
 });
 $("chg").addEventListener("click",function(){var v=st.v;if(API)fetch(API+"/vote?v="+v,{method:"DELETE"}).catch(function(){});try{window.umami&&umami.track("raid-unvote",{v:v})}catch(e){}st={pick:[],t:{},sent:false,v:rid()};open=null;save();draw();$("msg").textContent="Your vote was removed – vote again any time.";scrollTo({top:0,behavior:"smooth"})});
 /* private multi-vote link for the owner (?seed=…, key checked by hash) */

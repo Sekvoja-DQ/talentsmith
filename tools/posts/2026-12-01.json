@@ -1,0 +1,48 @@
+{
+  "title": "December 1",
+  "kicker": "WoW Forever hotfix",
+  "meta": "Dec 1 hotfix · prepared Dec 2 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Stamina",
+      "text": "15 health per point (was 10)"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Food, bandages, potions",
+      "text": "+25% healing, drinks +25% mana"
+    },
+    {
+      "who": "Shadow / Disc Priest",
+      "cls": "priest",
+      "name": "Shadow Focus",
+      "icon": "priest-shadow-focus",
+      "text": "Mana Burn lands more often"
+    },
+    {
+      "who": "Shaman",
+      "cls": "shaman",
+      "name": "Windfury Totem",
+      "icon": "class-shaman",
+      "text": "AP bonus on the attack works now"
+    }
+  ],
+  "losers": [
+    {
+      "who": "Mage",
+      "cls": "mage",
+      "name": "Frigid Power",
+      "icon": "class-mage",
+      "text": "Now Magic, can be dispelled"
+    }
+  ],
+  "noNerfsText": "",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 1 hotfix",
+    "body": "Dec 1 hotfixes are in, the big one is more health for everyone. Class stuff:\n\n- **Everyone** - Stamina gives 15 health per point now (was 10). Food, bandages and healing potions heal 25% more, drinks give 25% more mana. Blizz says about +25% health while leveling and +35% at 60 in dungeon/honor gear, to slow down PvP burst. Outdoor mobs hit 20% harder and 50+ dungeons 10% harder to match.\n- **Druid** - Feral Charge in cat no longer breaks Prowl when it fails. Demo Roar tags mobs for you now.\n- **Mage** - Frostfire Bolt was getting double the Arcane Blast stack bonus, fixed. Back to back Pyroblasts kept your Heating Up stacks minus 1, fixed. Fingers of Frost rolls once per Blizzard wave now, not once per target. Frigid Power is Magic now so it can be dispelled.\n- **Priest** - Shadow Focus now also helps Mana Burn land. Soulstone works with Spirit of Redemption.\n- **Rogue** - Hack and Slash comes back after dying in BGs. Sap doesn't skill up your weapon anymore.\n- **Shaman** - Windfury Totem wasn't giving its AP on the attack, fixed.\n- **Warlock** - Succubus/Incubus spell crit fixed. Demonic Sacrifice doesn't drop on login with a Demonic Pact pet anymore. Bane of Havoc keeps working when you swap targets.\n- **Undead** - Touch of the Grave won't proc on targets in breakable CC or roots like Frost Nova.\n\nWinners: everyone (Stamina, food and drinks), Shadow and Disc Priest (Shadow Focus), melee with a Shaman (Windfury Totem).\nLosers: Mage in PvP, Frigid Power can be dispelled now.\n\nNo talent values changed so none of the builds needed changing.\n\nhttps://talentsmith.app/changes.html"
+  },
+  "caption": "Dec 1 hotfix: Stamina now gives 15 health per point, food and drinks 25% stronger #wowforever #worldofwarcraft"
+}

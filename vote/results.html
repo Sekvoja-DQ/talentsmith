@@ -45,6 +45,8 @@ td.on{background:var(--gold);color:#1a1207}
 .meta{text-align:center;color:var(--muted);margin:12px 0 0}
 .save{display:block;width:100%;max-width:480px;margin:10px auto 0;padding:12px;border:0;border-radius:12px;background:var(--gold);color:#1a1207;font-size:18px;font-weight:700}
 .save:disabled{opacity:.5}
+.calc{display:block;max-width:480px;margin:10px auto 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;color:var(--gold-soft);font-size:18px;font-weight:700;text-align:center;text-decoration:none}
+.calc:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .chg{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:17px;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:900px){.grid{grid-template-columns:1.15fr 1fr;align-items:start;gap:36px}}
 </style>
@@ -57,6 +59,7 @@ td.on{background:var(--gold);color:#1a1207}
 </div>
 <p class="meta" id="meta"></p>
 <button class="save" id="save" type="button">Save as picture</button>
+<a class="calc" id="calc" href="../calculator.html" hidden>Plan your raid build</a>
 <button class="chg" id="chg" type="button" hidden>Change my vote</button>
 </main>
 <script>
@@ -93,7 +96,7 @@ function draw(){
  $("list").innerHTML=L.map(function(e,i){var p=parse(e.n);return '<li class="'+(i?"":"top")+'" style="--c:'+p.c+';--w:'+(bar(e)*100)+'%"><i>'+(i+1)+'</i><img src="'+p.icon+'" alt=""><span>'+esc(e.n)+'</span><em>'+val(e)+'</em></li>'}).join("");
  var rest=D.list.length-10,mb=$("more");mb.hidden=rest<=0;mb.textContent=open?"− Top 10 only":"+ "+rest+" more";
  $("raids").innerHTML=R.map(function(x){var o=D.raids[x[0]]||{},sum=T.reduce(function(a,t){return a+(o[t]||0)},0),b=best(o);return '<tr><td>'+x[1]+' <small>'+x[2]+'</small></td>'+T.map(function(t){return '<td class="'+(t===b&&sum?"on":"")+'">'+pct(o[t]||0,sum)+'%</td>'}).join("")+'</tr>'}).join("");
- $("meta").textContent=D.n+" vote"+(D.n===1?"":"s")+" · "+when(D.updated);
+ $("meta").textContent="Updated "+when(D.updated);
 }
 $("more").addEventListener("click",function(){open=!open;draw()});
 /* ---- picture: 1080 × 1350 (one phone screen), same marks as the calculator build picture ---- */
@@ -122,7 +125,7 @@ function picture(){
    g.lineWidth=2;g.strokeStyle="#2c3242";rr(g,48,y,W-96,h,10);g.stroke();
    g.textBaseline="middle";g.textAlign="left";g.font="700 28px "+FB;g.fillStyle=INK;g.fillText(x[1],68,y+h/2);var tw=g.measureText(x[1]).width;g.font="500 24px "+FB;g.fillStyle=MUTED;g.fillText(" · "+x[2],68+tw,y+h/2+1);
    g.textAlign="center";g.font="700 30px "+FB;T.forEach(function(t,k){g.fillStyle=t===b&&sum?"#1a1207":GOLD2;g.fillText(pct(o[t]||0,sum)+"%",48+nw+k*cw+cw/2,y+h/2+1)});y+=h+8});
-  g.textAlign="center";g.textBaseline="middle";g.font="600 26px "+FB;g.fillStyle=MUTED;g.fillText(D.n+" vote"+(D.n===1?"":"s")+" · "+when(D.updated),W/2,H-128);
+  g.textAlign="center";g.textBaseline="middle";g.font="600 26px "+FB;g.fillStyle=MUTED;g.fillText(when(D.updated),W/2,H-128);
   // footer: talentsmith.app left, bigdforever.com far right – one line
   var fy=H-62;g.globalAlpha=.9;if(A[0])g.drawImage(A[0],48,fy-20,40,40);g.textAlign="left";g.font="700 26px "+FD;g.fillStyle=GOLD2;g.fillText("talentsmith.app",98,fy);
   g.globalAlpha=.7;g.textAlign="right";g.font="600 24px "+FB;g.fillStyle=MUTED;var bw=g.measureText("bigdforever.com").width;g.fillText("bigdforever.com",W-48,fy);if(A[1])g.drawImage(A[1],W-48-bw-40,fy-15,30,30);g.globalAlpha=1;
@@ -139,7 +142,9 @@ function get(){if(TEST)return Promise.resolve(testData());
 /* returning voters: delete their vote and start again */
 var ME=null;try{ME=JSON.parse(localStorage.getItem("tsVote1"))}catch(e){}
 if(ME&&ME.sent&&!TEST){$("chg").hidden=false;$("chg").addEventListener("click",function(){var v=ME.v;if(API)fetch(API+"/vote?v="+v,{method:"DELETE"}).catch(function(){});try{window.umami&&umami.track("raid-unvote",{v:v})}catch(e){}try{localStorage.removeItem("tsVote1")}catch(e){}setTimeout(function(){location.href="./"},250)})}
-function tick(){get().then(function(j){D=rank(j||{});draw()})}
+/* calculator button: plain calculator, no class or talents preselected */
+function calcBtn(){var a=$("calc");a.hidden=!(D&&D.n);a.onclick=function(){try{window.umami&&umami.track("raid-to-calc")}catch(e){}}}
+function tick(){get().then(function(j){D=rank(j||{});draw();calcBtn()})}
 tick();if(API&&!TEST)setInterval(function(){if(!document.hidden)tick()},15000);
 })();
 </script>

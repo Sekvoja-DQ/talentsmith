@@ -21,9 +21,9 @@
     "header .brand{position:relative}" +
     "header .brand>img:first-child{border-radius:50%;box-shadow:0 0 0 2px #cfeaff,0 0 10px rgba(150,210,255,.6)}" +
     ".worb{position:absolute;pointer-events:none;animation:wOrb 18s linear infinite}" +
-    ".worb img{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;filter:drop-shadow(0 0 3px rgba(180,225,255,.9));animation:wSpin 7s linear infinite}" +
-    ".worb img:nth-child(2){animation-duration:9s;animation-direction:reverse;width:8px;height:8px;margin:-4px 0 0 -4px}" +
-    ".worb img:nth-child(3){animation-duration:11s;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}" +
+    "header .brand .worb img{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;filter:drop-shadow(0 0 3px rgba(180,225,255,.9));animation:wSpin 7s linear infinite}" +
+    "header .brand .worb img:nth-child(2){animation-duration:9s;animation-direction:reverse;width:7px;height:7px;margin:-3.5px 0 0 -3.5px}" +
+    "header .brand .worb img:nth-child(3){animation-duration:11s;width:8px;height:8px;margin:-4px 0 0 -4px}" +
     "@keyframes wOrb{to{transform:rotate(360deg)}}@keyframes wSpin{to{transform:rotate(360deg)}}" +
     "@media(prefers-reduced-motion:reduce){.worb,.worb img{animation:none}}" +
     /* race portraits wear their faction's hat, placed per race (owner Dec 4: A2, tip hangs behind the head) */
@@ -122,7 +122,7 @@
   function logoHat() {
     var b = document.querySelector("header .brand"), av = b && b.querySelector("img");
     if (!av || b.querySelector(".worb")) return;
-    var d = av.offsetWidth || 34, r = d / 2 + 5, o = document.createElement("span");
+    var d = av.offsetWidth || 34, r = d / 2 + 1, o = document.createElement("span");
     o.className = "worb"; o.setAttribute("aria-hidden", "true");
     o.style.cssText = "left:" + av.offsetLeft + "px;top:" + av.offsetTop + "px;width:" + d + "px;height:" + d + "px";
     [0, 130, 245].forEach(function (deg) {

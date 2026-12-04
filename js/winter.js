@@ -100,7 +100,7 @@
   // per race (owner review Dec 4): head point the hat's opening sits on [x, y as share of the portrait],
   // mirror (face looks right → tip hangs left, behind the head), lean in degrees, size
   var HAT = {
-    orc: [.45, .16, 0, 6, 1], tauren: [.50, .12, 0, 6, 1.15], troll: [.53, .16, 0, 6, 1], undead: [.37, .13, 1, -6, 1], windshaper: [.56, .13, 1, -5, 1.1],
+    orc: [.45, .16, 0, 6, 1], tauren: [.50, .12, 0, 6, 1.15], troll: [.53, .16, 0, 6, 1], undead: [.37, .13, 1, -6, 1], windshaper: [.44, .13, 1, -5, 1.1],
     human: [.53, .22, 1, -6, 1], dwarf: [.57, .24, 1, -6, 1], nightelf: [.56, .12, 1, -6, 1], gnome: [.55, .13, 1, -7, 1], highorder: [.52, .16, 1, -5, 1.12]
   };
 

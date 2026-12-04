@@ -1,6 +1,6 @@
 /* Talentsmith winter look – PREVIEW ONLY (Desk d-winter, owner approved the idea Nov 24: "a test, shown to me first").
    Loaded by js/thanks.js only when this browser opted in:
-     ?winter=on    faction hat on the logo, faction hats on race portraits, holly on the hotfix banner (snow strip + logo snow cap removed Dec 4)
+     ?winter=on    frosted logo with orbiting snowflakes, faction hats placed per race on portraits, holly on the hotfix banner (snow strip + logo snow cap removed Dec 4)
      ?winter=snow  the same + a few slow snowflakes falling
      ?winter=off   back to normal
    Dec 4 (owner: "make all the changes"): + winter Horde camp / Alliance hall behind the race picker,
@@ -17,13 +17,18 @@
 
   var css = document.createElement("style");
   css.textContent =
-    /* logo hat: follows the faction picked on the home page, classic red elsewhere */
+    /* logo: frosted ring, snowflakes orbiting it, each flake turning slowly (owner Dec 4: L3) */
     "header .brand{position:relative}" +
-    "header .brand .what{position:absolute;left:-7px;top:-13px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}" +
-    /* race portraits wear their faction's hat */
-    ".pick .rhat{position:absolute;left:9px;top:-9px;width:34px;height:auto;transform:rotate(-14deg);pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
+    "header .brand>img:first-child{border-radius:50%;box-shadow:0 0 0 2px #cfeaff,0 0 10px rgba(150,210,255,.6)}" +
+    ".worb{position:absolute;pointer-events:none;animation:wOrb 18s linear infinite}" +
+    ".worb img{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;filter:drop-shadow(0 0 3px rgba(180,225,255,.9));animation:wSpin 7s linear infinite}" +
+    ".worb img:nth-child(2){animation-duration:9s;animation-direction:reverse;width:8px;height:8px;margin:-4px 0 0 -4px}" +
+    ".worb img:nth-child(3){animation-duration:11s;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}" +
+    "@keyframes wOrb{to{transform:rotate(360deg)}}@keyframes wSpin{to{transform:rotate(360deg)}}" +
+    "@media(prefers-reduced-motion:reduce){.worb,.worb img{animation:none}}" +
+    /* race portraits wear their faction's hat, placed per race (owner Dec 4: A2, tip hangs behind the head) */
+    ".rhat{position:absolute;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
     ".whw{position:relative;display:inline-block;flex:none;line-height:0}" +
-    ".whw .rhat{position:absolute;left:-6px;top:-20px;width:38px;height:auto;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
     ".horn{position:relative}" +
     ".horn .wholly{position:absolute;right:-10px;top:-16px;width:58px;height:auto;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}" +
     "@media(max-width:640px){.horn .wholly{width:46px;right:-6px;top:-14px}}" +
@@ -92,31 +97,51 @@
     raf = requestAnimationFrame(frame);
   }
 
+  // per race: head centre (share of width), where the brim sits (share of height), mirror (face looks right), lean in degrees
+  var HAT = {
+    orc: [.42, .10, 0, 7], tauren: [.48, .10, 0, 7], troll: [.52, .10, 0, 7], undead: [.55, .10, 1, -7], windshaper: [.70, .08, 1, -7],
+    human: [.52, .12, 1, -7], dwarf: [.58, .14, 1, -7], nightelf: [.56, .12, 1, -7], gnome: [.55, .16, 1, -7], highorder: [.66, .10, 1, -7]
+  };
   var HORDE = { orc: 1, tauren: 1, troll: 1, undead: 1, windshaper: 1 };
-  function hatFor(fac) { return IMG + "hat-" + (fac === "horde" ? "horde" : fac === "alliance" ? "alliance" : "classic") + ".webp"; }
+  // hat art: brim centre as a share of width, height/width
+  var ART = { h: [.42, 121 / 128, 42], a: [.46, 145 / 128, 37] };
+  function hatOn(face, holder, ox, oy) {
+    var m = /race-([a-z]+)\.webp/.exec(face.getAttribute("src") || ""), p = m && HAT[m[1]];
+    if (!p) return;
+    var f = HORDE[m[1]] ? "h" : "a", a = ART[f], sz = face.offsetWidth || (face.classList.contains("race-face") ? 46 : 40), k = sz / 40;
+    var w = a[2] * k, h = w * a[1], bc = p[2] ? 1 - a[0] : a[0];
+    var g = new Image(); g.alt = ""; g.className = "rhat"; g.src = IMG + "hat-" + (f === "h" ? "horde" : "alliance") + ".webp";
+    g.style.width = w + "px";
+    g.style.left = (ox + p[0] * sz - bc * w) + "px";
+    g.style.top = (oy + p[1] * sz - .9 * h) + "px";
+    g.style.transform = "rotate(" + p[3] + "deg)" + (p[2] ? " scaleX(-1)" : "");
+    holder.appendChild(g);
+  }
   function logoHat() {
-    var b = document.querySelector("header .brand");
-    if (!b) return;
-    var on = document.querySelector(".fac-btn[aria-pressed=true]");
-    var src = hatFor(on && on.getAttribute("data-fac"));
-    var h = b.querySelector(".what");
-    if (!h) { h = new Image(); h.alt = ""; h.className = "what"; h.width = 30; h.height = 30; b.appendChild(h); }
-    if (h.getAttribute("src") !== src) h.src = src;
+    var b = document.querySelector("header .brand"), av = b && b.querySelector("img");
+    if (!av || b.querySelector(".worb")) return;
+    var d = av.offsetWidth || 34, r = d / 2 + 5, o = document.createElement("span");
+    o.className = "worb"; o.setAttribute("aria-hidden", "true");
+    o.style.cssText = "left:" + av.offsetLeft + "px;top:" + av.offsetTop + "px;width:" + d + "px;height:" + d + "px";
+    [0, 130, 245].forEach(function (deg) {
+      var t = deg * Math.PI / 180, f = new Image(); f.src = IMG + "flake.webp"; f.alt = "";
+      f.style.left = (d / 2 + r * Math.cos(t)) + "px"; f.style.top = (d / 2 + r * Math.sin(t)) + "px";
+      o.appendChild(f);
+    });
+    b.appendChild(o);
   }
   function raceHats() {
     var faces = document.querySelectorAll(".pick .face, .race-face");
     for (var i = 0; i < faces.length; i++) {
-      var f = faces[i], m = /race-([a-z]+)\.webp/.exec(f.getAttribute("src") || "");
-      if (!m) continue;
-      var src = hatFor(HORDE[m[1]] ? "horde" : "alliance");
-      if (f.classList.contains("face")) {                       // result cards: the portrait is placed absolutely in the card
-        var card = f.parentNode;
+      var fc = faces[i];
+      if (fc.classList.contains("face")) {                       // result cards: the portrait sits absolutely in the card
+        var card = fc.parentNode;
         if (card.querySelector(".rhat")) continue;
-        var h = new Image(); h.src = src; h.alt = ""; h.className = "rhat"; card.appendChild(h);
-      } else if (!f.parentNode.classList.contains("whw")) {     // all-races list: wrap the portrait
+        hatOn(fc, card, fc.offsetLeft, fc.offsetTop);
+      } else if (!fc.parentNode.classList.contains("whw")) {     // all-races list: wrap the portrait
         var w = document.createElement("span"); w.className = "whw";
-        f.parentNode.insertBefore(w, f); w.appendChild(f);
-        var g = new Image(); g.src = src; g.alt = ""; g.className = "rhat"; w.appendChild(g);
+        fc.parentNode.insertBefore(w, fc); w.appendChild(fc);
+        hatOn(fc, w, 0, 0);
       }
     }
   }

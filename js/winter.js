@@ -1,6 +1,6 @@
 /* Talentsmith winter look – PREVIEW ONLY (Desk d-winter, owner approved the idea Nov 24: "a test, shown to me first").
    Loaded by js/thanks.js only when this browser opted in:
-     ?winter=on    snow on the top bar, snow cap on the logo, holly on the hotfix banner
+     ?winter=on    faction hat on the logo, faction hats on race portraits, holly on the hotfix banner (snow strip + logo snow cap removed Dec 4)
      ?winter=snow  the same + a few slow snowflakes falling
      ?winter=off   back to normal
    Dec 4 (owner: "make all the changes"): + winter Horde camp / Alliance hall behind the race picker,
@@ -17,14 +17,16 @@
 
   var css = document.createElement("style");
   css.textContent =
-    "header.top,header.ts-top{position:relative}" +
-    "header.top::after,header.ts-top::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:18px;pointer-events:none;z-index:2;" +
-      "background:url(" + IMG + "strip.webp) repeat-x left center/auto 18px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));opacity:.85}" +
+    /* logo hat: follows the faction picked on the home page, classic red elsewhere */
     "header .brand{position:relative}" +
-    "header .brand .wcap{position:absolute;left:-4px;top:-10px;width:36px;height:auto;transform:rotate(-10deg);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}" +
+    "header .brand .what{position:absolute;left:-7px;top:-13px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}" +
+    /* race portraits wear their faction's hat */
+    ".pick .rhat{position:absolute;left:9px;top:-9px;width:34px;height:auto;transform:rotate(-14deg);pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
+    ".whw{position:relative;display:inline-block;flex:none;line-height:0}" +
+    ".whw .rhat{position:absolute;left:-6px;top:-20px;width:38px;height:auto;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
     ".horn{position:relative}" +
     ".horn .wholly{position:absolute;right:-10px;top:-16px;width:58px;height:auto;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}" +
-    "@media(max-width:640px){.horn .wholly{width:46px;right:-6px;top:-14px}header.top::after,header.ts-top::after{height:15px;bottom:-7px;background-size:auto 15px}}" +
+    "@media(max-width:640px){.horn .wholly{width:46px;right:-6px;top:-14px}}" +
     "#tsSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}" +
     /* race picker: winter faction scenes (same overlays as the normal ones) */
     ".classes[data-fac=horde]{background-image:linear-gradient(180deg,rgba(11,14,21,.05),rgba(11,14,21,.35)),url(" + IMG + "bg-horde-winter.webp)!important}" +
@@ -34,11 +36,8 @@
   document.head.appendChild(css);
 
   function decorate() {
-    var b = document.querySelector("header .brand");
-    if (b && !b.querySelector(".wcap")) {
-      var c = new Image(); c.src = IMG + "cap.webp"; c.alt = ""; c.className = "wcap"; c.width = 36; c.height = 17;
-      b.appendChild(c);
-    }
+    logoHat();
+    raceHats();
     var h = document.querySelector(".horn");
     if (h && !h.querySelector(".wholly")) {
       var y = new Image(); y.src = IMG + "holly.webp"; y.alt = ""; y.className = "wholly"; y.width = 58; y.height = 44;
@@ -92,6 +91,40 @@
     document.addEventListener("visibilitychange", function () { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(frame); });
     raf = requestAnimationFrame(frame);
   }
+
+  var HORDE = { orc: 1, tauren: 1, troll: 1, undead: 1, windshaper: 1 };
+  function hatFor(fac) { return IMG + "hat-" + (fac === "horde" ? "horde" : fac === "alliance" ? "alliance" : "classic") + ".webp"; }
+  function logoHat() {
+    var b = document.querySelector("header .brand");
+    if (!b) return;
+    var on = document.querySelector(".fac-btn[aria-pressed=true]");
+    var src = hatFor(on && on.getAttribute("data-fac"));
+    var h = b.querySelector(".what");
+    if (!h) { h = new Image(); h.alt = ""; h.className = "what"; h.width = 30; h.height = 30; b.appendChild(h); }
+    if (h.getAttribute("src") !== src) h.src = src;
+  }
+  function raceHats() {
+    var faces = document.querySelectorAll(".pick .face, .race-face");
+    for (var i = 0; i < faces.length; i++) {
+      var f = faces[i], m = /race-([a-z]+)\.webp/.exec(f.getAttribute("src") || "");
+      if (!m) continue;
+      var src = hatFor(HORDE[m[1]] ? "horde" : "alliance");
+      if (f.classList.contains("face")) {                       // result cards: the portrait is placed absolutely in the card
+        var card = f.parentNode;
+        if (card.querySelector(".rhat")) continue;
+        var h = new Image(); h.src = src; h.alt = ""; h.className = "rhat"; card.appendChild(h);
+      } else if (!f.parentNode.classList.contains("whw")) {     // all-races list: wrap the portrait
+        var w = document.createElement("span"); w.className = "whw";
+        f.parentNode.insertBefore(w, f); w.appendChild(f);
+        var g = new Image(); g.src = src; g.alt = ""; g.className = "rhat"; w.appendChild(g);
+      }
+    }
+  }
+  // the picker redraws its cards and race list on every choice
+  var mo = new MutationObserver(function () { raceHats(); logoHat(); });
+  function watch() { ["picks", "raceGrid"].forEach(function (id) { var el = document.getElementById(id); if (el) mo.observe(el, { childList: true }); });
+    document.querySelectorAll(".fac-btn").forEach(function (x) { mo.observe(x, { attributes: true, attributeFilter: ["aria-pressed"] }); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate); else decorate();
 })();

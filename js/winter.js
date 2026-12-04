@@ -97,23 +97,24 @@
     raf = requestAnimationFrame(frame);
   }
 
-  // per race: head centre (share of width), where the brim sits (share of height), mirror (face looks right), lean in degrees
+  // per race (owner review Dec 4): head point the hat's opening sits on [x, y as share of the portrait],
+  // mirror (face looks right → tip hangs left, behind the head), lean in degrees, size
   var HAT = {
-    orc: [.42, .10, 0, 7], tauren: [.48, .10, 0, 7], troll: [.52, .10, 0, 7], undead: [.55, .10, 1, -7], windshaper: [.70, .08, 1, -7],
-    human: [.52, .12, 1, -7], dwarf: [.58, .14, 1, -7], nightelf: [.56, .12, 1, -7], gnome: [.55, .16, 1, -7], highorder: [.66, .10, 1, -7]
+    orc: [.45, .16, 0, 6, 1], tauren: [.50, .12, 0, 6, 1.15], troll: [.53, .16, 0, 6, 1], undead: [.45, .16, 1, -6, 1], windshaper: [.76, .17, 1, -4, .9],
+    human: [.53, .18, 1, -6, 1], dwarf: [.57, .20, 1, -6, 1], nightelf: [.56, .18, 1, -6, 1], gnome: [.55, .10, 1, -7, 1], highorder: [.60, .16, 1, -4, .9]
   };
   var HORDE = { orc: 1, tauren: 1, troll: 1, undead: 1, windshaper: 1 };
-  // hat art: brim centre as a share of width, height/width
-  var ART = { h: [.42, 121 / 128, 42], a: [.46, 145 / 128, 37] };
+  // hat art (inside of the hat cut out): top of the opening as share of width/height, height/width, width per 40 px portrait
+  var ART = { h: [.47, .76, 121 / 128, 42], a: [.53, .84, 145 / 128, 37] };
   function hatOn(face, holder, ox, oy) {
     var m = /race-([a-z]+)\.webp/.exec(face.getAttribute("src") || ""), p = m && HAT[m[1]];
     if (!p) return;
     var f = HORDE[m[1]] ? "h" : "a", a = ART[f], sz = face.offsetWidth || (face.classList.contains("race-face") ? 46 : 40), k = sz / 40;
-    var w = a[2] * k, h = w * a[1], bc = p[2] ? 1 - a[0] : a[0];
-    var g = new Image(); g.alt = ""; g.className = "rhat"; g.src = IMG + "hat-" + (f === "h" ? "horde" : "alliance") + ".webp";
+    var w = a[3] * k * p[4], h = w * a[2], ax = p[2] ? 1 - a[0] : a[0];
+    var g = new Image(); g.alt = ""; g.className = "rhat"; g.src = IMG + "hat-" + (f === "h" ? "horde" : "alliance") + ".webp?v=2";
     g.style.width = w + "px";
-    g.style.left = (ox + p[0] * sz - bc * w) + "px";
-    g.style.top = (oy + p[1] * sz - .9 * h) + "px";
+    g.style.left = (ox + p[0] * sz - ax * w) + "px";
+    g.style.top = (oy + p[1] * sz - a[1] * h) + "px";
     g.style.transform = "rotate(" + p[3] + "deg)" + (p[2] ? " scaleX(-1)" : "");
     holder.appendChild(g);
   }

@@ -3,6 +3,8 @@
      ?winter=on    snow on the top bar, snow cap on the logo, holly on the hotfix banner
      ?winter=snow  the same + a few slow snowflakes falling
      ?winter=off   back to normal
+   Dec 4 (owner: "make all the changes"): + winter Horde camp / Alliance hall behind the race picker,
+     + changes page: gifts instead of the winners' podium, coal box instead of the stocks.
    Normal visitors never load this file. Art: owner's winter set (img/winter/). */
 (function () {
   "use strict";
@@ -23,7 +25,12 @@
     ".horn{position:relative}" +
     ".horn .wholly{position:absolute;right:-10px;top:-16px;width:58px;height:auto;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}" +
     "@media(max-width:640px){.horn .wholly{width:46px;right:-6px;top:-14px}header.top::after,header.ts-top::after{height:15px;bottom:-7px;background-size:auto 15px}}" +
-    "#tsSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}";
+    "#tsSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}" +
+    /* race picker: winter faction scenes (same overlays as the normal ones) */
+    ".classes[data-fac=horde]{background-image:linear-gradient(180deg,rgba(11,14,21,.05),rgba(11,14,21,.35)),url(" + IMG + "bg-horde-winter.webp)!important}" +
+    ".classes[data-fac=alliance]{background-image:linear-gradient(180deg,rgba(11,14,21,.2),rgba(11,14,21,.45)),url(" + IMG + "bg-alliance-winter.webp)!important}" +
+    /* changes page: gifts and coal */
+    ".wl img.wgift{max-width:243px!important}.wl img.wcoal{max-width:170px!important}";
   document.head.appendChild(css);
 
   function decorate() {
@@ -36,6 +43,17 @@
     if (h && !h.querySelector(".wholly")) {
       var y = new Image(); y.src = IMG + "holly.webp"; y.alt = ""; y.className = "wholly"; y.width = 58; y.height = 44;
       h.appendChild(y);
+    }
+    // changes page: winners get gifts, nerfs get coal
+    var wl = document.querySelector(".wl");
+    if (wl && !wl.querySelector(".wgift")) {
+      var win = wl.children[0], nerf = wl.querySelector(".n");
+      var wi = win && win.querySelector("img"), ni = nerf && nerf.querySelector("img");
+      if (wi) { wi.src = IMG + "gifts.webp"; wi.alt = "Horde and Alliance gifts"; wi.width = 243; wi.height = 120; wi.className = "wgift"; wi.removeAttribute("style"); }
+      if (ni) { ni.src = IMG + "coal-box.webp"; ni.alt = "A gift box with a lump of coal"; ni.width = 170; ni.height = 135; ni.className = "wcoal"; ni.removeAttribute("style"); }
+      var wh = win && win.querySelector("h2"), nh = nerf && nerf.querySelector("h2");
+      if (wh) wh.textContent = wh.textContent.replace(/^Winners/, "Gifts");
+      if (nh) nh.textContent = "Lump of coal";
     }
     if (mode === "snow") snow();
   }

@@ -1,0 +1,92 @@
+{
+  "title": "December 4 + 7",
+  "kicker": "WoW Forever class tuning",
+  "meta": "Blizzard class tuning (Kaivax, Dec 4) · live Dec 4 and Dec 7 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Assassination Rogue",
+      "cls": "rogue",
+      "name": "Mutilate",
+      "icon": "rogue-mutilate",
+      "text": "100% weapon dmg, +50% vs poisoned"
+    },
+    {
+      "who": "Subtlety Rogue",
+      "cls": "rogue",
+      "name": "Hemorrhage",
+      "icon": "rogue-hemorrhage",
+      "text": "145% weapon dmg, 210% with a dagger"
+    },
+    {
+      "who": "Combat Rogue",
+      "cls": "rogue",
+      "name": "Aggression",
+      "icon": "rogue-aggression",
+      "text": "Up to 30% (was 15%)"
+    },
+    {
+      "who": "Shadow Priest",
+      "cls": "priest",
+      "name": "Shadow Weaving",
+      "icon": "priest-shadow-weaving",
+      "text": "3% per stack (was 2%)"
+    },
+    {
+      "who": "Enhancement Shaman",
+      "cls": "shaman",
+      "name": "Maelstrom Weapon",
+      "icon": "shaman-maelstrom-weapon",
+      "text": "Up to +9% spell hit, +15% LB per stack"
+    },
+    {
+      "who": "Elemental Shaman",
+      "cls": "shaman",
+      "name": "Call of Thunder",
+      "icon": "shaman-call-of-thunder",
+      "text": "LB and CL cost 50% less mana"
+    },
+    {
+      "who": "Protection Paladin",
+      "cls": "paladin",
+      "name": "Righteous Fury",
+      "icon": "paladin-improved-righteous-fury",
+      "text": "80% bonus threat (was 33%)"
+    }
+  ],
+  "losers": [
+    {
+      "who": "Hunter",
+      "cls": "hunter",
+      "name": "Arcane Shot",
+      "icon": "hunter-improved-arcane-shot",
+      "text": "About 30% less damage"
+    },
+    {
+      "who": "Petless Hunter",
+      "cls": "hunter",
+      "name": "Lone Wolf",
+      "icon": "hunter-lone-wolf",
+      "text": "15% damage (was 20%)"
+    },
+    {
+      "who": "Hunter",
+      "cls": "hunter",
+      "name": "Trueshot Aura + Hunter's Mark",
+      "icon": "hunter-trueshot-aura",
+      "text": "90 RAP each (was 100 / 143)"
+    },
+    {
+      "who": "Protection Paladin",
+      "cls": "paladin",
+      "name": "Holy Shield + Seal of Fury",
+      "icon": "paladin-holy-shield",
+      "text": "About 18% less damage"
+    }
+  ],
+  "noNerfsText": "Everything else was buffs",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 4 / Dec 7 class tuning",
+    "body": "Blizzard posted a big class tuning pass today (Kaivax, Dec 4). Part of it is live now and the rest lands Monday Dec 7, they didn't say which is which:\n\n- **Druid** - bear: Natural Reaction up to 10% dodge (was 5%), Thick Hide 1/2/3 armor per level (was 0.66/1.33/2), Lacerate 20% weapon dmg per stack (was 10%). Threat got cut on Maul (1.2, was 1.75), Lacerate and Primal Bite though.\n- **Hunter** - damage down for every spec. Arcane Shot about 30% less, Hunter's Mark 90 RAP (was 143), Trueshot 90 (was 100), Lone Wolf 15% (was 20%), Volley now has a 30 sec cd, Strider Kick shares a cd with Aimed and Multi. Hawks about 25% less, Blizzard says that takes back an accidental pet damage increase from an earlier fix.\n- **Paladin** - prot: Righteous Fury 80% threat (was 33%), Imp RF 4/8/12% (was 3/6/9%), Seal of Fury, JoF and Holy Shield about 18% less damage, Seal of Fury absorb 100% (was 50%). Holy: Holy Shock +20% base heal, Oath of Light about 50% stronger.\n- **Priest** - Shadow Weaving 3% per stack (was 2%), Imp Mind Flay 18/25% per tick (was 10/20%).\n- **Rogue** - Evis +11%, Deadly +35%, Instant +20%, Garrote and Rupture +18%. Mutilate 100% weapon dmg (was 90%) and +50% vs poisoned (was 20%). Aggression 10/20/30% (was 5/10/15%). Hemo 145% weapon dmg (210% with a dagger) and +40% Rupture/Garrote (was 15%). Boot Knife also takes 10 energy off your next finisher, Death Mark cap +50%.\n- **Shaman** - ele: Call of Thunder also makes LB and CL cost 50% less mana, Lightning Mastery 2 min cd (was 3). enh: Maelstrom gives up to 9% spell hit and up to 15% more LB damage per stack.\n\nWinners: rogues (all 3 specs), shadow, ele and enh, prot pally threat, holy pally, bears.\nLosers: hunters (every spec), plus a bit less prot pally damage and bear threat.\n\nNone of the builds needed changing, only the MM Lone Wolf text (now 15%). The calculator has all the new numbers.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 4 + 7 class tuning: rogues, shadow and shamans buffed, hunters nerfed #wowforever #worldofwarcraft"
+}

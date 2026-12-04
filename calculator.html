@@ -318,7 +318,7 @@ const PALADIN=[
  ["Holy Conduit",2,3,3,null,"Consecration, Holy Wrath, Exorcism and Hammer of Wrath cost up to 40% less mana.",null,false],
  ["Divine Precision",2,4,1,null,"Up to 8% hit chance (4 / 8%) with Holy Shock, Exorcism, Consecration, Holy Wrath, Holy Strike, Hammer of Justice, Repentance, Turn Evil and Light's Vigil (not Judgements, Seal of Command or Hammer of Wrath), and silences on you are up to 20% shorter.",null,false],
  ["Infusion of Light",2,4,2,null,"Holy Shock and Flash of Light crits cut your next Holy Light's cast time by up to 1 sec.",null,false],
- ["Oath of Light",1,4,3,null,"Swear an Oath on one ally for 60 min: your Holy Light heals them for 400 more, Flash of Light for 115 more and Holy Shock for 230 more. One Oath at a time; 8% of base mana, 40 yd, instant.",null,false],
+ ["Oath of Light",1,4,3,null,"Swear an Oath on one ally for 60 min: your Holy Light, Flash of Light and Holy Shock heal them for more (was 400 / 115 / 230 more; Blizzard raised this by about 50% in the Dec 4–7 tuning, no exact new numbers). One Oath at a time; 8% of base mana, 40 yd, instant.",null,false],
  ["Consecrated Ground",2,5,1,null,"Your Holy spells deal up to 10% more damage to the first 4 enemies that enter your Consecration.",null,false],
  ["Holy Shock",1,5,2,null,"Instantly damages an enemy or heals an ally with Holy power. 10 sec cooldown.",null,false],
  ["Boundless Light",2,5,3,"Holy Shock","Up to 30% more critical strike chance for Holy Shock on allies that don't have your Oath.",null,false],
@@ -336,7 +336,7 @@ const PALADIN=[
  ["Shield Specialization",2,3,3,"Redoubt","Blocks absorb up to 30% more and have up to a 100% chance (50 / 100%) to restore 4% mana, at most once every 3 sec.",null,false],
  ["Toughness",5,3,4,null,"Up to 10% more armor from items.",null,false],
  ["Swift Judgement",1,4,1,"Templar's Bulwark","Unleashes your Seal's Judgement without using up the Seal, on its own cooldown.",null,false],
- ["Improved Righteous Fury",3,4,2,null,"While Righteous Fury is active you take up to 9% less damage.",null,false],
+ ["Improved Righteous Fury",3,4,2,null,"While Righteous Fury is active you take up to 12% less damage (4 / 8 / 12%).",null,false],
  ["Anticipation",5,4,3,null,"Up to +20 Defense skill.",null,false],
  ["Stoicism",2,5,1,null,"Stun and Charm effects on you are up to 20% shorter.",null,false],
  ["Holy Shield",1,5,2,null,"Increases block chance by 30% and deals Holy damage when you block. 10 sec cooldown.",null,false],
@@ -381,7 +381,7 @@ const ROGUE=[
  ["Venom",1,5,2,null,"Passive: Shank makes your poisons deal 30% more damage and apply 20% more often for 6 sec.",null,false],
  ["Improved Kidney Shot",2,5,3,null,"Targets stunned by your Kidney Shot take up to 10% more damage from your attacks and poisons.",null,false],
  ["Seal Fate",3,6,3,null,"Crits from combo-point abilities have up to a 100% chance (33 / 66 / 100%) to add an extra combo point.",null,false],
- ["Mutilate",1,7,2,"Venom","Dagger attack with both weapons for 90% weapon damage plus 40 per weapon, and 20% more damage to poisoned targets. Adds 2 combo points. 60 Energy.",null,false]
+ ["Mutilate",1,7,2,"Venom","Dagger attack with both weapons for 100% weapon damage plus 40 per weapon, and 50% more damage to poisoned targets. Adds 2 combo points. 60 Energy.",null,false]
 ]},
 {name:"Combat",t:[
  ["Coup de Grace",3,1,1,null,"Eviscerate deals up to 20% more damage (7 / 13 / 20%), and Death Mark deals up to 20% more and stores damage up to 20% faster.",null,false],
@@ -396,7 +396,7 @@ const ROGUE=[
  ["Composure",2,3,4,null,"Poised lowers the cost of your next Energy ability by up to 10 more (5 / 10). Poised is the level-18 Rogue ability: out of combat at full Energy, your next Energy ability costs 10 less.",null,false],
  ["Improved Kick",2,4,1,null,"Kick has up to a 100% chance to silence for 2 sec.",null,false],
  ["Flawless Execution",1,4,2,null,"Eviscerate costs 15 less Energy.",null,false],
- ["Aggression",3,4,4,null,"Sinister Strike and Eviscerate deal up to 15% more damage (5 / 10 / 15%).",null,false],
+ ["Aggression",3,4,4,null,"Sinister Strike and Eviscerate deal up to 30% more damage (10 / 20 / 30%).",null,false],
  ["Weapon Expertise",2,4,3,"Precision","Your attacks are up to 2% less likely to be dodged or parried.",null,false],
  ["Blade Flurry",1,5,2,null,"For 15 sec: +20% melee attack speed and your hits also strike a nearby enemy. 2 min cooldown.",null,false],
  ["Dual Wield Specialization",2,5,1,null,"Off-hand damage up to +50% (25 / 50%).",null,false],
@@ -420,9 +420,9 @@ const ROGUE=[
  ["Quick Getaway",2,4,4,"Dirty Tricks","Sap can hold one more target, and after you Sap something you move up to 30% faster (15 / 30%) for 3 sec.",null,false],
  ["Heightened Senses",2,5,1,null,"See stealth as if up to 3 levels higher, and up to 4% less likely to be hit by spells and ranged attacks.",null,false],
  ["Preparation",1,5,2,null,"Finishes the cooldown of your other Rogue abilities. 10 min cooldown.",null,false],
- ["Hemorrhage",1,5,3,"Serrated Blades","100% weapon damage; the target takes 15% more Rupture and Garrote damage from you for 15 sec. 1 combo point, 35 Energy.",null,false],
- ["Boot Knife",5,6,3,null,"Shank has up to a 100% chance (20% per rank) to add 2 combo points to the target.",null,false],
- ["Death Mark",1,7,2,"Preparation","Curse finisher for 25 Energy (20 yd, 10 sec cooldown): for 6 sec it stores 12% of the damage you deal per combo point (60% at 5; Garrote and Rupture store at double rate), then deals the stored damage. At 5 combo points the cap is 573 plus 20% of your Attack Power, raised by your crit chance.",null,false]
+ ["Hemorrhage",1,5,3,"Serrated Blades","145% weapon damage (210% with a dagger); the target takes 40% more Rupture and Garrote damage from you for 15 sec. 1 combo point, 35 Energy.",null,false],
+ ["Boot Knife",5,6,3,null,"Shank has up to a 100% chance (20% per rank) to add 2 combo points to the target, and when it does, your next finishing move costs 10 less Energy.",null,false],
+ ["Death Mark",1,7,2,"Preparation","Curse finisher for 25 Energy (20 yd, 10 sec cooldown): for 6 sec it stores 12% of the damage you deal per combo point (60% at 5; Garrote and Rupture store at double rate), then deals the stored damage. The stored-damage cap (at 5 combo points 573 plus 20% of your Attack Power, raised by your crit chance) is 50% higher since the Dec 4–7 tuning.",null,false]
 ]}];
 const HUNTER=[
 {name:"Beast Mastery",t:[
@@ -436,7 +436,7 @@ const HUNTER=[
  ["Unleashed Fury",5,3,3,null,"Your pet and hawks deal up to 15% more damage.",null,false],
  ["Improved Mend Pet",2,4,1,null,"Each Mend Pet heal has up to a 50% chance to remove a Curse, Disease, Magic or Poison effect from your pet, and Mend Pet costs up to 20% less mana.",null,false],
  ["Ferocity",5,4,3,null,"Your pet and hawks get up to +10% critical strike chance.",null,false],
- ["Summon Hawk",1,4,4,null,"A hawk dive-bombs your target for 32 Physical damage plus 5% of your ranged attack power, then fights beside you for 18 sec; up to 2 hawks at once. 11% of base mana. Shares a cooldown with Arcane Shot.",null,false],
+ ["Summon Hawk",1,4,4,null,"A hawk dive-bombs your target for 32 Physical damage plus 5% of your ranged attack power, then fights beside you for 18 sec; up to 2 hawks at once. Blizzard cut hawk damage by about 25% in the Dec 4–7 tuning. 11% of base mana. Shares a cooldown with Arcane Shot.",null,false],
  ["Spirit Bond",2,5,1,null,"While your pet is out, you and your pet regenerate 1% of total health every 5 sec.",null,false],
  ["Intimidation",1,5,2,"Bestial Swiftness","Your pet's next hit stuns the target for 3 sec and has +100% crit chance; it also causes high threat. 1 min cooldown.",null,false],
  ["Bestial Discipline",2,5,4,null,"Your pet regenerates Focus up to 20% faster, and up to 50% of your mana regeneration continues while casting.",null,false],
@@ -452,8 +452,8 @@ const HUNTER=[
  ["Careful Aim",5,2,3,null,"Gain Attack Power equal to up to 100% of your Intellect.",null,false],
  ["Rapid Killing",2,3,1,null,"Rapid Fire's cooldown is up to 2 min shorter. Killing an enemy (or having it die with your Serpent Sting on it) makes your next Shot within 20 sec deal up to 20% more damage.",null,false],
  ["Improved Arcane Shot",5,3,2,null,"Arcane Shot's cooldown is up to 1.5 sec shorter.",null,false],
- ["Lone Wolf",1,3,4,null,"With no pet out, all your attacks deal 20% more damage.",null,false],
- ["Trueshot Aura",1,4,2,null,"Party and raid members within 45 yd gain ranged attack power: 20 / 35 / 50 / 75 / 100 by spell rank (rank 1 comes with the talent).",null,false],
+ ["Lone Wolf",1,3,4,null,"With no pet out, all your attacks deal 15% more damage.",null,false],
+ ["Trueshot Aura",1,4,2,null,"Party and raid members within 45 yd gain ranged attack power: up to 90 at the top spell rank, lower ranks less (rank 1 comes with the talent).",null,false],
  ["Mortal Shots",5,4,3,"Careful Aim","Ranged critical strikes deal up to 30% more bonus damage.",null,false],
  ["Rapid Recuperation",2,5,1,"Rapid Killing","Serpent Sting lets up to 50% of your mana regeneration continue while casting for 15 sec, or up to 100% when you use a Rapid Killing proc.",null,false],
  ["Barrage",3,5,3,null,"Multi-Shot, Aimed Shot and Volley deal up to 15% more damage (5 / 10 / 15%).",null,false],
@@ -477,7 +477,7 @@ const HUNTER=[
  ["Resourcefulness",2,5,1,null,"Traps and melee abilities cost up to 60% less mana. Melee and ranged crits have up to a 100% chance to let 50% of your mana regeneration continue while casting for 30 sec.",null,false],
  ["Expose Prey",2,5,2,null,"Melee and ranged hits on a target with your Hunter's Mark have up to a 10% chance to enable Mongoose Bite for 10 sec.",null,false],
  ["Survivalist's Discipline",2,5,3,null,"Traps and Deterrence have up to 40% shorter cooldowns.",null,false],
- ["Strider Kick",1,5,4,null,"A melee strike for 100% weapon damage that gives you +30% movement speed for 3 sec. 8 sec cooldown.",null,false],
+ ["Strider Kick",1,5,4,null,"A melee strike for 100% weapon damage that gives you +30% movement speed for 3 sec. 8 sec cooldown, shared with Aimed Shot and Multi-Shot.",null,false],
  ["Lightning Reflexes",5,6,3,null,"Up to 15% more Agility (3% per rank).",null,false],
  ["Lacerating Strikes",1,7,2,"Expose Prey","Mongoose Bite also makes the target bleed for 40% of its damage over 21 sec. Your newest bleed always overwrites your earlier one.",null,false]
 ]}];
@@ -530,10 +530,10 @@ const PRIEST=[
  ["Shadow Reach",2,2,4,null,"Offensive Shadow spells get up to 20% more range.",null,false],
  ["Improved Psychic Scream",2,3,2,"Blackout","Psychic Scream's cooldown is up to 4 sec shorter.",null,false],
  ["Mind Flay",1,3,3,null,"Channel: 63 Shadow damage over 3 sec and slows the target by 50%. 45 mana, 20 yd.",null,false],
- ["Improved Mind Flay",2,3,4,"Mind Flay","Each Mind Flay tick deals up to 20% more than the one before.",null,false],
+ ["Improved Mind Flay",2,3,4,"Mind Flay","Each Mind Flay tick deals up to 25% more than the one before (18 / 25%).",null,false],
  ["Dark Inspiration",5,4,1,null,"Mind Blast and fully channeled Mind Flay raise your party's Spirit (and yours) by up to 15% for 10 sec.",null,false],
  ["Vampiric Embrace",1,4,2,null,"For 30 sec your party is healed for 10% of your Shadow spell damage on the target, and you for 20%; this healing cannot crit. 30 sec cooldown.",null,false],
- ["Shadow Weaving",3,4,3,null,"Your Shadow spells have up to a 100% chance to make the target take 2% more Shadow damage for 15 sec, stacking 5 times.",null,false],
+ ["Shadow Weaving",3,4,3,null,"Your Shadow spells have up to a 100% chance to make the target take 3% more Shadow damage for 15 sec, stacking 5 times.",null,false],
  ["Silence",1,5,1,null,"Silences the target for 5 sec (interrupts for 3 sec). 45 sec cooldown.",null,false],
  ["Devouring Contagion",2,5,3,null,"Devouring Plague costs up to 50% less mana, and a target that dies with it spreads it to 2 enemies within 10 yd (critters don't count).",null,false],
  ["Early Demise",2,6,1,null,"Shadow Word: Death gets up to +30% crit chance on targets at or below 20% health.",null,false],
@@ -554,10 +554,10 @@ const SHAMAN=[
  ["Eye of the Storm",3,4,2,null,"Up to a 70% chance that taking damage doesn't delay Lightning Bolt or Chain Lightning.",null,false],
  ["Earthbound",1,4,4,null,"Earthbind Totem roots nearby enemies for 5 sec when you drop it.",null,false],
  ["Elemental Reach",2,5,1,null,"Lightning Bolt, Chain Lightning and Fire Nova get up to +6 yd range.",null,false],
- ["Call of Thunder",1,5,2,null,"Lightning Bolt and Chain Lightning get +5% critical strike chance.",null,false],
+ ["Call of Thunder",1,5,2,null,"Lightning Bolt and Chain Lightning get +5% critical strike chance and cost 50% less mana.",null,false],
  ["Lightning Overload",3,5,3,"Elemental Alacrity","Lightning Bolt and Chain Lightning have up to a 30% chance (10 / 20 / 30%) to fire a second copy at the same target for half damage, free and with no threat.",null,false],
  ["Elemental Fury",5,6,3,"Lightning Overload","Fire, Frost and Nature spells and Searing and Magma Totems get up to +100% critical damage bonus.",null,false],
- ["Lightning Mastery",1,7,2,"Call of Thunder","For 15 sec: Lightning Bolt casts 0.5 sec faster and Chain Lightning has no cooldown. 3 min cooldown.",null,false]
+ ["Lightning Mastery",1,7,2,"Call of Thunder","For 15 sec: Lightning Bolt casts 0.5 sec faster and Chain Lightning has no cooldown. 2 min cooldown.",null,false]
 ]},
 {name:"Enhancement",t:[
  ["Earth's Grasp",2,1,1,null,"Stoneclaw Totem has up to 50% more health and Earthbind Totem's radius is up to 20% larger.",null,false],
@@ -576,7 +576,7 @@ const SHAMAN=[
  ["Spirit Weapons",1,5,1,null,"Lets you parry. 30% less threat while Rockbiter Weapon is not active, 30% more while it is.",null,false],
  ["Mental Quickness",2,5,2,null,"Gain spell damage and healing equal to up to 30% of your Intellect.",null,false],
  ["Improved Stormstrike",2,5,3,"Stormstrike","Stormstrike lets 50% of your mana regeneration continue while casting for 15 sec, and a dodge or parry has up to a 100% chance to reset its cooldown.",null,false],
- ["Maelstrom Weapon",5,6,3,null,"Melee hits grant a stack (max 5, 30 sec), on average up to 10 per minute (6 / 7 / 8 / 9 / 10), adjusted for your main-hand weapon speed. Each stack cuts your next Lightning Bolt's cast time and mana cost by 20%.",null,false],
+ ["Maelstrom Weapon",5,6,3,null,"Melee hits grant a stack (max 5, 30 sec), on average up to 10 per minute (6 / 7 / 8 / 9 / 10), adjusted for your main-hand weapon speed. Each stack cuts your next Lightning Bolt's cast time and mana cost by 20% and adds up to 15% damage to it (3 / 6 / 9 / 12 / 15%). Also up to +9% spell hit (1 / 3 / 5 / 7 / 9%).",null,false],
  ["Rage of the Farseer",1,7,2,"Mental Quickness","+30% attack speed for 25 sec. 3 min cooldown.",null,false]
 ]},
 {name:"Restoration",t:[
@@ -807,13 +807,13 @@ const DRUID=[
  ["Feral Charge",1,3,3,null,"Bear or Dire Bear Form: charge an enemy to immobilize it and interrupt its spellcasting for 4 sec. 5 Rage, 25 yd, 15 sec cooldown.",null,false],
  ["Sharpened Claws",2,3,4,null,"Up to +6% crit chance in Bear, Dire Bear and Cat Form.",null,false],
  ["Predatory Strikes",3,4,1,null,"In Cat, Bear and Dire Bear Form your melee attack power rises by up to 150% of your level.",null,false],
- ["Lacerate",1,4,2,"Savage Fury","Bear or Dire Bear Form: a bleed for 20 damage over 15 sec plus 10% weapon damage per existing application, stacking 5 times, with high threat. 15 Rage. Higher spell ranks at levels 34, 42, 50 and 58.",null,false],
+ ["Lacerate",1,4,2,"Savage Fury","Bear or Dire Bear Form: a bleed for 20 damage over 15 sec plus 20% weapon damage per existing application, stacking 5 times, with high threat. 15 Rage. Higher spell ranks at levels 34, 42, 50 and 58.",null,false],
  ["Predatory Discipline",1,4,3,null,"Ferocious Bite doesn't spend your extra Energy, but still deals extra damage based on it.",null,false],
  ["Blood Frenzy",2,4,4,"Sharpened Claws","Crits in Bear or Dire Bear Form give 5 Rage, and non-periodic crits in Cat Form add an extra combo point (100% at max rank).",null,false],
  ["Leader of the Pack",1,5,2,null,"In Cat, Bear or Dire Bear Form, party and raid members within 45 yd get +3% chance on every type of critical strike. Doesn't stack with the Moonkin Form aura.",null,false],
  ["Natural Instinct",2,5,4,null,"Melee crits deal up to 20% more bonus damage, and you gain healing equal to up to 25% of your Intellect.",null,false],
  ["Rend and Tear",5,6,1,"Predatory Strikes","You deal up to 15% more damage (3% per rank) to bleeding targets.",null,false],
- ["Natural Reaction",5,6,4,null,"Up to +5% dodge, and up to a 100% chance to gain 5 Rage each time you dodge.",null,false],
+ ["Natural Reaction",5,6,4,null,"Up to +10% dodge (2 / 4 / 6 / 8 / 10%), and up to a 100% chance to gain 5 Rage each time you dodge.",null,false],
  ["Primal Bite",1,7,2,"Leader of the Pack","Bear or Dire Bear Form: bite for 100% weapon damage plus 42 (62 and 77 at higher spell ranks) with high threat. 20 Rage, 6 sec cooldown.",null,false],
  ["Shifting Power",1,7,3,"Predatory Discipline","Cat Form, instant: turn 55% of your base mana into 40 Energy. Effects that lower shapeshift costs also lower this cost. 8 sec cooldown.",null,false]
 ]},

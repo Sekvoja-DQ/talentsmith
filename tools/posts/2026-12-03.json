@@ -1,0 +1,35 @@
+{
+  "title": "December 3",
+  "kicker": "WoW Forever hotfix",
+  "meta": "Dec 3 hotfix · prepared Dec 4 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Ret Paladin",
+      "cls": "paladin",
+      "name": "Eye for an Eye",
+      "icon": "paladin-eye-for-an-eye",
+      "text": "Hits the enemy that hit you now"
+    },
+    {
+      "who": "Subtlety Rogue",
+      "cls": "rogue",
+      "name": "Preparation",
+      "icon": "rogue-preparation",
+      "text": "Now resets Shank too"
+    },
+    {
+      "who": "Warlock",
+      "cls": "warlock",
+      "name": "Demonic Aegis",
+      "icon": "warlock-demonic-aegis",
+      "text": "Armor stays on in instances"
+    }
+  ],
+  "losers": [],
+  "noNerfsText": "Everything else in this hotfix was bug fixes",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 3 hotfix",
+    "body": "Small Dec 3 hotfix, mostly ret, rogue and lock fixes:\n\n- **Paladin** - Eye for an Eye was hitting your current target instead of whoever crit you, fixed. It also went off when a HoT crit on you, fixed. Sanctified Judgement was giving back too much mana if you also had Benediction, fixed.\n- **Rogue** - Relentless Strikes worked like you had 5/5 no matter how many points you put in, fixed. Prep now resets Shank like it should.\n- **Warlock** - Demonic Aegis was making Demon Skin/Demon Armor fall off when you zoned in or out of instances, fixed.\n- **Everyone** - DM tribute buffs don't stay on after you die anymore.\n\nWinners: ret (Eye for an Eye hits the right guy), sub rogue (Prep resets Shank), lock (armor stays up).\nLosers: nobody, no real nerfs this time.\n\nNo talent values changed so none of the builds needed changing. The Mutilate build already takes 5/5 Relentless Strikes.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 3 hotfix: Eye for an Eye hits the right enemy, Prep resets Shank #wowforever #worldofwarcraft"
+}

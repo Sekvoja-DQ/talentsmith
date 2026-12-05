@@ -448,7 +448,14 @@ const WLCSS=`.wl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px
 @media (max-width:640px){.wl{grid-template-columns:1fr}}`;
 const wlItems=a=>a.length?'':'<li>No nerfs this time.</li>';const wlI=a=>wlItems(a)||a.map(([t,c,x])=>`<li><b>${esc(t)}</b> (${esc(c)}) ${esc(x)}</li>`).join('');
 const wl=`<style>${WLCSS}</style><div class="wl"><div><h2>Winners – ${HOTFIX.date}</h2><p>Talents that got better</p><img src="img/art/podium.webp" alt="Winners' podium" width="300" height="105" loading="lazy"><ul>${wlI(HOTFIX.win)}</ul></div><div class="n"><h2>Into the stocks</h2><p>Talents and spells that got weaker</p><img src="img/art/stocks.webp" alt="Stocks with a crow" width="170" height="168" loading="lazy" style="max-width:170px"><ul>${wlI(HOTFIX.lose)}</ul></div></div>`;
-const log='<style>'+LOGCSS+'</style>'+idx.slice(idx.indexOf('<ol class="log">'),idx.indexOf('</ol>')+5);
+// Dec 5 (owner): the change log was a wall of text – every sentence on its own line, a spec label ("Protection:") starts a new block
+function readable(h){return h.replace(/(<ul class="items">[\s\S]*?<\/ul>)/g,ul=>ul.replace(/(<li><b class="tg[^"]*">[^<]*<\/b>)<span>([\s\S]*?)<\/span><\/li>/g,(m,tag,txt)=>{
+  const parts=txt.split(/(?<=[.!?)])\s+(?=[A-Z(])/).map(x=>x.trim()).filter(Boolean);
+  const out=parts.map(x=>{const lab=/^([A-Z][a-z]+(?: [A-Z][a-z]+)?(?: \([a-z]+\))?):\s+(.*)$/.exec(x);
+    return lab?`<span class="ln sp"><b class="spl">${lab[1]}:</b> ${lab[2]}</span>`:`<span class="ln">${x}</span>`;}).join('');
+  return `${tag}<span class="lns">${out}</span></li>`;}));}
+const LOGCSS2=`.log .lns{display:flex;flex-direction:column;gap:5px}.log .ln{display:block}.log .ln.sp:not(:first-child){margin-top:7px}.log .spl{color:var(--gold-soft);font-weight:700}`;
+const log='<style>'+LOGCSS+LOGCSS2+'</style>'+readable(idx.slice(idx.indexOf('<ol class="log">'),idx.indexOf('</ol>')+5));
 fs.writeFileSync(R+'changes.html',page(false,'WoW Forever Hotfixes & Changes Tracker | Talentsmith','WoW Forever hotfixes and racial changes, checked against the live game, plus what is coming next.',
 `${phdr('changes','')}<h1>Hotfixes &amp; changes</h1><p class="lede">Live WoW Forever hotfixes and racial changes, newest first. The talent calculator includes every class hotfix up to Dec 4 (and the Dec 4–7 class tuning). <a href="patch-nov-10.html">Nov 10 class changes, before and after →</a></p>${wl}${log}`,'changes.html'));
 // ---- patch page: Nov 10 class hotfixes (EU live after the Nov 11 restart)

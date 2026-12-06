@@ -591,9 +591,17 @@ ${R0?`<h2 style="margin-top:24px">Best race</h2><div class="sg-rw"><div class="c
 <h2 style="margin-top:24px">Shockadin FAQ</h2>${faq.map(([q,a])=>`<details class="sg-fold"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`;
  fs.writeFileSync(R+'classes/paladin-shockadin-guide.html',page(true,'Shockadin Guide – Builds, Holy Shock & Best Race | WoW Forever','WoW Forever Shockadin guide: three two-hander Holy Shock builds, when each key talent lands while leveling, why a two-hander, and the best race.',body,'classes/paladin-shockadin-guide.html',null,true));}
-fs.writeFileSync(R+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(R+'robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 console.log('pages',urls.length);
 // ---- #56 home war-horn banner from HOTFIX (between <!--HORN--> markers in index.html)
 {const ip=R+'index.html';let h=fs.readFileSync(ip,'utf8');const i=h.indexOf('<!--HORN-->'),j=h.indexOf('<!--/HORN-->');
  if(i>=0&&j>i){h=h.slice(0,i+11)+`<a class="horn" href="changes.html"><img class="hnew" src="img/art/horn-new.webp" alt="" width="76" height="58"><span><b>New hotfix · ${HOTFIX.date}</b>${esc(HOTFIX.horn)} <i>What changed →</i></span></a>`+h.slice(j);fs.writeFileSync(ip,h);}}
+// ---- sitemap (last, after every page incl. the home horn is written). lastmod = the day a page's
+// content last changed: sha1 per page in tools/page-hashes.json; unchanged pages keep their date.
+{const crypto=require('crypto'),hp=__dirname+'/page-hashes.json';let H={};try{H=JSON.parse(fs.readFileSync(hp,'utf8'));}catch(e){}
+ const old={};try{(fs.readFileSync(R+'sitemap.xml','utf8').match(/<loc>[^<]+<\/loc><lastmod>[^<]+/g)||[]).forEach(x=>{const m=/<loc>(.+)<\/loc><lastmod>(.+)/.exec(x);old[m[1].slice(SITE.length)]=m[2];});}catch(e){}
+ const NH={};const lm=urls.map(u=>{const f=R+(u===''||u.endsWith('/')?u+'index.html':u);
+  const h=crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0,16);
+  const d=H[u]?(H[u].h===h?H[u].d:today):(old[u]||today);NH[u]={h,d};return d;});
+ fs.writeFileSync(hp,JSON.stringify(NH,null,0).replace(/\},"/g,'},\n"')+'\n');
+ fs.writeFileSync(R+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u,i)=>`  <url><loc>${SITE}${u}</loc><lastmod>${lm[i]}</lastmod></url>`).join('\n')}\n</urlset>\n`);}

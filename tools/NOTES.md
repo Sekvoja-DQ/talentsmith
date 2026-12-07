@@ -275,3 +275,7 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - gen-pages now rewrites the home log with readable() (one line per change) and keeps <style id="logcss2"> in index.html.
 - Removed the stale "Nov 10 class changes, before and after" link from the changes page intro (the link stays inside the Nov 10 entry).
 - Dec 7 (later): plain-number changes coloured too (armor, AP, cooldowns, energy, resets). Welcome note is now a framed card in the middle of the screen (frost / Horde / Alliance frame, default frost; owner test bar ?preview=on&wtest=1 with Visit 1/2/3, Reset, frame buttons). Test params are read from the navigation URL because the home page rewrites its query.
+
+## 2026-12-07 poll 2 /vote/next.html (noindex, unlinked)
+- "After all the patching, who comes out on top?": top spec (one pick), nerfed next (class), buffed next (class). Results on the same page after voting, live every 15 s, top 5 + show all, Change my guesses.
+- API (Main Worker): POST /vote2 {v,top,nerf,buff}, DELETE /vote2?v=, GET /results2 {n,updated,top{},nerf{},buff{}}. If the API fails the vote stays pending in localStorage tsVote2 and is re-sent on the next visit. Umami next-vote / next-unvote.

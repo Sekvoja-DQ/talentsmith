@@ -27,7 +27,7 @@
     "@keyframes wOrb{to{transform:rotate(360deg)}}@keyframes wSpin{to{transform:rotate(360deg)}}" +
     "@media(prefers-reduced-motion:reduce){.worb,.worb img{animation:none}}" +
     /* race portraits wear their faction's hat, placed per race (owner Dec 4: A2, tip hangs behind the head) */
-    ".rhat{position:absolute;height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
+    ".rhat{position:absolute;height:auto;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}" +
     ".whw{position:relative;display:inline-block;flex:none;line-height:0}" +
     ".horn{position:relative}" +
     ".horn .wholly{position:absolute;right:-10px;top:-16px;width:58px;height:auto;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}" +
@@ -170,4 +170,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate); else decorate();
+
+  // remember the last faction picked on the home page, so the saved build picture gets that faction's frame
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".fac-btn[data-fac]"); if (b) try { localStorage.setItem("ts_fac", b.getAttribute("data-fac")); } catch (x) {} }, true);
 })();

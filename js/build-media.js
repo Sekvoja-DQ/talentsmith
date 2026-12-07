@@ -54,21 +54,21 @@
     var cg = g.createRadialGradient(0, 0, 10, 0, 0, 900); cg.addColorStop(0, col + ga); cg.addColorStop(1, col + "00"); g.fillStyle = cg; g.fillRect(0, 0, W, H);
     var cg2 = g.createRadialGradient(W, H, 10, W, H, 700); cg2.addColorStop(0, col + gb); cg2.addColorStop(1, col + "00"); g.fillStyle = cg2; g.fillRect(0, 0, W, H);
     // header
-    if (A.logo) g.drawImage(A.logo, 48, 52, 64, 64);
-    g.font = "700 34px " + FD; g.fillStyle = GOLD2; g.textBaseline = "middle"; g.fillText("Talentsmith", 128, 86);
-    g.textAlign = "right"; g.font = "600 26px " + FB; g.fillStyle = MUTED; g.fillText("WoW Forever talent builds", W - 48, 86); g.textAlign = "left";
-    g.font = "800 30px " + FB; g.fillStyle = col; g.fillText(String(m.clsName || m.cls || "").toUpperCase(), 48, 176);
+    if (A.logo) g.drawImage(A.logo, 48 + WX, 52, 64, 64);
+    g.font = "700 34px " + FD; g.fillStyle = GOLD2; g.textBaseline = "middle"; g.fillText("Talentsmith", 128 + WX, 86);
+    g.textAlign = "right"; g.font = "600 26px " + FB; g.fillStyle = MUTED; g.fillText("WoW Forever talent builds", W - 48 - WX, 86); g.textAlign = "left";
+    g.font = "800 30px " + FB; g.fillStyle = col; g.fillText(String(m.clsName || m.cls || "").toUpperCase(), 48 + WX, 176);
     // optional name + supporter badge (Desk d-support, Nov 27), right side of the class line
-    if (m.by || (m.sup && A.badge)) { g.textAlign = "right"; var xr = W - 48;
+    if (m.by || (m.sup && A.badge)) { g.textAlign = "right"; var xr = W - 48 - WX;
       if (m.by) { g.font = "600 30px " + FB; g.fillStyle = GOLD2; var bt = "by " + String(m.by).slice(0, 24); g.fillText(bt, xr, 176); xr -= g.measureText(bt).width + 18; }
       if (m.sup && A.badge) { var bh = 64, bw = A.badge.width * bh / A.badge.height; g.drawImage(A.badge, xr - bw, 176 - bh / 2 - 2, bw, bh); }
       g.textAlign = "left"; }
-    g.font = "700 62px " + FD; g.fillStyle = INK; var lines = wrap(g, m.title || "", W - 96).slice(0, 2);
-    lines.forEach(function (l, i) { g.fillText(l, 48, 250 + i * 72); });
+    g.font = "700 62px " + FD; g.fillStyle = INK; var lines = wrap(g, m.title || "", W - 96 - 2 * WX).slice(0, 2);
+    lines.forEach(function (l, i) { g.fillText(l, 48 + WX, 250 + i * 72); });
     var y0 = 250 + lines.length * 72 + 6;
     var sums = R.map(function (t) { return t.reduce(function (a, b) { return a + b; }, 0); });
-    g.font = "600 32px " + FB; g.fillStyle = MUTED; g.fillText("Split  " + sums.join(" / "), 48, y0);
-    (function () { var N0 = total(m), l0 = n > 0 ? 9 + Math.min(n, N0) : 9; g.textAlign = "right"; g.font = "700 32px " + FB; g.fillStyle = INK; g.fillText(n >= N0 ? "Level 60 · " + N0 + " points" : n ? "Level " + l0 : "Level 10", W - 48, y0); g.textAlign = "left"; })();
+    g.font = "600 32px " + FB; g.fillStyle = MUTED; g.fillText("Split  " + sums.join(" / "), 48 + WX, y0);
+    (function () { var N0 = total(m), l0 = n > 0 ? 9 + Math.min(n, N0) : 9; g.textAlign = "right"; g.font = "700 32px " + FB; g.fillStyle = INK; g.fillText(n >= N0 ? "Level 60 · " + N0 + " points" : n ? "Level " + l0 : "Level 10", W - 48 - WX, y0); g.textAlign = "left"; })();
     // trees
     var top = y0 + 56, cw = (W - 48 * 2 - 24 * 2) / 3, bottom = top + layoutH(m);
     m.trees.forEach(function (t, ti) {
@@ -107,16 +107,16 @@
     }
     // footer (Nov 23, owner): small marks only – talentsmith.app bottom-left, bigdforever.com bottom-right
     var cy = H - 58; g.textBaseline = "middle"; g.globalAlpha = .9;
-    if (A.logo) g.drawImage(A.logo, 48, cy - 24, 48, 48);
-    g.textAlign = "left"; g.font = "700 30px " + FD; g.fillStyle = GOLD2; g.fillText("talentsmith.app", 106, cy);
+    if (A.logo) g.drawImage(A.logo, 48 + WX + FX, cy - 24, 48, 48);
+    g.textAlign = "left"; g.font = "700 30px " + FD; g.fillStyle = GOLD2; g.fillText("talentsmith.app", 106 + WX + FX, cy);
     g.globalAlpha = .7; g.textAlign = "right"; g.font = "600 24px " + FB; g.fillStyle = MUTED; var bw = g.measureText("bigdforever.com").width;
-    g.fillText("bigdforever.com", W - 48, cy); if (A.bigd) g.drawImage(A.bigd, W - 48 - bw - 42, cy - 16, 32, 32);
+    g.fillText("bigdforever.com", W - 48 - WX - FX, cy); if (A.bigd) g.drawImage(A.bigd, W - 48 - WX - FX - bw - 42, cy - 16, 32, 32);
     g.globalAlpha = 1; g.textAlign = "left";
-    g.lineWidth = 2; g.strokeStyle = "rgba(233,180,76,.5)"; rr(g, 14, 14, W - 28, H - 28, 16); g.stroke();
+    if (!WX) { g.lineWidth = 2; g.strokeStyle = "rgba(233,180,76,.5)"; rr(g, 14, 14, W - 28, H - 28, 16); g.stroke(); }
     if (endT != null) { g.fillStyle = "rgba(11,14,21," + (.0 + .35 * endT) + ")"; g.fillRect(0, 0, W, H); }
   }
 
-  function headH(m) { var c = document.createElement("canvas").getContext("2d"); c.font = "700 62px " + FD; var n = Math.min(2, wrap(c, m.title || "", W - 96).length); return 250 + n * 72 + 6 + 56; }
+  function headH(m) { var c = document.createElement("canvas").getContext("2d"); c.font = "700 62px " + FD; var n = Math.min(2, wrap(c, m.title || "", W - 96 - 2 * WX).length); return 250 + n * 72 + 6 + 56; }
   function canvas(h) { var c = document.createElement("canvas"); c.width = W; c.height = h || H; return c; }
   function fileName(m, ext) { return "talentsmith-" + String((m.cls || "") + "-" + (m.title || "build")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "." + ext; }
   function deliver(blob, name) {
@@ -126,8 +126,51 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return Promise.resolve();
   }
+  /* ---- winter frame (Dec 7, owner review; only while the winter look is on) ----
+     the frame hugs the picture: sides lie over the talent panels' outer lines, top and bottom decorations get
+     their own strip (filled with the picture's own edge colours, so no hole), text moves inward by WX */
+  var WX = 0, FX = 0; // FX: extra footer inset where a frame has big bottom corners (frost holly)
+  var FRAMES = { // source px: slice t r b l (corner boxes, generous so decorations are never cut), scale, drop top/bottom (visible decoration depth in source px), side (visible side width)
+    horde: { src: "frame-horde.webp", sl: [300, 150, 150, 150], s: .52, drop: [290, 120], side: 100, tileT: [150, 285], mid: [285, 525] },
+    alliance: { src: "frame-alliance.webp", sl: [160, 150, 150, 150], s: .58, drop: [150, 105], side: 100, tileT: [160, 345], mid: [345, 470] },
+    frost: { src: "frame-frost.webp", sl: [130, 240, 190, 240], s: .9, drop: [118, 150], side: 52, fx: 140 }
+  };
+  function winterKind() { var w = ls("ts_winter"); if (w !== "on" && w !== "snow") return ""; var f = window.__tsFrame || ls("ts_fac"); return FRAMES[f] ? f : "frost"; }
+  function tile(g, im, sx, sy, sw, sh, dx, dy, dw, dh, horiz, s) { // repeat a source strip along an edge at scale s
+    if (dw <= 0 || dh <= 0 || sw <= 0 || sh <= 0) return;
+    g.save(); g.beginPath(); g.rect(dx, dy, dw, dh); g.clip();
+    if (horiz) { var tw = sw * s, n = Math.max(1, Math.round(dw / tw)); tw = dw / n; for (var i = 0; i < n; i++) g.drawImage(im, sx, sy, sw, sh, dx + i * tw, dy, tw, dh); }
+    else { var th = sh * s, k = Math.max(1, Math.round(dh / th)); th = dh / k; for (var j = 0; j < k; j++) g.drawImage(im, sx, sy, sw, sh, dx, dy + j * th, dw, th); }
+    g.restore();
+  }
+  function frame9(g, im, F, W2, H2) {
+    var t = F.sl[0], r = F.sl[1], b = F.sl[2], l = F.sl[3], s = F.s, iw = im.width, ih = im.height;
+    var T = t * s, R = r * s, B = b * s, L = l * s;
+    g.drawImage(im, 0, 0, l, t, 0, 0, L, T); g.drawImage(im, iw - r, 0, r, t, W2 - R, 0, R, T);
+    g.drawImage(im, 0, ih - b, l, b, 0, H2 - B, L, B); g.drawImage(im, iw - r, ih - b, r, b, W2 - R, H2 - B, R, B);
+    if (F.mid) { // one centre ornament (skull, star); the plain part of the top edge repeats either side of it
+      var mw = (F.mid[1] - F.mid[0]) * s, mx = (W2 - mw) / 2;
+      tile(g, im, F.tileT[0], 0, F.tileT[1] - F.tileT[0], t, L, 0, mx - L, T, true, s);
+      tile(g, im, F.tileT[0], 0, F.tileT[1] - F.tileT[0], t, mx + mw, 0, W2 - R - mx - mw, T, true, s);
+      g.drawImage(im, F.mid[0], 0, F.mid[1] - F.mid[0], t, mx, 0, mw, T);
+    } else tile(g, im, l, 0, iw - l - r, t, L, 0, W2 - L - R, T, true, s);
+    tile(g, im, l, ih - b, iw - l - r, b, L, H2 - B, W2 - L - R, B, true, s);
+    tile(g, im, 0, t, l, ih - t - b, 0, T, L, H2 - T - B, false, s); tile(g, im, iw - r, t, r, ih - t - b, W2 - R, T, R, H2 - T - B, false, s);
+  }
+  function winterImage(m, A, kind) {
+    var F = FRAMES[kind]; WX = Math.max(0, Math.round(F.side * F.s) - 20); FX = F.fx || 0;
+    return load(BASE + "img/winter/" + F.src).then(function (im) {
+      var h0 = Math.round(headH(m) + layoutH(m) + 120), pic = canvas(h0); draw(pic.getContext("2d"), m, A, total(m), null, null);
+      var pt = Math.round(F.drop[0] * F.s * .78), pb = Math.round(F.drop[1] * F.s * .55), c = canvas(h0 + pt + pb), g = c.getContext("2d");
+      g.drawImage(pic, 0, 0, W, 1, 0, 0, W, pt); g.drawImage(pic, 0, h0 - 1, W, 1, 0, pt + h0, W, pb); g.drawImage(pic, 0, pt);
+      if (im) frame9(g, im, F, W, c.height);
+      WX = 0; FX = 0; return c;
+    });
+  }
   function image(m) {
     return (document.fonts && document.fonts.ready || Promise.resolve()).then(function () { return preload(m); }).then(function (A) {
+      var kind = winterKind();
+      if (kind) return winterImage(m, A, kind).then(function (c) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/png"); }); });
       var c = canvas(Math.round(headH(m) + layoutH(m) + 120)), g = c.getContext("2d"); draw(g, m, A, total(m), null, null);
       return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/png"); });
     }).then(function (b) { return deliver(b, fileName(m, "png")); });

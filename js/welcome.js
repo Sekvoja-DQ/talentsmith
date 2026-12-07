@@ -17,7 +17,8 @@
   function track(n, d) { try { if (window.umami) umami.track(n, d); } catch (e) {} }
   try { localStorage.setItem("ts_wtest", "1"); localStorage.removeItem("ts_wtest"); } catch (e) { return; }
 
-  var q = location.search, force = /[?&]welcome=([123])/.exec(q), after = /[?&]after=1/.test(q);
+  var nav = (window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {}, q = (nav.name || "").split("#")[0].replace(/^[^?]*/, "") || location.search, // the home page rewrites its URL on load, so read the URL it was opened with
+     force = /[?&]welcome=([123])/.exec(q), after = /[?&]after=1/.test(q);
   var n = +get("ts_vn") || 1, lvl = Math.min(3, n);
   if (force) { lvl = +force[1]; try { localStorage.removeItem("ts_wl" + lvl); if (lvl === 3) localStorage.removeItem("ts_wl3t"); } catch (e) {} }
   if (!ok) return;
@@ -32,51 +33,69 @@
                : "You’re a regular now. The forge runs on coffee: {L}" + badge + ". Builds stay free forever."
   };
 
+  // Dec 7 (owner): a small framed card in the middle of the screen, not a strip; frames from the winter art
+  var IMG = (document.currentScript && document.currentScript.src.replace(/js\/welcome\.js.*$/, "img/winter/")) || "/img/winter/";
+  var FR = {
+    frost: "background-clip:border-box!important;border-width:28px 50px 40px 50px;border-image:url(" + IMG + "frame-frost.webp) 130 240 190 240 round",
+    horde: "background-clip:border-box!important;background-image:linear-gradient(#14120f,#14120f)!important;background-size:calc(100% - 40px) calc(100% - 70px)!important;background-position:20px 50px!important;background-repeat:no-repeat!important;background-color:transparent!important;border-width:78px 40px 40px 40px;border-image:url(" + IMG + "frame-horde.webp) 300 150 150 150 stretch",
+    alliance: "background-clip:border-box!important;background-image:linear-gradient(#14120f,#14120f)!important;background-size:calc(100% - 40px) calc(100% - 44px)!important;background-position:20px 22px!important;background-repeat:no-repeat!important;background-color:transparent!important;border-width:44px 40px 40px 40px;border-image:url(" + IMG + "frame-alliance.webp) 160 150 150 150 stretch"
+  };
+  var frame = (/[?&]wf=(frost|horde|alliance)/.exec(q) || [])[1] || get("ts_wf") || "frost";
   function css() {
-    if (document.getElementById("tsWelCss")) return;
-    var s = document.createElement("style"); s.id = "tsWelCss";
-    s.textContent = ".tswel{box-sizing:border-box;position:relative;display:block;width:min(1100px,calc(100% - 24px));margin:10px auto;padding:12px 52px 12px 16px;"
-      + "border:1px solid rgba(233,180,76,.5);border-radius:12px;background:rgba(20,18,16,.92);box-shadow:0 4px 18px rgba(0,0,0,.35);"
-      + "font:500 16px/1.45 'Alegreya Sans',Inter,system-ui,sans-serif;color:#ede4d3;overflow-wrap:anywhere;animation:tswelIn .35s ease}"
-      + ".tswel p{margin:0}.tswel a{color:#f6d68e;font-weight:700;text-decoration:underline;text-underline-offset:3px}"
-      + ".tswel .x{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#a39886;font-size:20px;line-height:1;cursor:pointer;border-radius:10px}"
-      + ".tswel .x:hover,.tswel .x:focus-visible{color:#f6d68e;outline:2px solid rgba(233,180,76,.6);outline-offset:-4px}"
-      + ".tswel.in{width:100%;margin:12px 0}"
-      + "@keyframes tswelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}"
-      + "@media(prefers-reduced-motion:reduce){.tswel{animation:none}}";
-    document.head.appendChild(s);
+    var s = document.getElementById("tsWelCss"); if (!s) { s = document.createElement("style"); s.id = "tsWelCss"; document.head.appendChild(s); }
+    s.textContent = ".tswb{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,12,.55);animation:tswelF .25s ease}"
+      + ".tswel{box-sizing:border-box;position:relative;width:min(440px,100%);border-style:solid;" + FR[frame] + ";background:#14120f;background-clip:padding-box;background-origin:border-box;"
+      + "box-shadow:0 18px 60px rgba(0,0,0,.7);animation:tswelIn .3s ease}"
+      + ".tswel .in2{padding:18px 18px 8px;text-align:center;font:500 18px/1.5 'Alegreya Sans',Inter,system-ui,sans-serif;color:#ede4d3;overflow-wrap:anywhere}"
+      + ".tswel .in2{padding-top:26px}.tswel a.lk{color:#f6d68e;font-weight:700;text-decoration:underline;text-underline-offset:3px}.tswel p{margin:0}"
+      + ".tswel .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 18px 16px}"
+      + ".tswel .b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:700 17px 'Alegreya Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none}"
+      + ".tswel .go{background:#e9b44c;color:#1a1207;border:0}.tswel .ok{background:none;color:#ede4d3;border:1px solid rgba(233,180,76,.5)}"
+      + ".tswel .x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:#a39886;font-size:20px;cursor:pointer;border-radius:10px}"
+      + ".tswel .x:hover,.tswel .x:focus-visible{color:#f6d68e}"
+      + "@keyframes tswelIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}@keyframes tswelF{from{opacity:0}to{opacity:1}}"
+      + "@media(prefers-reduced-motion:reduce){.tswb,.tswel{animation:none}}";
   }
-  function strip(level) {
-    css();
-    var d = document.createElement("div"); d.className = "tswel"; d.id = "tsWel"; d.setAttribute("role", "status");
-    var t = TXT[level].replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; })
-      .replace("{L}", '<a href="' + KOFI + '" target="_blank" rel="noopener">Support Talentsmith</a>');
-    d.innerHTML = "<p>" + t + '</p><button type="button" class="x" aria-label="Close">✕</button>';
-    d.querySelector(".x").addEventListener("click", function () { set("ts_wl" + level, "1"); track("wel-close", { lvl: level }); d.remove(); });
-    var a = d.querySelector("a"); if (a) a.addEventListener("click", function () { track("wel-support"); });
-    track("wel-shown", { lvl: level });
-    return d;
-  }
-  function top(level) {
+  function show(level) {
     if (document.getElementById("tsWel")) return;
-    var d = strip(level), h = document.querySelector("body > header, header.top, header.ts-top");
-    if (h && h.parentNode) h.parentNode.insertBefore(d, h.nextSibling); else document.body.insertBefore(d, document.body.firstChild);
+    css();
+    var bg = document.createElement("div"); bg.className = "tswb"; bg.id = "tsWel"; bg.setAttribute("data-l", level);
+    var t = TXT[level].replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }).replace("{L}", '<a class="lk" href="' + KOFI + '" target="_blank" rel="noopener">Support Talentsmith</a>');
+    bg.innerHTML = '<div class="tswel" role="dialog" aria-modal="true" aria-labelledby="tsWelT"><button type="button" class="x" aria-label="Close">✕</button>'
+      + '<div class="in2"><p id="tsWelT">' + t + '</p></div><div class="row">'
+      + (level === 3 ? '<button type="button" class="b ok">Maybe later</button>' : '<button type="button" class="b go ok2">Let’s go</button>')
+      + "</div></div>";
+    document.body.appendChild(bg);
+    var close = function (ev) { set("ts_wl" + level, "1"); track("wel-close", { lvl: level }); bg.remove(); document.removeEventListener("keydown", esc); };
+    var esc = function (e) { if (e.key === "Escape") close(); };
+    bg.querySelectorAll(".x,.ok,.ok2").forEach(function (b) { b.addEventListener("click", close); });
+    var a = bg.querySelector("a.lk"); if (a) a.addEventListener("click", function () { track("wel-support"); set("ts_wl3", "1"); setTimeout(function () { bg.remove(); }, 50); });
+    document.addEventListener("keydown", esc);
+    (bg.querySelector(".ok2,.ok") || bg.querySelector(".x")).focus({ preventScroll: true });
+    track("wel-shown", { lvl: level, frame: frame });
   }
-
+  // owner test bar: ?preview=on&wtest=1 – Visit 1 / 2 / 3, Reset, and the frame to try
+  function testBar() {
+    var d = document.createElement("div"); d.id = "tsWelTest";
+    d.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:1001;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;border-radius:12px;background:rgba(10,12,18,.95);border:1px solid rgba(233,180,76,.5);font:700 15px 'Alegreya Sans',system-ui,sans-serif";
+    var B = function (lab, fn, on) { var b = document.createElement("button"); b.type = "button"; b.textContent = lab; b.style.cssText = "min-height:40px;padding:0 12px;border-radius:9px;cursor:pointer;font:inherit;border:1px solid rgba(233,180,76,.55);background:" + (on ? "#e9b44c;color:#1a1207" : "#1b1f2a;color:#f6d68e"); b.onclick = fn; d.appendChild(b); };
+    [1, 2, 3].forEach(function (k) { B("Visit " + k, function () { var o = document.getElementById("tsWel"); if (o) o.remove(); show(k); }); });
+    B("Reset", function () { ["ts_vn", "ts_vt", "ts_wl1", "ts_wl2", "ts_wl3", "ts_wl3t", "ts_thx"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); location.href = location.pathname + "?wtest=1"; });
+    ["frost", "horde", "alliance"].forEach(function (f) { B(f[0].toUpperCase() + f.slice(1), function () {
+      frame = f; set("ts_wf", f); css(); var o = document.getElementById("tsWel"), lv = o ? +o.getAttribute("data-l") : 0;
+      d.remove(); testBar(); if (lv) { o.remove(); show(lv); } }, f === frame); });
+    document.body.appendChild(d);
+  }
   function run() {
-    if (lvl < 3) { if (!get("ts_wl" + lvl)) top(lvl); return; }
-    // visit 3+: only after the visitor copies, shares or saves a build; at most once every 14 days; ✕ = never again
+    if (/[?&]wtest=1/.test(q)) { testBar(); return; }
+    if (lvl < 3) { if (!get("ts_wl" + lvl)) setTimeout(function () { show(lvl); }, 1500); return; }
+    // visit 3+: only after the visitor copies, shares or saves a build; at most once every 14 days; closed = never again
     if (get("ts_wl3")) return;
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("#share, #doneCopy, #doneImg, #saveImg, [data-umami-event='share-image'], [data-umami-event='save-video']");
       if (!b || get("ts_wl3") || document.getElementById("tsWel")) return;
       var last = +get("ts_wl3t") || 0; if (Date.now() - last < 14 * DAY) return;
-      setTimeout(function () {
-        if (document.getElementById("tsWel")) return;
-        var c = b; while (c.parentElement && c.parentElement !== document.body && /flex|grid/.test(getComputedStyle(c.parentElement).display)) c = c.parentElement;
-        var d = strip(3); d.classList.add("in"); c.parentNode.insertBefore(d, c.nextSibling);
-        set("ts_wl3t", String(Date.now()));
-      }, 1200);
+      setTimeout(function () { show(3); set("ts_wl3t", String(Date.now())); }, 1500);
     }, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();

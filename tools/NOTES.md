@@ -279,3 +279,4 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 ## 2026-12-07 poll 2 /vote/next.html (noindex, unlinked)
 - "After all the patching, who comes out on top?": top spec (one pick), nerfed next (class), buffed next (class). Results on the same page after voting, live every 15 s, top 5 + show all, Change my guesses.
 - API (Main Worker): POST /vote2 {v,top,nerf,buff}, DELETE /vote2?v=, GET /results2 {n,updated,top{},nerf{},buff{}}. If the API fails the vote stays pending in localStorage tsVote2 and is re-sent on the next visit. Umami next-vote / next-unvote.
+- 2026-12-07 19:20 Belgrade: owner posted on r/wowforever ("Blizzard keeps tuning, meters keep churning...") linking https://talentsmith.app/vote/next.html. Owner does not read comments. 2 votes by 19:21. After raid week one: compare poll 1 + poll 2 guesses with real meters.

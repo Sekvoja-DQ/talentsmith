@@ -35,7 +35,7 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - Facts in our own words; never copy another site's text or design.
 - Real game icons are used; keep the Blizzard trademark/© notice in every footer. No Blizzard logos. Keep "WoW/Warcraft" out of the brand name.
 - Same forge design (night/plate/gold/ember, Cinzel + Alegreya Sans). Class-button backgrounds stay static.
-- Test every run with Playwright: no JS errors, no 404s, no horizontal scroll at 390px.
+- Test every run with Playwright: no JS errors, no 404s, no horizontal scroll at 390px. `node tools/check-site.js` does all of it (every page + missing path + welcome preview, external requests blocked) plus the winter switch-off check (on Jan 7, gone Jan 8); exit code 1 on any problem. Pass a comma list of paths to check only those.
 - Commit author "Talentsmith <Sekvoja-DQ@users.noreply.github.com>".
 
 ## Roadmap
@@ -280,3 +280,4 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - "After all the patching, who comes out on top?": top spec (one pick), nerfed next (class), buffed next (class). Results on the same page after voting, live every 15 s, top 5 + show all, Change my guesses.
 - API (Main Worker): POST /vote2 {v,top,nerf,buff}, DELETE /vote2?v=, GET /results2 {n,updated,top{},nerf{},buff{}}. If the API fails the vote stays pending in localStorage tsVote2 and is re-sent on the next visit. Umami next-vote / next-unvote.
 - 2026-12-07 19:20 Belgrade: owner posted on r/wowforever ("Blizzard keeps tuning, meters keep churning...") linking https://talentsmith.app/vote/next.html. Owner does not read comments. 2 votes by 19:21. After raid week one: compare poll 1 + poll 2 guesses with real meters.
+- 2026-12-07 (nightly, ~22:00 UTC, Monday): no bundle. Druid/Paladin/Priest/Rogue/Shaman part of the Dec 4/7 tuning still NOT confirmed live: WebSearch (extended) finds Blizzard's hotfix list still titled "December 4, 2026" and nothing dated Dec 7 (trackers only say it is due today). Values were already applied Dec 4, so nothing to change except the Dec 4 log line "checked Dec 5" → "checked Dec 7". foreverchanges.pro and us.forums.blizzard.com not resolvable from the cloud session – night scan should look for a Dec 7 section. SHIPPED (invisible): tools/check-site.js – the run's Playwright check as a committed script, plus a clock test that the winter look is on Jan 7 2027 and loads nothing on Jan 8 (verified: home, calculator, changes, builds, class page). Sitemap vs noindex check: all 111 indexable pages in the sitemap, no noindex page in it. check-site: 125 pages, 0 problems, winter date check ok.

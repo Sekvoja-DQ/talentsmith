@@ -173,7 +173,7 @@ function post(){return fetch(API+"/vote2",{method:"POST",headers:{"Content-Type"
 $("send").onclick=function(){$("send").disabled=true;st.sent=true;st.pending=true;save();tr("next-vote",{top:st.top,nerf:st.nerf,buff:st.buff});
  post().catch(function(){}).then(results)};
 $("chg").onclick=function(){fetch(API+"/vote2?v="+st.v,{method:"DELETE"}).catch(function(){});tr("next-unvote");st={top:null,nerf:null,buff:null,sent:false,v:rid()};save();$("out").hidden=true;$("vote").hidden=false;draw();scrollTo(0,0)};
-function rows(el,obj,mine,isSpec){var tot=0,k;for(k in obj)tot+=obj[k];var a=Object.keys(obj).sort(function(x,y){return obj[y]-obj[x]});
+function rows(el,obj,mine,isSpec){var tot=0,k;for(k in obj)tot+=obj[k];var a=Object.keys(obj).filter(function(x){return obj[x]>0}).sort(function(x,y){return obj[y]-obj[x]});
  if(!a.length){el.innerHTML="";return}
  var html=a.map(function(name,i){var cn=isSpec?name.split(" ").pop():name,c=byName(cn)||["","", "#e9b44c"],sp=isSpec?name.slice(0,name.length-cn.length-1):"",
   img=isSpec&&c[0]?sic(c[0],sp):(c[0]?cic(c[0]):""),p=tot?Math.round(1000*obj[name]/tot)/10:0;

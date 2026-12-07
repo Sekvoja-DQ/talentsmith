@@ -263,3 +263,9 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - Snow: 17 flakes phone / 31 PC (70% more), alpha .44-.76 (20% less transparent).
 - Saved build picture always uses the ice (frost) frame ("We use winter ice frame for builds").
 - After Jan 7 nothing loads; remove the winter code then.
+
+## 2026-12-07 welcome strip (PREVIEW)
+- js/welcome.js, loaded by thanks.js only with tsPreview (?preview=on); while preview, the old 3rd-visit thank-you note is skipped. Real visitors still get the old note until approved.
+- Visit 1/2: strip under the site header. Visit 3+: support strip right under the copy/share/save button after a share, max once per 14 days. ✕ = that level never again (ts_wl1/2/3, ts_wl3t).
+- Holiday wording until Jan 6. Test: ?preview=on&welcome=1|2|3, &after=1 for after-holiday wording. Umami wel-shown/wel-close/wel-support.
+- Umami before this (Nov 28–Dec 7): thx note shown 31 (29 outside RS), closed 6, Ko-fi clicks 0.

@@ -21,6 +21,8 @@
   set("ts_vt", String(now));
   var tm = 0; function touch() { clearTimeout(tm); tm = setTimeout(function () { set("ts_vt", String(Date.now())); }, 1000); }
   ["click", "scroll", "keydown", "visibilitychange"].forEach(function (e) { addEventListener(e, touch, { passive: true }); });
+  // welcome strip (owner Dec 7) – preview only for now; it replaces this note once approved
+  if (get("tsPreview") && document.currentScript) { var wl = document.createElement("script"); wl.src = document.currentScript.src.replace(/thanks\.js.*$/, "welcome.js"); document.head.appendChild(wl); return; }
   if (n < NEED || get("ts_thx")) return;
 
   function show() {

@@ -55,7 +55,7 @@
     var cg2 = g.createRadialGradient(W, H, 10, W, H, 700); cg2.addColorStop(0, col + gb); cg2.addColorStop(1, col + "00"); g.fillStyle = cg2; g.fillRect(0, 0, W, H);
     // header
     if (A.logo) g.drawImage(A.logo, 48 + WX, 52, 64, 64);
-    g.font = "700 34px " + FD; g.fillStyle = GOLD2; g.textBaseline = "middle"; g.fillText("Talentsmith", 128 + WX, 86);
+    g.font = "700 41px " + FD; g.fillStyle = GOLD2; g.textBaseline = "middle"; g.fillText("Talentsmith", 128 + WX, 86);
     g.textAlign = "right"; g.font = "600 26px " + FB; g.fillStyle = MUTED; g.fillText("WoW Forever talent builds", W - 48 - WX, 86); g.textAlign = "left";
     g.font = "800 30px " + FB; g.fillStyle = col; g.fillText(String(m.clsName || m.cls || "").toUpperCase(), 48 + WX, 176);
     // optional name + supporter badge (Desk d-support, Nov 27), right side of the class line
@@ -108,8 +108,8 @@
     // footer (Nov 23, owner): small marks only – talentsmith.app bottom-left, bigdforever.com bottom-right
     var cy = H - 58; g.textBaseline = "middle"; g.globalAlpha = .9;
     if (A.logo) g.drawImage(A.logo, 48 + WX + FX, cy - 24, 48, 48);
-    g.textAlign = "left"; g.font = "700 30px " + FD; g.fillStyle = GOLD2; g.fillText("talentsmith.app", 106 + WX + FX, cy);
-    g.globalAlpha = .7; g.textAlign = "right"; g.font = "600 24px " + FB; g.fillStyle = MUTED; var bw = g.measureText("bigdforever.com").width;
+    g.textAlign = "left"; g.font = "700 36px " + FD; g.fillStyle = GOLD2; g.fillText("talentsmith.app", 106 + WX + FX, cy);
+    g.globalAlpha = .7; g.textAlign = "right"; g.font = "600 29px " + FB; g.fillStyle = MUTED; var bw = g.measureText("bigdforever.com").width;
     g.fillText("bigdforever.com", W - 48 - WX - FX, cy); if (A.bigd) g.drawImage(A.bigd, W - 48 - WX - FX - bw - 42, cy - 16, 32, 32);
     g.globalAlpha = 1; g.textAlign = "left";
     if (!WX) { g.lineWidth = 2; g.strokeStyle = "rgba(233,180,76,.5)"; rr(g, 14, 14, W - 28, H - 28, 16); g.stroke(); }

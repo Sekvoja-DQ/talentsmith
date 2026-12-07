@@ -37,12 +37,19 @@
     ".classes[data-fac=horde]{background-image:linear-gradient(180deg,rgba(11,14,21,.05),rgba(11,14,21,.35)),url(" + IMG + "bg-horde-winter.webp)!important}" +
     ".classes[data-fac=alliance]{background-image:linear-gradient(180deg,rgba(11,14,21,.2),rgba(11,14,21,.45)),url(" + IMG + "bg-alliance-winter.webp)!important}" +
     /* changes page: gifts and coal */
-    ".wl img.wgift{max-width:243px!important}.wl img.wcoal{max-width:170px!important}";
+    ".wl img.wgift{max-width:243px!important}.wl img.wcoal{max-width:170px!important}" +
+    /* Dec 7 (owner approved option A): frost frame on the top tiles, hotfix banner, faction picker, best pick, calculator button, Ko-fi button */
+    ".wfr{position:absolute;inset:0;pointer-events:none;z-index:3;border-style:solid;border-width:13px 7px 9px 7px;border-radius:inherit;" +
+      "border-image:url(" + IMG + "frost-frame.webp) 60 30 38 30 round}" +
+    /* Dec 7 (approved): ice sword before each nerf in the 'Lump of coal' box */
+    ".wl .n ul{padding-left:0}.wl .n li{list-style:none;position:relative;padding-left:30px}" +
+    ".wl .n li::before{content:'';position:absolute;left:0;top:2px;width:22px;height:22px;background:url(" + IMG + "ice-sword.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}";
   document.head.appendChild(css);
 
   function decorate() {
     logoHat();
     raceHats();
+    frostFrames();
     var h = document.querySelector(".horn");
     if (h && !h.querySelector(".wholly")) {
       var y = new Image(); y.src = IMG + "holly.webp"; y.alt = ""; y.className = "wholly"; y.width = 58; y.height = 44;
@@ -147,8 +154,17 @@
       }
     }
   }
+  function frostFrames() {
+    var els = [].slice.call(document.querySelectorAll(".tile, .horn, .fac-btn, .calc-go .btn, .sackbtn"));
+    var best = document.querySelector("#picks .pick"); if (best) els.push(best);
+    els.forEach(function (el) {
+      if (el.querySelector(":scope > .wfr")) return;
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      var i = document.createElement("i"); i.className = "wfr"; i.setAttribute("aria-hidden", "true"); el.appendChild(i);
+    });
+  }
   // the picker redraws its cards and race list on every choice
-  var mo = new MutationObserver(function () { raceHats(); logoHat(); });
+  var mo = new MutationObserver(function () { raceHats(); logoHat(); frostFrames(); });
   function watch() { ["picks", "raceGrid"].forEach(function (id) { var el = document.getElementById(id); if (el) mo.observe(el, { childList: true }); });
     document.querySelectorAll(".fac-btn").forEach(function (x) { mo.observe(x, { attributes: true, attributeFilter: ["aria-pressed"] }); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();

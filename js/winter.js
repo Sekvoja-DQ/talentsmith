@@ -1,4 +1,4 @@
-/* Talentsmith winter look – PREVIEW ONLY (Desk d-winter, owner approved the idea Nov 24: "a test, shown to me first").
+/* Talentsmith winter look – LIVE Dec 7 to Jan 7 (was preview only) (Desk d-winter, owner approved the idea Nov 24: "a test, shown to me first").
    Loaded by js/thanks.js only when this browser opted in:
      ?winter=on    frosted logo with orbiting snowflakes, faction hats placed per race on portraits, holly on the hotfix banner (snow strip + logo snow cap removed Dec 4)
      ?winter=snow  the same + a few slow snowflakes falling
@@ -10,9 +10,11 @@
   "use strict";
   var me = document.currentScript && document.currentScript.src || "";
   var IMG = me.replace(/js\/winter\.js.*$/, "") + "img/winter/";
+  // LIVE for everyone Dec 7 – Jan 7 (owner Dec 7: "ship it to site"); ?winter=off opts a browser out
   var mode = "";
   try { mode = localStorage.getItem("ts_winter") || ""; } catch (e) {}
-  if (!mode) return;
+  if (mode === "off") return;
+  if (!mode && Date.now() >= new Date(2027, 0, 8).getTime()) return;
   document.documentElement.classList.add("winter");
 
   var css = document.createElement("style");
@@ -66,7 +68,7 @@
       if (wh) wh.textContent = wh.textContent.replace(/^Winners/, "Gifts");
       if (nh) nh.textContent = "Lump of coal";
     }
-    if (mode === "snow") snow();
+    snow(); // falling snow is part of the winter look (owner Dec 7)
   }
 
   // a few slow flakes; nothing with reduced motion; paused when the tab is hidden
@@ -79,11 +81,11 @@
     function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function make(top) {
       var s = 6 + Math.random() * 10;
-      return { x: Math.random() * W, y: top ? -s : Math.random() * H, s: s, v: 12 + s * 1.6, a: .3 + Math.random() * .4,
+      return { x: Math.random() * W, y: top ? -s : Math.random() * H, s: s, v: 12 + s * 1.6, a: .44 + Math.random() * .32,
         sw: Math.random() * 6.28, sp: .4 + Math.random() * .6, r: Math.random() * 6.28, rv: (Math.random() - .5) * .4 };
     }
     size(); addEventListener("resize", size);
-    var N = W < 700 ? 10 : 18;
+    var N = W < 700 ? 17 : 31; // 70% more (owner Dec 7)
     for (var i = 0; i < N; i++) flakes.push(make(false));
     function frame(t) {
       var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
@@ -171,6 +173,4 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorate); else decorate();
 
-  // remember the last faction picked on the home page, so the saved build picture gets that faction's frame
-  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".fac-btn[data-fac]"); if (b) try { localStorage.setItem("ts_fac", b.getAttribute("data-fac")); } catch (x) {} }, true);
 })();

@@ -10,7 +10,8 @@
   function track(n) { try { if (window.umami) umami.track(n); } catch (e) {} }
   // winter look preview (Desk d-winter): ?winter=on|snow|off is stored by the head snippet; others never load it
   try {
-    if (localStorage.getItem("ts_winter") && document.currentScript) {
+    var tw = localStorage.getItem("ts_winter") || ""; // winter LIVE until Jan 7; "off" opts out
+    if ((tw ? tw !== "off" : Date.now() < new Date(2027, 0, 8).getTime()) && document.currentScript) {
       var ws = document.createElement("script"); ws.src = document.currentScript.src.replace(/thanks\.js.*$/, "winter.js"); document.head.appendChild(ws);
     }
   } catch (e) {}

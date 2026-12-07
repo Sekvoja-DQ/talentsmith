@@ -135,7 +135,7 @@
     alliance: { src: "frame-alliance.webp", sl: [160, 150, 150, 150], s: .58, drop: [150, 105], side: 100, tileT: [160, 345], mid: [345, 470] },
     frost: { src: "frame-frost.webp", sl: [130, 240, 190, 240], s: .9, drop: [118, 150], side: 52, fx: 140 }
   };
-  function winterKind() { var w = ls("ts_winter"); if (w !== "on" && w !== "snow") return ""; var f = window.__tsFrame || ls("ts_fac"); return FRAMES[f] ? f : "frost"; }
+  function winterKind() { var w = ls("ts_winter"); if (w === "off" || (!w && Date.now() >= new Date(2027, 0, 8).getTime())) return ""; var f = window.__tsFrame; return FRAMES[f] ? f : "frost"; } // owner Dec 7: builds use the ice frame
   function tile(g, im, sx, sy, sw, sh, dx, dy, dw, dh, horiz, s) { // repeat a source strip along an edge at scale s
     if (dw <= 0 || dh <= 0 || sw <= 0 || sh <= 0) return;
     g.save(); g.beginPath(); g.rect(dx, dy, dw, dh); g.clip();

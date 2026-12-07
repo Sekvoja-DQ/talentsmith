@@ -269,3 +269,8 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - Visit 1/2: strip under the site header. Visit 3+: support strip right under the copy/share/save button after a share, max once per 14 days. ✕ = that level never again (ts_wl1/2/3, ts_wl3t).
 - Holiday wording until Jan 6. Test: ?preview=on&welcome=1|2|3, &after=1 for after-holiday wording. Umami wel-shown/wel-close/wel-support.
 - Umami before this (Nov 28–Dec 7): thx note shown 31 (29 outside RS), closed 6, Ko-fi clicks 0.
+
+## 2026-12-07 change log colours
+- Log numbers are marked in index.html source: <em class="up">…</em> = better (green), <em class="dn">…</em> = worse (red). Mark new hotfix entries the same way (% and × values; judge per number, not per sentence). Unclear reworks stay plain.
+- gen-pages now rewrites the home log with readable() (one line per change) and keeps <style id="logcss2"> in index.html.
+- Removed the stale "Nov 10 class changes, before and after" link from the changes page intro (the link stays inside the Nov 10 entry).

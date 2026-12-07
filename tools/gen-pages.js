@@ -456,10 +456,14 @@ function readable(h){return h.replace(/(<ul class="items">[\s\S]*?<\/ul>)/g,ul=>
   const out=parts.map(x=>{const lab=/^([A-Z][a-z]+(?: [A-Z][a-z]+)?(?: \([a-z]+\))?):\s+(.*)$/.exec(x);
     return lab?`<span class="ln sp"><b class="spl">${lab[1]}:</b> ${lab[2]}</span>`:`<span class="ln">${x}</span>`;}).join('');
   return `${tag}<span class="lns">${out}</span></li>`;}));}
-const LOGCSS2=`.log .lns{display:flex;flex-direction:column;gap:5px}.log .ln{display:block}.log .ln.sp:not(:first-child){margin-top:7px}.log .spl{color:var(--gold-soft);font-weight:700}`;
+const LOGCSS2=`.log .lns{display:flex;flex-direction:column;gap:5px}.log .ln{display:block}.log .ln.sp:not(:first-child){margin-top:7px}.log .spl{color:var(--gold-soft);font-weight:700}.log em.up,.log em.dn{font-style:normal;font-weight:700}.log em.up{color:#6fd08c}.log em.dn{color:#ff8571}`;
+// Dec 7 (owner): the home page change log gets the same one-line-per-change layout; numbers marked <em class="up|dn"> in the log are green (better) / red (worse)
+{const a=idx.indexOf('<ol class="log">'),b=idx.indexOf('</ol>',a)+5;let h=idx.slice(0,a)+readable(idx.slice(a,b))+idx.slice(b);
+ const st='<style id="logcss2">'+LOGCSS2+'</style>';h=h.includes('<style id="logcss2">')?h.replace(/<style id="logcss2">[^<]*<\/style>/,st):h.replace('<ol class="log">',st+'<ol class="log">');
+ if(h!==idx)fs.writeFileSync(R+'index.html',h);}
 const log='<style>'+LOGCSS+LOGCSS2+'</style>'+readable(idx.slice(idx.indexOf('<ol class="log">'),idx.indexOf('</ol>')+5));
 fs.writeFileSync(R+'changes.html',page(false,'WoW Forever Hotfixes & Changes Tracker | Talentsmith','WoW Forever hotfixes and racial changes, checked against the live game, plus what is coming next.',
-`${phdr('changes','')}<h1>Hotfixes &amp; changes</h1><p class="lede">Live WoW Forever hotfixes and racial changes, newest first. The talent calculator includes every class hotfix up to Dec 4 (and the Dec 4–7 class tuning). <a href="patch-nov-10.html">Nov 10 class changes, before and after →</a></p>${wl}${log}`,'changes.html'));
+`${phdr('changes','')}<h1>Hotfixes &amp; changes</h1><p class="lede">Live WoW Forever hotfixes and racial changes, newest first. The talent calculator includes every class hotfix up to Dec 4 (and the Dec 4–7 class tuning).</p>${wl}${log}`,'changes.html'));
 // ---- patch page: Nov 10 class hotfixes (EU live after the Nov 11 restart)
 // Review #27: calculator + builds buttons under every class table on patch pages (reuse on future patch pages)
 const patchCta=cls=>{const c=cls.toLowerCase();return `<p class="pcta"><a class="btn" href="calculator.html?c=${c}" data-umami-event="patch-class-calc" data-umami-event-class="${c}">Open ${cls} in the calculator →</a><a class="btn ghost" href="builds/#${c}" data-umami-event="patch-class-builds" data-umami-event-class="${c}">${cls} builds</a></p>`;};

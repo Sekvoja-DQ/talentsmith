@@ -35,6 +35,10 @@
     ".horn .wholly{position:absolute;right:-10px;top:-16px;width:58px;height:auto;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}" +
     "@media(max-width:640px){.horn .wholly{width:46px;right:-6px;top:-14px}}" +
     "#tsSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}" +
+    // Dec 8 review (owner OK): snow only around the header/logo (and the empty side margins on wide screens), never over text; it fades once you scroll
+    "#tsSnow{-webkit-mask-image:linear-gradient(#000 0,#000 var(--snowh,170px),transparent calc(var(--snowh,170px) + 120px));mask-image:linear-gradient(#000 0,#000 var(--snowh,170px),transparent calc(var(--snowh,170px) + 120px));transition:opacity .5s}html.scr #tsSnow{opacity:0}" +
+    "@media(min-width:1180px){#tsSnow,html.scr #tsSnow{opacity:1;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 580px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 580px)),linear-gradient(#000 0,#000 var(--snowh,170px),transparent calc(var(--snowh,170px) + 120px));mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 580px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 580px)),linear-gradient(#000 0,#000 var(--snowh,170px),transparent calc(var(--snowh,170px) + 120px));-webkit-mask-composite:source-over;mask-composite:add}" +
+    "html.scr #tsSnow{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 580px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 580px));mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 580px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 580px))}}" +
     /* race picker: winter faction scenes (same overlays as the normal ones) */
     ".classes[data-fac=horde]{background-image:linear-gradient(180deg,rgba(11,14,21,.05),rgba(11,14,21,.35)),url(" + IMG + "bg-horde-winter.webp)!important}" +
     ".classes[data-fac=alliance]{background-image:linear-gradient(180deg,rgba(11,14,21,.2),rgba(11,14,21,.45)),url(" + IMG + "bg-alliance-winter.webp)!important}" +
@@ -69,6 +73,9 @@
       if (nh) nh.textContent = "Lump of coal";
     }
     snow(); // falling snow is part of the winter look (owner Dec 7)
+    var band = function () { var e = document.querySelector(".hero picture") || document.querySelector("header.top, header.ts-top"); if (e) document.documentElement.style.setProperty("--snowh", Math.round(e.getBoundingClientRect().bottom + scrollY) + "px"); };
+    band(); addEventListener("load", band); addEventListener("resize", band);
+    addEventListener("scroll", function () { document.documentElement.classList.toggle("scr", scrollY > 90); }, { passive: true });
   }
 
   // a few slow flakes; nothing with reduced motion; paused when the tab is hidden
@@ -157,7 +164,7 @@
     }
   }
   function frostFrames() {
-    var els = [].slice.call(document.querySelectorAll(".tile, .horn, .fac-btn, .calc-go .btn, .sackbtn"));
+    var els = [].slice.call(document.querySelectorAll(".tile, .horn, .fac-btn, .calc-go .btn, .sackbtn, .mbtn"));
     var best = document.querySelector("#picks .pick"); if (best) els.push(best);
     els.forEach(function (el) {
       if (el.querySelector(":scope > .wfr")) return;

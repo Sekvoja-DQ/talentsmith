@@ -1,7 +1,7 @@
 /* Talentsmith leveling player – mounted on build pages and play.html. rankText() is prepended by gen-pages.js. */
 (function(){
 const CSS=`.tsp{--tp-gap:12px}
-.tsp .tp-top{display:flex;justify-content:flex-end;margin:0 0 10px}
+.tsp .tp-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 10px}.tsp .leg{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--f-body);color:var(--muted)}.tsp .leg b{color:var(--ink)}.tsp .leg select{font:700 15px var(--f-body);color:var(--gold-soft);background:var(--plate,#151a25);border:1px solid var(--edge);border-radius:8px;padding:7px 8px;min-height:38px}
 .tsp .seg{display:inline-flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
 .tsp .seg button{font:600 14px/1 var(--f-body);padding:9px 16px;background:none;border:0;color:var(--muted);cursor:pointer}
 .tsp .seg button[aria-pressed="true"]{background:var(--gold);color:#1a1205}
@@ -55,7 +55,7 @@ function mount(root,D,opt){opt=opt||{};if(window.TSMedia)TSMedia.css();
  const N=D.seq.length;let k=0,playing=false,timer=null,showTree=0,manualTab=false;
  D.seq.forEach((s,j)=>{let r=0;for(let q=0;q<=j;q++){if(D.seq[q].t===s.t&&D.seq[q].i===s.i)r++;}s.r=r;});
  root.classList.add("tsp");
- root.innerHTML=`<div class="tp-top"><div class="seg"><button type="button" data-m="anim" aria-pressed="true">Animation</button><button type="button" data-m="text" aria-pressed="false">Text</button></div></div>
+ root.innerHTML=`<div class="tp-top"><label class="leg" title="Legacy talent Talented: each rank gives your first talent point one level earlier (rank 5: level 5). Still 51 points."><span>Legacy <b>Talented</b></span><select aria-label="Legacy talent Talented rank">${[0,1,2,3,4,5].map(n=>`<option value="${n}">${n}/5</option>`).join("")}</select></label><div class="seg"><button type="button" data-m="anim" aria-pressed="true">Animation</button><button type="button" data-m="text" aria-pressed="false">Text</button></div></div>
  <div class="now"></div><div class="tabs"></div><div class="stage"><div class="vp"><div class="trees"></div></div><canvas class="fx"></canvas></div><div class="list"></div>
  <div class="player"><div class="ctrls"><button type="button" data-a="reset" title="Back to the start" aria-label="Back to the start"><svg viewBox="0 0 24 24">${ICO.reset}</svg></button><button type="button" data-a="prev" title="One level back" aria-label="One level back"><svg viewBox="0 0 24 24">${ICO.prev}</svg></button><button type="button" class="play" data-a="play" title="Play" aria-label="Play"><svg viewBox="0 0 24 24">${ICO.play}</svg></button><button type="button" data-a="next" title="One level forward" aria-label="One level forward"><svg viewBox="0 0 24 24">${ICO.next}</svg></button>${(window.TSMedia&&TSMedia.canVideo()&&D.seq&&D.seq.length)?'<button type="button" class="vid" data-a="video" aria-label="Save as video" data-umami-event="save-video"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tsm-tip"><b>Save as video</b><br>The build filling in from level 10 to 60, as a 10-second video for TikTok, Shorts or Discord.</span></button>':""}<span class="lvtxt"></span></div>
  <div class="bar"><div class="marks"></div><input type="range" min="0" max="${N}" value="0" aria-label="Level"><div class="ticks"></div></div></div>`;
@@ -80,10 +80,16 @@ function mount(root,D,opt){opt=opt||{};if(window.TSMedia)TSMedia.css();
  // text view: the page's own level table, or a generated list
  const list=q(".list");
  if(opt.textEl){list.appendChild(opt.textEl);}
- else list.innerHTML=`<div class="tbl"><table><tbody>${D.seq.map((s,j)=>{const x=nameOf(s.t,s.i);return `<tr data-k="${j+1}"><td>${j+10}</td><td><img src="${x.i}" alt="">${esc(x.n)} <span style="color:var(--muted)">${s.r}/${x.m}</span></td><td style="color:var(--muted)">${esc(D.trees[s.t].name)}</td></tr>`;}).join("")}</tbody></table></div>`;
+ else list.innerHTML=`<div class="tbl"><table><tbody>${D.seq.map((s,j)=>{const x=nameOf(s.t,s.i);return `<tr data-k="${j+1}"><td class="n">${j+10}</td><td><img src="${x.i}" alt="">${esc(x.n)} <span style="color:var(--muted)">${s.r}/${x.m}</span></td><td style="color:var(--muted)">${esc(D.trees[s.t].name)}</td></tr>`;}).join("")}</tbody></table></div>`;
  list.addEventListener("click",e=>{const r=e.target.closest("tr[data-k]");if(r){stop();go(+r.dataset.k,true);setMode("anim");}});
  q(".marks").innerHTML=D.seq.map((s,j)=>{const nw=j===0||D.seq[j-1].t!==s.t||D.seq[j-1].i!==s.i;return nw?`<span class="chg" style="left:${(j+1)/N*100}%;background:${TC[s.t]}"></span>`:"";}).join("");
- q(".ticks").innerHTML=[10,20,30,40,50,60].filter(l=>l-9<=N).map(l=>`<span style="left:${(l-9)/N*100}%">${l}</span>`).join("");
+ // Legacy talent "Talented" (owner Dec 8; confirmed: each rank moves the first point one level earlier, rank 5 = level 5, still 51 points)
+ let LG=0;try{LG=Math.max(0,Math.min(5,+localStorage.getItem("ts_leg")||0));}catch(e){}let B=10-LG;
+ const legSel=q(".leg select");legSel.value=String(LG);
+ function levels(){B=10-LG;q(".ticks").innerHTML=[B].concat([10,20,30,40,50,60].filter(l=>l>B&&l-(B-1)<=N)).map(l=>`<span style="left:${(l-(B-1))/N*100}%">${l}</span>`).join("");
+  list.querySelectorAll("tr[data-k]").forEach(r=>{const c=r.querySelector("td.n")||r.querySelector("td");if(c)c.textContent=(+r.dataset.k)+B-1;});}
+ legSel.addEventListener("change",()=>{LG=+legSel.value;try{localStorage.setItem("ts_leg",LG)}catch(e){}levels();paint();if(window.umami)try{umami.track("legacy-talented",{rank:LG})}catch(e){}});
+ levels();
  const seek=q('input[type=range]');
  function compute(kk){P=D.trees.map(t=>t.t.map(()=>0));for(let j=0;j<kk;j++){const s=D.seq[j];P[s.t][s.i]=s.r;}}
  function nextNew(kk){const cur=kk>0?D.seq[kk-1]:null;for(let j=kk;j<N;j++){const s=D.seq[j];if(!cur||s.t!==cur.t||s.i!==cur.i)return s;}return null;}
@@ -93,10 +99,10 @@ function mount(root,D,opt){opt=opt||{};if(window.TSMedia)TSMedia.css();
   const cur=k>0?D.seq[k-1]:null,nx=nextNew(k),act=cur?cur.t:(nx?nx.t:0);
   root.querySelectorAll(".tree").forEach(t=>{t.classList.toggle("dim",+t.dataset.t!==act);t.classList.toggle("on",+t.dataset.t===act);});
   if(!manualTab||playing){showTree=act;manualTab=false;}paintTabs();
-  const lv=k+9;q(".lvtxt").textContent=k?`Level ${lv} · ${k}/${N} points`:"Level 9 · no points yet";seek.value=k;
+  const lv=k+B-1;q(".lvtxt").textContent=k?`Level ${lv} · ${k}/${N} points`:`Level ${B-1} · no points yet`;seek.value=k;
   const nxh=nx?`<div class="nx">Next<b>${esc(nameOf(nx.t,nx.i).n)}</b></div>`:"";
   if(cur){const x=nameOf(cur.t,cur.i);q(".now").innerHTML=`<div class="lv">Level<b>${lv}</b></div><img src="${x.i}" alt=""><div class="mid"><div class="nm">${esc(x.n)}<small>${cur.r}/${x.m} · ${esc(D.trees[cur.t].name)}</small></div><p>${esc(txt(cur))}</p></div>${nxh}`;}
-  else q(".now").innerHTML=`<div class="lv">Level<b>9</b></div><div class="mid"><div class="nm">Press play</div><p>Your first talent point comes at level 10.</p></div>${nxh}`;
+  else q(".now").innerHTML=`<div class="lv">Level<b>${B-1}</b></div><div class="mid"><div class="nm">Press play</div><p>Your first talent point comes at level ${B}.</p></div>${nxh}`;
   list.querySelectorAll("tr[data-k]").forEach(r=>r.classList.toggle("cur",+r.dataset.k===k));
   FX.cur=cur?nodeEl[cur.t][cur.i]:null;FX.next=nx?nodeEl[nx.t][nx.i]:null;
   const pb=q('[data-a="play"]');pb.querySelector("svg").innerHTML=playing?ICO.pause:ICO.play;pb.setAttribute("aria-label",playing?"Pause":"Play");pb.title=playing?"Pause":"Play";

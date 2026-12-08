@@ -259,7 +259,7 @@
   function meLabel(b) {
     var n = ls("ts_name"), r = ls("ts_sup"); b.innerHTML = "";
     if (RANKS[r]) { var im = document.createElement("img"); im.src = BASE + "img/badges/" + r + ".webp"; im.alt = RANKS[r] + " supporter"; b.appendChild(im); }
-    b.appendChild(document.createTextNode(n ? "by " + n : (document.documentElement.classList.contains("pv") ? "Sign this build" : "Your name"))); // "Sign this build": Dec 8 review, preview only
+    b.appendChild(document.createTextNode(n ? "by " + n : "Sign this build")); // Dec 8 review (owner OK)
     b.title = "Your name and supporter badge on saved pictures and videos";
   }
   function meButton(anchor) {
@@ -271,7 +271,7 @@
   }
   function meBox(after) {
     css(); var d = document.createElement("div"); d.className = "tsm-modal";
-    d.innerHTML = '<div class="tsm-card" role="dialog" aria-modal="true" aria-labelledby="tsmMeH"><h3 id="tsmMeH">Your name on the picture</h3>'
+    d.innerHTML = '<div class="tsm-card" role="dialog" aria-modal="true" aria-labelledby="tsmMeH"><h3 id="tsmMeH">Sign this build</h3>'
       + '<p class="tsm-small">Optional. Shows as “by …” on the pictures and videos you save. Kept only in this browser.</p>'
       + '<label for="tsmName">Name</label><input class="tsm-in" id="tsmName" maxlength="24" autocomplete="nickname" placeholder="e.g. your character name">'
       + '<div id="tsmSup"></div><div class="tsm-row" style="margin-top:6px"><button type="button" class="no">Close</button><button type="button" class="yes">Save</button></div></div>';

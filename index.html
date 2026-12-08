@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>try{var q=location.search;if(/[?&]preview=on/.test(q))localStorage.tsPreview='1';if(/[?&]preview=off/.test(q))localStorage.removeItem('tsPreview');var w=/[?&]winter=(on|snow|off)/.exec(q);if(w){localStorage.ts_winter=w[1]}if(localStorage.tsPreview)document.documentElement.classList.add('pv')}catch(e){}</script><style>html:not(.pv) .pvx{display:none!important}</style><style>/* tidy-up proposals (preview) */body{background-repeat:no-repeat}@media(max-width:640px){.top nav a,.ts-top nav a{padding:7px 0}.tree-h button{padding:8px 6px;margin:-8px -6px}}</style><style>@media(min-width:700px){.kbr{display:none!important}}@media(min-width:900px){.calc-grid{grid-template-columns:repeat(3,1fr)}}</style>
+<meta charset="utf-8"><script>try{var q=location.search;if(/[?&]preview=on/.test(q))localStorage.tsPreview='1';if(/[?&]preview=off/.test(q))localStorage.removeItem('tsPreview');var w=/[?&]winter=(on|snow|off)/.exec(q);if(w){localStorage.ts_winter=w[1]}if(localStorage.tsPreview)document.documentElement.classList.add('pv')}catch(e){}</script><style>html:not(.pv) .pvx{display:none!important}</style><style>/* tidy-up proposals (preview) */body{background-repeat:no-repeat}@media(max-width:640px){.top nav a,.ts-top nav a{padding:7px 0}.tree-h button{padding:8px 6px;margin:-8px -6px}}/* Dec 8 review (owner OK) */html:root{--muted:#c2b8a6}.bsec>.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}@media(min-width:1300px){body:has(.bsec) .wrap{max-width:1160px}}@media(max-width:640px){.top nav a[href$="classes/"],.ts-top nav a[href$="classes/"]{display:none}.top nav a[href$="#picker"],.ts-top nav a[href$="#picker"]{order:3;font-size:0}.top nav a[href$="#picker"]::after,.ts-top nav a[href$="#picker"]::after{content:"Races";font-size:14px}.top nav a[href$="changes.html"],.ts-top nav a[href$="changes.html"]{order:4}}</style><style>@media(min-width:700px){.kbr{display:none!important}}@media(min-width:900px){.calc-grid{grid-template-columns:repeat(3,1fr)}}</style>
 <meta name="google-site-verification" content="r0-r96gMwhJH2_-14oqqnnTfwIhLMG3po8NN6wT5RKI">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Best Race for Every Class – WoW Forever | Talentsmith</title>
@@ -296,17 +296,37 @@ footer .wrap{display:flex;flex-direction:column;gap:10px;align-items:center;text
   .fletter{height:42px}img.fletter.al{height:62px}
 }
 @media(prefers-reduced-motion:reduce){.horn:hover img,.sackbtn:hover .coin,.sackbtn.pop .coin{animation:none}}
+
+/* Dec 8 review (owner OK) */
+.mhero{display:none}
+@media(max-width:640px){.hero picture img{aspect-ratio:auto;width:auto;max-width:100%;height:auto;max-height:min(30vh,260px);margin:0 auto;display:block;object-fit:contain}.hero .kicker,.hero .tiles{display:none}.mhero{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.mhead{margin:2px 0 0;font:700 clamp(26px,7vw,34px)/1.15 var(--f-display);color:var(--gold-soft);text-align:center;text-wrap:balance}
+.mhero .calc-go{margin:0}.mhero .calc-go .btn{font-size:19px;padding:15px 26px}
+.mlinks{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0}.mlinks .mbtn{width:min(280px,100%)}#calc>.calc-go{display:none}
+.mbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid rgba(233,180,76,.55);background:rgba(20,18,16,.85);color:var(--gold-soft);font:700 16px var(--f-body);text-decoration:none}}
+@media(min-width:700px){.calc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}.calc-card{display:flex;align-items:center;gap:12px}.calc-card>b{flex:1;margin:0;align-self:center;line-height:1.2}
+.calc-card .cl{display:flex;gap:8px;flex-wrap:nowrap}
+.calc-card .cl a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid rgba(233,180,76,.5);border-radius:8px;color:var(--gold-soft);font-weight:700;font-size:15px;text-decoration:none}
+.calc-card .cl a:hover,.calc-card .cl a:focus-visible{background:rgba(233,180,76,.12)}
+.sec-tog[data-more]{flex-wrap:wrap;row-gap:10px}
+.sec-tog[data-more]::after{content:attr(data-more) " ▸";width:auto;height:auto;border:1px solid rgba(233,180,76,.6);border-radius:999px;padding:6px 14px;font:700 15px/1.1 var(--f-body);letter-spacing:0;text-transform:none;color:var(--gold-soft);transform:none;white-space:nowrap}
+.sec-tog[data-more][aria-expanded="true"]::after{content:"Hide ▴";transform:none}
+@media(max-width:640px){.sec-tog[data-more]{display:flex}.sec-tog[data-more]::after{flex-basis:auto;margin-right:auto}.sec-tog[data-more]{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <div class="gut"><header class="ts-top"><a class="brand" href="./"><img src="img/avatar-sm.webp" alt="" width="34" height="34">Talentsmith</a><nav><a href="classes/">Classes</a><a href="calculator.html">Calculator</a><a href="builds/">Builds</a><a href="changes.html">Changes</a><a href="#picker">Race picker</a><a class="dsk" href="#races">Racials</a></nav><span class="nbs"><a class="nb" href="https://bigdforever.com/" rel="noopener"><img src="img/bigd-icon.webp" alt="" width="16" height="16">BigD</a><a class="nb" href="https://ko-fi.com/bigdforever" rel="noopener"><img src="img/coin.svg" alt="" width="16" height="16">Ko-fi</a></span></header></div>
 <header class="hero">
   <picture>
-    <source media="(max-width:640px)" srcset="img/hero-tall.webp">
     <img src="img/hero-wide.webp" alt="Talentsmith logo: an anvil forging a glowing talent tree inside a stone ring" width="1254" height="617" fetchpriority="high">
   </picture>
   <div class="hero-text gut">
     <h1 class="sr-only">Talentsmith – best race for every class in WoW Forever</h1>
+    <div class="mhero"><!-- Dec 8 review (owner OK): phone first screen; PC keeps the tiles -->
+      <p class="mhead">Plan your WoW Forever build.</p>
+      <p class="calc-go"><a class="btn primary" href="calculator.html">Open the talent calculator</a></p>
+      <p class="mlinks"><a class="mbtn" href="builds/">Ready builds</a><a class="mbtn" href="#picker">Best race for your spec</a></p>
+    </div>
     <p class="kicker">Tools for<br class="kbr"> World of Warcraft: Forever</p>
     <nav class="tiles" aria-label="Main tools">
       <a class="tile" href="calculator.html"><span class="ic"><img class="nw" src="img/art/tile-anvil.webp" alt="" width="62" height="40"></span><span class="tx">Talent calculator<small>All 9 classes</small></span></a>
@@ -319,6 +339,24 @@ footer .wrap{display:flex;flex-direction:column;gap:10px;align-items:center;text
 </header>
 
 <main class="gut">
+  <section id="calc" class="wrap" aria-labelledby="calcH">
+    <div class="sec-head"><span class="gem"></span><h2 id="calcH">Talent calculator</h2></div>
+    <p class="calc-go"><a class="btn primary" href="calculator.html">Open the talent calculator</a></p>
+    <p class="sub">All nine classes with the live talent trees, rank-by-rank values, required level, leveling order and shareable build links.</p>
+    <p class="sub">Want a ready build? Every class has <a href="builds/">meta and off-meta builds with a level-by-level talent order</a>, and <a href="changes.html">Hotfixes &amp; changes</a> tracks every live change.</p>
+    <div class="calc-grid">
+      <div class="calc-card"><img src="img/icons/class-paladin.webp" alt="" width="36" height="36" loading="lazy"><b>Paladin</b><span class="cl"><a href="calculator.html?c=paladin">Calculator</a><a href="classes/paladin.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-warrior.webp" alt="" width="36" height="36" loading="lazy"><b>Warrior</b><span class="cl"><a href="calculator.html?c=warrior">Calculator</a><a href="classes/warrior.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-hunter.webp" alt="" width="36" height="36" loading="lazy"><b>Hunter</b><span class="cl"><a href="calculator.html?c=hunter">Calculator</a><a href="classes/hunter.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-rogue.webp" alt="" width="36" height="36" loading="lazy"><b>Rogue</b><span class="cl"><a href="calculator.html?c=rogue">Calculator</a><a href="classes/rogue.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-priest.webp" alt="" width="36" height="36" loading="lazy"><b>Priest</b><span class="cl"><a href="calculator.html?c=priest">Calculator</a><a href="classes/priest.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-shaman.webp" alt="" width="36" height="36" loading="lazy"><b>Shaman</b><span class="cl"><a href="calculator.html?c=shaman">Calculator</a><a href="classes/shaman.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-mage.webp" alt="" width="36" height="36" loading="lazy"><b>Mage</b><span class="cl"><a href="calculator.html?c=mage">Calculator</a><a href="classes/mage.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-warlock.webp" alt="" width="36" height="36" loading="lazy"><b>Warlock</b><span class="cl"><a href="calculator.html?c=warlock">Calculator</a><a href="classes/warlock.html">Builds</a></span></div>
+      <div class="calc-card"><img src="img/icons/class-druid.webp" alt="" width="36" height="36" loading="lazy"><b>Druid</b><span class="cl"><a href="calculator.html?c=druid">Calculator</a><a href="classes/druid.html">Builds</a></span></div>
+    </div>
+  </section>
+
   <section id="picker" class="wrap" aria-labelledby="pickH">
     <div class="sec-head"><span class="gem"></span><h2 id="pickH">Best race for your spec</h2></div>
     <div class="factions" role="group" aria-label="Faction">
@@ -335,26 +373,10 @@ footer .wrap{display:flex;flex-direction:column;gap:10px;align-items:center;text
     <p class="how">Each racial is scored 0–5 for the spec and content you picked, and the race total is the sum. Scores are our judgement from the current values; open "All racials" to see every one and how to use it.</p>
   </section>
 
-  <section id="calc" class="wrap" aria-labelledby="calcH">
-    <div class="sec-head"><span class="gem"></span><h2 id="calcH">Talent calculator</h2></div>
-    <p class="calc-go"><a class="btn primary" href="calculator.html">Open the talent calculator</a></p>
-    <p class="sub">All nine classes with the live talent trees, rank-by-rank values, required level, leveling order and shareable build links.</p>
-    <p class="sub">Want a ready build? Every class has <a href="builds/">meta and off-meta builds with a level-by-level talent order</a>, and <a href="changes.html">Hotfixes &amp; changes</a> tracks every live change.</p>
-    <div class="calc-grid">
-      <a class="calc-card" href="calculator.html?c=paladin"><img src="img/icons/class-paladin.webp" alt="" width="36" height="36" loading="lazy"><span><b>Paladin</b> – Holy Shock, Oath of Light, Shieldsworn and Unsealed Wrath.</span></a>
-      <a class="calc-card" href="calculator.html?c=warrior"><img src="img/icons/class-warrior.webp" alt="" width="36" height="36" loading="lazy"><span><b>Warrior</b> – Weaponmaster, Reckless Swings, Improved Whirlwind, Bloodthirst and Bastion.</span></a>
-      <a class="calc-card" href="calculator.html?c=hunter"><img src="img/icons/class-hunter.webp" alt="" width="36" height="36" loading="lazy"><span><b>Hunter</b> – Summon Hawk, Lone Wolf, Sniper Shot and petless Survival talents.</span></a>
-      <a class="calc-card" href="calculator.html?c=rogue"><img src="img/icons/class-rogue.webp" alt="" width="36" height="36" loading="lazy"><span><b>Rogue</b> – Mutilate, Shank talents, Flash of Steel, Boot Knife and Death Mark.</span></a>
-      <a class="calc-card" href="calculator.html?c=priest"><img src="img/icons/class-priest.webp" alt="" width="36" height="36" loading="lazy"><span><b>Priest</b> – Penance, Holy Binding, Prayer of Mending and Dark Inspiration.</span></a>
-      <a class="calc-card" href="calculator.html?c=shaman"><img src="img/icons/class-shaman.webp" alt="" width="36" height="36" loading="lazy"><span><b>Shaman</b> – Call of Thunder, Lightning Mastery, Stormstrike and Riptide.</span></a>
-      <a class="calc-card" href="calculator.html?c=mage"><img src="img/icons/class-mage.webp" alt="" width="36" height="36" loading="lazy"><span><b>Mage</b> – Arcane Blast, Heating Up, Ice Lance and Fingers of Frost.</span></a>
-      <a class="calc-card" href="calculator.html?c=warlock"><img src="img/icons/class-warlock.webp" alt="" width="36" height="36" loading="lazy"><span><b>Warlock</b> – Wrack, Soul Link, Demonic Pact, Bane of Havoc and Incinerate.</span></a>
-      <a class="calc-card" href="calculator.html?c=druid"><img src="img/icons/class-druid.webp" alt="" width="36" height="36" loading="lazy"><span><b>Druid</b> – Lacerate, Primal Bite, Bloom and Wild Growth.</span></a>
-    </div>
-  </section>
+
 
   <section id="races" class="wrap" aria-labelledby="raceH">
-    <div class="sec-head"><span class="gem"></span><h2 id="raceH"><button type="button" class="sec-tog" aria-expanded="false" aria-controls="racesBody">Every race &amp; racial</button></h2></div>
+    <div class="sec-head"><span class="gem"></span><h2 id="raceH"><button type="button" class="sec-tog" aria-expanded="false" aria-controls="racesBody" data-more="Show all 10 races">Every race &amp; racial</button></h2></div>
     <div class="sec-body" id="racesBody" hidden>
     <div class="filters" role="group" aria-label="Show races">
       <button type="button" class="chip" data-show="all" aria-pressed="true">All races</button>
@@ -367,7 +389,7 @@ footer .wrap{display:flex;flex-direction:column;gap:10px;align-items:center;text
   </section>
 
   <section id="changes" class="wrap" aria-labelledby="chgH">
-    <div class="sec-head"><span class="gem"></span><h2 id="chgH"><button type="button" class="sec-tog" aria-expanded="false" aria-controls="chgBody">Latest changes</button></h2></div>
+    <div class="sec-head"><span class="gem"></span><h2 id="chgH"><button type="button" class="sec-tog" aria-expanded="false" aria-controls="chgBody" data-more="Show all changes">Latest changes</button></h2></div>
     <div class="sec-body" id="chgBody" hidden>
     <style id="logcss2">.log .lns{display:flex;flex-direction:column;gap:5px}.log .ln{display:block}.log .ln.sp:not(:first-child){margin-top:7px}.log .spl{color:var(--gold-soft);font-weight:700}.log em.up,.log em.dn{font-style:normal;font-weight:700}.log em.up{color:#6fd08c}.log em.dn{color:#ff8571}</style><ol class="log">
       <li><details open><summary><time>Dec 8</time><span class="gist">Dec 7 hotfixes – the rest of the class tuning is now live; early Priest and Hunter talents removed</span></summary><ul class="items"><li><b class="tg c-druid">Druid</b><span class="lns"><span class="ln sp"><b class="spl">Feral (bear):</b> the Dec 4 bear tuning is now live: Natural Reaction up to <em class="up">+10%</em> dodge, Thick Hide <em class="up">1/2/3</em> armor per level, Lacerate <em class="up">20%</em> weapon damage per stack, and lower threat on Maul, Lacerate and Primal Bite.</span></span></li><li><b class="tg c-hunter">Hunter</b><span class="lns"><span class="ln">Some Hunter talents from the early development of Forever could be taken by mistake – removed, and the points spent on them refunded (Blizzard does not name them).</span><span class="ln">Blizzard confirms the Hunter tuning went live last week (Dec 4).</span></span></li><li><b class="tg c-paladin">Paladin</b><span class="lns"><span class="ln">The Dec 4 Paladin tuning is now live: Righteous Fury <em class="up">80%</em> threat, Improved Righteous Fury <em class="up">4/8/12%</em>, Seal of Fury, Judgement of Fury and Holy Shield about <em class="dn">18%</em> less damage with a <em class="up">100%</em> Seal of Fury absorb, Holy Shock base healing <em class="up">+20%</em>, Oath of Light about <em class="up">50%</em> stronger.</span></span></li><li><b class="tg c-priest">Priest</b><span class="lns"><span class="ln sp"><b class="spl">Shadow:</b> now live: Shadow Weaving <em class="up">3%</em> per stack, Improved Mind Flay <em class="up">18/25%</em> per tick.</span><span class="ln">Some Priest talents from the early development of Forever could be taken by mistake – removed, and the points spent on them refunded (Blizzard does not name them).</span></span></li><li><b class="tg c-rogue">Rogue</b><span class="lns"><span class="ln">The Dec 4 Rogue tuning is now live: Eviscerate <em class="up">+11%</em>, Deadly Poison <em class="up">+35%</em>, Instant Poison <em class="up">+20%</em>, Garrote and Rupture <em class="up">+18%</em>, plus the Mutilate, Aggression, Hemorrhage, Boot Knife and Death Mark buffs.</span></span></li><li><b class="tg c-shaman">Shaman</b><span class="lns"><span class="ln">Now live: Call of Thunder <em class="up">50%</em> cheaper Lightning Bolt and Chain Lightning, Lightning Mastery <em class="up">2 min</em> cooldown, Maelstrom Weapon <em class="up">+1/3/5/7/9%</em> spell hit and <em class="up">3/6/9/12/15%</em> Lightning Bolt damage per stack.</span></span></li><li><b class="tg gen">Talentsmith</b><span class="lns"><span class="ln">Checked against Blizzard&#39;s Dec 7 hotfix list.</span><span class="ln">Every value matches what the calculator has had since Dec 4, so no numbers changed.</span><span class="ln">Blizzard says more tuning may come as players reach 60 and get better gear.</span><span class="ln">None of the builds needed changing.</span></span></li></ul></details></li>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>try{var q=location.search;if(/[?&]preview=on/.test(q))localStorage.tsPreview='1';if(/[?&]preview=off/.test(q))localStorage.removeItem('tsPreview');var w=/[?&]winter=(on|snow|off)/.exec(q);if(w){localStorage.ts_winter=w[1]}if(localStorage.tsPreview)document.documentElement.classList.add('pv')}catch(e){}</script><style>html:not(.pv) .pvx{display:none!important}</style><style>/* tidy-up proposals (preview) */body{background-repeat:no-repeat}@media(max-width:640px){.top nav a,.ts-top nav a{padding:7px 0}.tree-h button{padding:8px 6px;margin:-8px -6px}}</style>
+<meta charset="utf-8"><script>try{var q=location.search;if(/[?&]preview=on/.test(q))localStorage.tsPreview='1';if(/[?&]preview=off/.test(q))localStorage.removeItem('tsPreview');var w=/[?&]winter=(on|snow|off)/.exec(q);if(w){localStorage.ts_winter=w[1]}if(localStorage.tsPreview)document.documentElement.classList.add('pv')}catch(e){}</script><style>html:not(.pv) .pvx{display:none!important}</style><style>/* tidy-up proposals (preview) */body{background-repeat:no-repeat}@media(max-width:640px){.top nav a,.ts-top nav a{padding:7px 0}.tree-h button{padding:8px 6px;margin:-8px -6px}}/* Dec 8 review (owner OK) */html:root{--muted:#c2b8a6}.bsec>.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}@media(min-width:1300px){body:has(.bsec) .wrap{max-width:1160px}}@media(max-width:640px){.top nav a[href$="classes/"],.ts-top nav a[href$="classes/"]{display:none}.top nav a[href$="#picker"],.ts-top nav a[href$="#picker"]{order:3;font-size:0}.top nav a[href$="#picker"]::after,.ts-top nav a[href$="#picker"]::after{content:"Races";font-size:14px}.top nav a[href$="changes.html"],.ts-top nav a[href$="changes.html"]{order:4}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WoW Forever Talent Calculator – All 9 Classes | Talentsmith</title>
 <meta name="description" content="WoW Forever talent calculator for all 9 classes with the live talent trees, rank-by-rank values, level requirements, leveling order and shareable build links.">
@@ -222,7 +222,18 @@ footer{border-top:1px solid var(--edge);margin-top:32px;padding-block:22px 36px;
 .pmtxt .bad{color:var(--ember)}
 .pmtxt .nx .rk-l{color:var(--green)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-#playBtn.off{opacity:.45;pointer-events:none;box-shadow:none}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}#playBtn{background:linear-gradient(180deg,#3fd585,#1f9d57);color:#fff;border:0;border-radius:999px;font:700 15px/1 var(--f-body);text-transform:none;letter-spacing:.01em;gap:9px;padding:6px 18px 6px 6px;box-shadow:0 4px 14px rgba(47,191,113,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}#playBtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(47,191,113,.5),inset 0 1px 0 rgba(255,255,255,.3)}#playBtn .pi{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;flex:none}#playBtn .pi svg{width:14px;height:14px;fill:#fff;margin-left:2px}</style>
+#playBtn.off{opacity:.45;pointer-events:none;box-shadow:none}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}#playBtn{background:linear-gradient(180deg,#3fd585,#1f9d57);color:#fff;border:0;border-radius:999px;font:700 15px/1 var(--f-body);text-transform:none;letter-spacing:.01em;gap:9px;padding:6px 18px 6px 6px;box-shadow:0 4px 14px rgba(47,191,113,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,box-shadow .15s}#playBtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(47,191,113,.5),inset 0 1px 0 rgba(255,255,255,.3)}#playBtn .pi{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;flex:none}#playBtn .pi svg{width:14px;height:14px;fill:#fff;margin-left:2px}
+/* Dec 8 review (owner OK): Copy build link is the main button; My builds + Meta 2 slots each, Compare 1; Play 3 slots + Reset 2; build-complete buttons all one height */
+.act #share{grid-column:1/5;grid-row:1;background:linear-gradient(180deg,#f6d68e,#e9b44c);color:#1a1207;border-color:#e9b44c;font-weight:800}
+.act #saveImg{grid-column:5;grid-row:1}
+.act #mine{grid-column:1/3;grid-row:2}.act #presetBtn{grid-column:3/5;grid-row:2}.act #cmpBtn{grid-column:5;grid-row:2}
+.act #playBtn{grid-column:1/4;grid-row:3}.act #reset{grid-column:4/6;grid-row:3;width:auto}
+.donebar{align-items:stretch}.donebar .dt{align-self:center}
+.donebar .btn,.donebar .tsm-me{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}.donebar .tsm-me{height:auto;align-self:stretch;white-space:normal;flex:1 1 0;max-width:none;font:700 15px/1.15 var(--f-body)}
+/* tree pills on phones (the three trees scroll sideways) */
+.tpills{display:none}
+@media(max-width:699px){.tpills{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}.tpills button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid var(--edge,#2c3242);border-radius:999px;font:700 15px var(--f-body);color:var(--muted)}.tpills button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}.tpills button.on{color:var(--gold-soft);border-color:var(--gold)}.tpills button.on::before{opacity:1}.tpills button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}}
+</style>
 <script>window.__tsExpert=/[?&]expert=1/.test(location.search);</script>
 </head>
 <body>
@@ -1121,5 +1132,13 @@ setClass("paladin"); load(); render(); renderMine();
 TSMedia.twoTap(sb,()=>{const n=pts.reduce((a,t)=>a+t.reduce((b,x)=>b+x,0),0);if(!n){if(typeof toast==="function")toast("Spend some points first");return;}
  const m={cls,clsName:CLASSES[cls].name,title:"My "+CLASSES[cls].name+" build",ranks:pts,trees:TREES.map(tr=>({name:tr.name,bg:"img/trees/"+treeBg(tr.name)+".webp",icon:"img/specs/"+cls+"-"+slug(tr.name)+".webp",t:tr.t.map(x=>({n:x[0],m:x[1],r:x[2],c:x[3],i:"img/talents/"+icon(x[0])+".webp"}))}))};
  TSMedia.image(m);});TSMedia.meButton(document.getElementById("doneImg"));})();</script>
+<script>/* Dec 8 review (owner OK): tree pills on phones */
+(function(){var trees=document.getElementById("trees");if(!trees)return;var dots=document.createElement("div");dots.className="tpills";dots.setAttribute("role","tablist");dots.setAttribute("aria-label","Trees");trees.parentNode.insertBefore(dots,trees);
+function mark(){var x=trees.scrollLeft,best=0,d=1e9;Array.prototype.forEach.call(trees.children,function(t,i){var dd=Math.abs(t.offsetLeft-trees.offsetLeft-x);if(dd<d){d=dd;best=i}});Array.prototype.forEach.call(dots.children,function(b,i){b.classList.toggle("on",i===best);b.setAttribute("aria-selected",i===best)})}
+function draw(){dots.innerHTML=Array.prototype.map.call(trees.children,function(t,i){var h=t.querySelector(".tree-h h2");return '<button type="button" role="tab" data-i="'+i+'">'+(h?h.textContent.trim():"Tree "+(i+1))+"</button>"}).join("");
+ Array.prototype.forEach.call(dots.children,function(b){b.onclick=function(){var t=trees.children[+b.getAttribute("data-i")];trees.scrollTo({left:t.offsetLeft-trees.offsetLeft,behavior:"smooth"})}});mark()}
+trees.addEventListener("scroll",function(){requestAnimationFrame(mark)},{passive:true});
+new MutationObserver(function(){var n=trees.querySelectorAll(".tree-h h2");if(dots.children.length!==trees.children.length||Array.prototype.some.call(dots.children,function(b,i){var h=trees.children[i]&&trees.children[i].querySelector(".tree-h h2");return h&&b.textContent!==h.textContent.trim()}))draw()}).observe(trees,{childList:true,subtree:true});draw()})();
+</script>
 </body>
 </html>

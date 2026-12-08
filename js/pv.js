@@ -17,8 +17,7 @@
   + "html.pv.scr #tsSnow{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 580px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 580px));mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 580px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 580px))}}"
   /* P2 readability: brighter secondary text everywhere */
   + "html.pv{--muted:#c2b8a6}"
-  /* P3 nav: Calculator · Builds · Races · Changes (+ Classes on wide screens); BigD moves to the footer */
-  + "html.pv header .nbs .nb[href^='https://bigdforever.com']{display:none}"
+  /* P3 nav: Calculator · Builds · Races · Changes (+ Classes on wide screens); BigD chip stays at the top (owner Dec 8) */
   + "html.pv .pvbigd{margin:10px 0 0;font-size:16px}html.pv .pvbigd a{color:var(--gold-soft)}"
   + "@media(max-width:699px){html.pv header nav .pvw{display:none}}"
   /* P4 hidden prototype pages: badge off */
@@ -58,8 +57,6 @@
   /* nav */
   var nav = $("header.top nav, header.ts-top nav");
   if (nav) nav.innerHTML = '<a href="' + BASE + 'calculator.html">Calculator</a><a href="' + BASE + 'builds/">Builds</a><a href="' + (BASE || "./") + '#picker">Races</a><a href="' + BASE + 'changes.html">Changes</a><a class="pvw" href="' + BASE + 'classes/">Classes</a>';
-  var foot = $("footer .wrap") || $("footer");
-  if (foot && !foot.querySelector('a[href*="bigdforever.com"]')) { var p = document.createElement("p"); p.className = "pvbigd"; p.innerHTML = 'Partner site: <a href="https://bigdforever.com/" rel="noopener">BigD Forever</a>'; foot.appendChild(p); }
 
   + "@media(min-width:1300px){html.pv .wrap{max-width:1160px}}"
   /* HOME */

@@ -259,7 +259,7 @@
   function meLabel(b) {
     var n = ls("ts_name"), r = ls("ts_sup"); b.innerHTML = "";
     if (RANKS[r]) { var im = document.createElement("img"); im.src = BASE + "img/badges/" + r + ".webp"; im.alt = RANKS[r] + " supporter"; b.appendChild(im); }
-    b.appendChild(document.createTextNode(n ? "by " + n : "Your name"));
+    b.appendChild(document.createTextNode(n ? "by " + n : (document.documentElement.classList.contains("pv") ? "Sign this build" : "Your name"))); // "Sign this build": Dec 8 review, preview only
     b.title = "Your name and supporter badge on saved pictures and videos";
   }
   function meButton(anchor) {

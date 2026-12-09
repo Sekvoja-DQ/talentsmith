@@ -313,6 +313,14 @@ footer .wrap{display:flex;flex-direction:column;gap:10px;align-items:center;text
 .sec-tog[data-more][aria-expanded="true"]::after{content:"Hide ▴";transform:none}
 @media(max-width:640px){.sec-tog[data-more]{display:flex}.sec-tog[data-more]::after{flex-basis:auto;margin-right:auto}.sec-tog[data-more]{flex-direction:column;align-items:flex-start}}
 </style>
+<style id="pc-dec9">/* Owner Dec 9 PC review – preview only (html.pv) until approved */
+@media(min-width:701px){
+html.pv .hero .tiles{grid-template-columns:repeat(2,210px);gap:12px}
+html.pv .hero .tiles .tile:first-child{grid-column:1/-1;justify-self:center;width:464px;min-height:84px;font-size:21px;gap:16px}
+html.pv .hero .tiles .tile:first-child .ic img{height:54px;width:auto}
+html.pv .hero .tiles .tile:first-child .tx{font-size:22px}html.pv .hero .tiles .tile:first-child .tx small{font-size:14.5px}
+html.pv .hero picture img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}}
+</style>
 </head>
 <body>
 <div class="gut"><header class="ts-top"><a class="brand" href="./"><img src="img/avatar-sm.webp" alt="" width="34" height="34">Talentsmith</a><nav><a href="classes/">Classes</a><a href="calculator.html">Calculator</a><a href="builds/">Builds</a><a href="changes.html">Changes</a><a href="#picker">Race picker</a><a class="dsk" href="#races">Racials</a></nav><span class="nbs"><a class="nb" href="https://bigdforever.com/" rel="noopener"><img src="img/bigd-icon.webp" alt="" width="16" height="16">BigD</a><a class="nb" href="https://ko-fi.com/bigdforever" rel="noopener"><img src="img/coin.svg" alt="" width="16" height="16">Ko-fi</a></span></header></div>
@@ -467,7 +475,7 @@ const RACES=[
   ["Artisan's Precision","Passive","+1% hit chance with spells and attacks.","Oct 26: replaces Earth's Wrath"],
   ["Big Game Hunter","Passive","+5% damage against Beasts."]]},
  {id:"nightelf",name:"Night Elf",fac:A,cls:["Warrior","Hunter","Rogue","Priest","Druid"],r:[
-  ["Elune's Light","Active","+10% critical strike chance for 15 sec.","Cooldown not confirmed"],
+  ["Elune's Light","Active","+10% critical strike chance for 15 sec."],
   ["Shadowmeld","Active","Stealth while standing still."],
   ["Quickness","Passive","+1% dodge and +2% movement speed that stacks with other speed bonuses."],
   ["Wisp Spirit","Passive","+75% movement speed while dead."]]},
@@ -520,7 +528,7 @@ const RULES={
  "Plainsrunning":(b,c)=>[pick(c,3,0,3),pick(c,"Free run speed between quests before you have a mount.","Little use in instances.","Chase or kite on foot; damage weakens it. Lost while carrying a flag.")],
  "Endurance":(b,c)=>[b.role==="tank"?pick(c,1,3,2):pick(c,1,1,2),"Passive: 5% more health."],
  "Berserking":(b,c)=>[b.role==="healer"?pick(c,1,3,2):b.role==="tank"?pick(c,2,2,2):pick(c,2,3,3),
-   pick(c,"Speeds up kills on hard pulls; 3 min cooldown.","Pre-pop 1–2 sec before the pull or save it for the burn phase.",b.role==="healer"?"Fast heals when your team is being trained.":"Pair with your burst cooldowns for a kill.")],
+   pick(c,"Speeds up kills on hard pulls; 3 min cooldown.",b.role==="healer"?"Use it for a burst of fast heals.":"Use it for a damage burst.",b.role==="healer"?"Fast heals when your team is being trained.":"Pair with your burst cooldowns for a kill.")],
  "Rapid Regeneration":(b,c)=>[pick(c,b.mana?3:4,0,0),pick(c,"Use between pulls instead of eating: 50% health in 6 sec.","Cancelled by acting – too slow mid-fight.","Cancelled by damage, so rarely usable.")],
  "Regeneration":(b,c)=>[pick(c,b.mana?2:3,0,1),"Passive: faster health regen, some of it in combat."],
  "Beast Slaying":(b,c)=>[pick(c,3,1,0),pick(c,"Many leveling mobs are beasts.","Few beast bosses.","Not worth anything in PvP.")],
@@ -539,11 +547,11 @@ const RULES={
  "Perception":(b,c)=>[pick(c,0,0,2),"Spots stealthed Rogues and Druids."],
  "Ruthless":(b,c)=>[b.role==="healer"?pick(c,1,b.mana&&b.id==="holy"?3:2,1):b.role==="tank"?pick(c,1,1,1):pick(c,2,3,2),"Passive 1% crit on everything."],
  "The Human Spirit":(b,c,cls)=>[!b.mana?pick(c,2,0,0):b.role==="healer"?pick(c,3,4,2):b.role==="caster"?pick(c,cls==="Priest"?4:3,3,2):pick(c,2,2,1),"10% more Spirit: faster mana and health regen."],
- "Stoneform":(b,c)=>[b.role==="tank"?pick(c,1,3,4):pick(c,1,1,4),pick(c,"Clears poisons and diseases from mobs.","Tank cooldown: 10% less physical damage, clears bleeds.","Clears Rogue poisons and Warrior bleeds.")],
+ "Stoneform":(b,c)=>[b.role==="tank"?pick(c,1,3,4):pick(c,1,1,4),pick(c,"Clears poisons and diseases from mobs.","Tank cooldown: 10% less physical damage, clears bleeds.","Clears poisons, diseases and bleeds.")],
  "Find Treasure":(b,c)=>[pick(c,1,0,0),"Finds extra chests while leveling."],
  "Artisan's Precision":(b,c)=>[b.role==="healer"?0:b.role==="tank"?pick(c,1,3,2):pick(c,1,4,2),b.role==="healer"?"Heals don't miss.":"1% hit: raid bosses need hit to stop misses."],
  "Big Game Hunter":(b,c)=>[pick(c,3,1,0),"Passive: +5% damage against Beasts."],
- "Elune's Light":(b,c)=>[b.role==="tank"?pick(c,1,1,1):b.role==="healer"?pick(c,1,2,2):pick(c,2,3,3),"+10% crit for 15 sec. Cooldown not confirmed."],
+ "Elune's Light":(b,c)=>[b.role==="tank"?pick(c,1,1,1):b.role==="healer"?pick(c,1,2,2):pick(c,2,3,3),"+10% crit for 15 sec."],
  "Shadowmeld":(b,c)=>[pick(c,2,0,3),pick(c,"Hide to drink or skip mobs.","No use in instances.","Drop out of sight to reset or ambush.")],
  "Quickness":(b,c)=>[b.role==="tank"?pick(c,1,2,2):pick(c,1,0,2),"1% dodge and 2% run speed."],
  "Wisp Spirit":(b,c)=>[pick(c,2,1,0),"Faster corpse runs."],
@@ -580,7 +588,25 @@ const OVR={
  "Priest|shadow|pvp":{"Rapid Regeneration":1},"Priest|smite|pvp":{"Rapid Regeneration":1},
  "Priest|disc|pve":{"Dark Sacrifice":4,"Shadowguard":0,"Hex of Weakness":0,"Beast Slaying":0},
  "Priest|holy|pve":{"Dark Sacrifice":4,"Shadowguard":0,"Hex of Weakness":0,"Beast Slaying":0},
- "Mage|dps|pvp":{"Touch of the Grave":3}
+ "Mage|dps|pvp":{"Touch of the Grave":3},
+ /* Owner's Dec 9 review: Warrior, Druid, Rogue, Hunter */
+ "Warrior|dps|lvl":{"Touch of the Grave":4,"The Human Spirit":1,"Beast Slaying":2},
+ "Warrior|tank|lvl":{"The Human Spirit":1,"Big Game Hunter":2,"Stoneform":2,"Wisp Spirit":1,"Wind Blessed":2,"Beast Slaying":2},
+ "Druid|bear|lvl":{"Plainsrunning":2,"Endurance":3,"Quickness":2},
+ "Druid|bear|pve":{"Endurance":5,"War Stomp":4,"Plainsrunning":0,"Cultivation":0,"Skysight":0,"Quickness":3},
+ "Druid|bear|pvp":{"War Stomp":5,"Plainsrunning":1,"Endurance":5,"Walk on Air":2,"Wind Blessed":2,"Wisp Spirit":0,"Elune's Light":2,"Quickness":3,"Shadowmeld":3},
+ "Druid|cat|lvl":{"Plainsrunning":2,"War Stomp":3,"Endurance":2,"Cultivation":0,"Skysight":2,"Wind Blessed":3,"Elune's Light":3,"Wisp Spirit":1,"Shadowmeld":3,"Quickness":2},
+ "Druid|cat|pvp":{"Plainsrunning":1,"War Stomp":5,"Endurance":3},
+ "Druid|balance|lvl":{"Plainsrunning":2,"War Stomp":3,"Endurance":2,"Wisp Spirit":1},
+ "Druid|balance|pve":{"Elune's Light":4},
+ "Druid|balance|pvp":{"Plainsrunning":2,"Endurance":3,"Elune's Light":3,"Shadowmeld":3,"Quickness":2},
+ "Druid|resto|lvl":{"Plainsrunning":2,"War Stomp":1,"Endurance":1,"Wind Blessed":3,"Elemental Insight":0,"Wisp Spirit":1,"Elune's Light":2},
+ "Druid|resto|pve":{"Elemental Insight":0},
+ "Druid|resto|pvp":{"Plainsrunning":1,"War Stomp":4,"Endurance":3,"Elemental Insight":0},
+ "Rogue|dps|lvl":{"Touch of the Grave":4},
+ "Rogue|dps|pve":{"Hardiness":0,"Touch of the Grave":2},
+ "Rogue|dps|pvp":{"Walk on Air":1,"Wind Blessed":3,"Ruthless":3,"Shadowmeld":2,"Elune's Light":4},
+ "Hunter|pet|lvl":{"Rapid Regeneration":1,"Regeneration":1,"Berserking":3,"Beast Slaying":2,"Wind Blessed":3,"Plainsrunning":2,"War Stomp":2,"Endurance":2,"Elune's Light":3,"Shadowmeld":2,"Wisp Spirit":1,"Quickness":1,"Big Game Hunter":2,"Stoneform":1,"Find Treasure":1,"Artisan's Precision":2,"The Human Spirit":1}
 };
 function racialsFor(race,cls){return race.r.concat(cls==="Priest"?(PRIEST_SPELLS[race.id]||[]):[]);}
 function scoreRace(race,cls,b,ctx){
@@ -658,6 +684,7 @@ document.addEventListener("click",e=>{
 renderRaces(); sync();
 </script>
 <script src="faction-fx.js" defer></script>
+<script>/* remember the faction the visitor picks (gift tag picture in the calculator) */document.querySelectorAll(".fac-btn[data-fac]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.ts_fac=b.dataset.fac}catch(e){}}));</script>
 <script>(()=>{const set=(b,o)=>{b.setAttribute("aria-expanded",o);document.getElementById(b.getAttribute("aria-controls")).hidden=!o;};
 const open=id=>{const sec=id&&document.getElementById(id);const b=sec&&sec.querySelector(".sec-tog");if(b) set(b,true);};
 document.querySelectorAll(".sec-tog").forEach(b=>b.addEventListener("click",()=>set(b,b.getAttribute("aria-expanded")!=="true")));

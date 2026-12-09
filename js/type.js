@@ -13,7 +13,7 @@
     ],
     buttons: [
       ".wrap>p>a.btn {padding-left:11px;padding-right:11px}",
-      ".act {grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr) 46px}",
+      "@phone .act {grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr) 46px}",
       ".act>#presetBtn {white-space:nowrap;padding-left:6px;padding-right:6px}",
       ".act>.btn, .act>a.btn, p.bact .btn, p.bact button, p.bpair .btn, p.cmp-act .btn, .wrap>p>a.btn, details.help>summary, .tsp .tabs>button, .tp-top .seg>button, .tpills>button, .tree-h>span {font-size:15.5px}"
     ],
@@ -36,10 +36,10 @@
   var pick = only ? only.split(",") : null;
   var css = Object.keys(G).map(function (k) {
     var rules = G[k].map(function (r) {
-      var pc = r.indexOf("@pc ") === 0; if (pc) r = r.slice(4);
+      var pc = r.indexOf("@pc ") === 0, ph = r.indexOf("@phone ") === 0; if (pc) r = r.slice(4); if (ph) r = r.slice(7);
       var sel = r.split("{")[0], dec = r.split("{")[1].replace(/;?}$/, "");
       var out = sel.split(",").map(function (s) { return H + s.trim(); }).join(",") + "{" + dec.split(";").map(function (d) { return d + "!important"; }).join(";") + "}";
-      return pc ? "@media (min-width:701px){" + out + "}" : out;
+      return pc ? "@media (min-width:701px){" + out + "}" : ph ? "@media (max-width:700px){" + out + "}" : out;
     }).join("\n");
     if (!pick || pick.indexOf(k) > -1) return rules;
     return ["phone", "pc"].filter(function (d) { return pick.indexOf(k + "-" + d) > -1; }).map(function (d) { return "@media " + MQ[d] + "{" + rules + "}"; }).join("\n");

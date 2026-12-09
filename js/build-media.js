@@ -72,9 +72,9 @@
     // trees
     var GH = m.gift ? 118 : 0;
     if (m.gift) { // gift tag (mockup Dec 7): presents + "A gift for X" + "from Y"
-      var gx = 48 + WX, gy = y0 + 40, gh = 96, gw = A.gift ? A.gift.width * gh / A.gift.height : 0;
+      var gx = 48 + WX, gy = y0 + 40, gh = 96, gfac = ""; try { gfac = localStorage.getItem("ts_fac") || ""; } catch (e) {} var ghalf = A.gift ? A.gift.width / 2 : 0, gw = A.gift ? ghalf * gh / A.gift.height : 0; // one present: Horde (left) if the visitor picked Horde, else the blue Alliance one (owner Dec 9)
       g.save(); g.fillStyle = "rgba(233,180,76,.10)"; g.strokeStyle = "rgba(233,180,76,.55)"; g.lineWidth = 2; rr(g, gx, gy, W - 2 * gx, gh + 16, 16); g.fill(); g.stroke(); g.restore();
-      if (A.gift) g.drawImage(A.gift, gx + 14, gy + 8, gw, gh);
+      if (A.gift) g.drawImage(A.gift, gfac === "horde" ? 0 : ghalf, 0, ghalf, A.gift.height, gx + 14, gy + 8, gw, gh);
       g.textBaseline = "middle"; g.textAlign = "left"; g.font = "700 44px " + FD; g.fillStyle = GOLD2;
       g.fillText("A gift for " + String(m.gift).slice(0, 20), gx + gw + 32, gy + (m.by ? 42 : 56));
       if (m.by) { g.font = "600 30px " + FB; g.fillStyle = MUTED; g.fillText("from " + String(m.by).slice(0, 24), gx + gw + 32, gy + 86); }

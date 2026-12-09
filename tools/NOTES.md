@@ -314,3 +314,18 @@ Owner: bigger where it helps reading, but the same size for the same kind of tex
 Checked all pages at 390 px with preview on vs off: no labels or buttons gained a line (Meta / Off-meta kept on one line, player level text left at 14).
 - Dec 9 13:30 – type preview split into six groups (desc 17, notes 15.5, buttons 15.5, menu 15.5, tags 13/14, footer 14.5), each approved on its own in the Desk; ?tpv=desc,notes shows only those groups. Buttons group gives the calculator's Meta / Off-meta more room (grid 1 .7 1.2 1 46px) so it fits at 360 px. Home stamp shortened to "Checked against the live game, updated …" so it stays one line.
 - Dec 9 14:20 – type preview decided separately for phone (≤700 px) and PC: ?tpv=desc-phone,menu-pc etc.; tpv read from the navigation entry (calculator rewrites its URL). PC menu: the Race picker link also 15.5 (it shows full text on PC).
+
+## Dec 9 evening – owner's class review (Warrior, Druid, Rogue, Hunter) + PC review
+Live:
+- Racial scores: OVR entries in index.html for Warrior dps/tank lvl, Druid bear/cat/balance/resto, Rogue dps, Hunter pet lvl (see tools/REVIEW-DEC9.md, owner's answers 18:35).
+  Berserking raid tip now "Use it for a damage burst." (healers: "a burst of fast heals"); Stoneform PvP tip "Clears poisons, diseases and bleeds."; Elune's Light "cooldown not confirmed" removed.
+- Builds: Arms two-hander Lingering Rage→Piercing Howl; Fury dual-wield Lingering Rage→Improved Execute 1; Protection shield tank Cruelty 2→Deflection 4;
+  Arms PvP Lingering Rage 4→Blood Craze 3 + Weaponmaster 5; Druid bear tank rebuilt (Thick Hide 3, Natural Reaction 5, no Predatory Discipline/Shifting Power/Shredding Attacks, Rend and Tear 4);
+  Pure bear Furor 5→2 + Thick Hide 3; Resto Druid Moonglow 3→1 + Tranquil Spirit 2; Hunter melee Survival with pet rebuilt to the owner's list
+  (Expose Prey must be 2 for Lacerating Strikes, so Survival Tactics dropped to stay at 51).
+- Gift a build: the picture shows one present – Horde if the visitor picked Horde in the race picker (localStorage ts_fac), else the blue Alliance one.
+Preview only (html.pv):
+- Home PC (≥701 px): calculator tile on top, 464 px wide (middle of the old first tile to middle of the old last tile), bigger text; Ready builds + Find your race 210 px below; hotfix banner unchanged; hero picture left/right edges fade out (mask).
+- Calculator PC: build-complete bar buttons line up with the buttons above (Copy + Save picture under My builds, Sign this build under Meta / Off-meta … compare button). Script at the end of calculator.html.
+- Builds index PC: "Compare two builds" bigger; class link row hidden on PC (kept on phone).
+- type.js: the phone-only Meta button grid now really phone-only (@phone).

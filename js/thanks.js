@@ -16,7 +16,7 @@
     }
   } catch (e) {}
   // NEW since last visit, class filter on Changes, raid-ready line (owner approved Dec 9)
-  try { if (document.currentScript) { var nw = document.createElement("script"); nw.src = document.currentScript.src.replace(/thanks\.js.*$/, "news.js?v=1"); document.head.appendChild(nw); } } catch (e) {}
+  try { if (document.currentScript) { var nw = document.createElement("script"); nw.src = document.currentScript.src.replace(/thanks\.js.*$/, "news.js?v=3"); document.head.appendChild(nw); } } catch (e) {}
   if (/[?&]expert=1/.test(location.search)) return;
   var now = Date.now(), last = +get("ts_vt") || 0, n = +get("ts_vn") || 0;
   if (!last || now - last > GAP) { n++; set("ts_vn", String(n)); }

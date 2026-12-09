@@ -302,3 +302,9 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - Raid-ready date: tools/gen-pages.js rewrites /*HOT*/"…"/*HOT*/ in js/news.js from the newest "Mon D hotfixes" gist in the home log.
 - 3 vote/week1.html approved; stays unlinked and noindex until the real meters after the first raid week.
 - Owner asked about a poll page in the future – proposed a single Polls page (current poll on top, past results folded) once week1 has meters.
+
+## Dec 9 – text fit (after Main reverted the text-size bump in 254ee32)
+- Build pages, Other builds cards: phone puts the icon above the name, so names break between words ("Marksmanship / Lone Wolf", not "Marksmansh-ip"); desktop cards min 240 px so names like "Fire Combustion" stay on one line.
+- Home hotfix banner: gen-pages drops the repeated "Dec 8 hotfix:" prefix (the title already shows the date).
+- Calculator raid-ready line: "✓ Checked against hotfixes up to <date>." (one line on phone).
+- Checked against the pre-bump site (2a26d4a) at 390 px: no other labels gained lines.

@@ -60,7 +60,7 @@
   var sum = $(".bar[aria-label='Build summary']");
   if (sum && !$(".pvready")) {
     var p = document.createElement("p"); p.className = "pvready";
-    p.innerHTML = "<b>✓</b> Talent values checked against Blizzard's hotfixes up to <b>" + HOT + "</b>.";
+    p.innerHTML = "<b>✓</b> Checked against hotfixes up to <b>" + HOT + "</b>.";
     sum.insertBefore(p, $(".act", sum));
   }
 })();

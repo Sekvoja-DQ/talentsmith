@@ -231,6 +231,10 @@ footer{border-top:1px solid var(--edge);margin-top:32px;padding-block:22px 36px;
 .donebar{align-items:stretch}.donebar .dt{align-self:center}
 .donebar .btn,.donebar .tsm-me{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}.donebar .tsm-me{height:auto;align-self:stretch;white-space:normal;flex:1 1 0;max-width:none;font:700 15px/1.15 var(--f-body)}
 /* tree pills on phones (the three trees scroll sideways) */
+
+/* Gift a build: only while the winter look is on */
+#doneGift{display:none}html.winter #doneGift{display:inline-flex;flex:1 1 100%;gap:10px;justify-content:center}
+#doneGift img{height:24px;width:auto}
 .tpills{display:none}
 @media(max-width:699px){.tpills{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}.tpills button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:1px solid var(--edge,#2c3242);border-radius:999px;font:700 15px var(--f-body);color:var(--muted)}.tpills button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}.tpills button.on{color:var(--gold-soft);border-color:var(--gold)}.tpills button.on::before{opacity:1}.tpills button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}}
 </style>
@@ -279,7 +283,7 @@ footer{border-top:1px solid var(--edge);margin-top:32px;padding-block:22px 36px;
       <a class="tsm-btn" id="cmpBtn" href="compare.html" data-umami-event="compare-open" aria-label="Compare this build with a ready build"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="6" height="14" rx="1.8" fill="#3d8bff"/><rect x="14" y="5" width="6" height="14" rx="1.8" fill="#ff3b3b"/></svg><span class="tsm-tip"><b>Compare</b><br>Put your build next to a ready build and see every point that differs.</span></a>
     </div>
   </div>
-  <div class="donebar" id="doneBar" hidden><span class="dt"><b>✓ Build complete.</b> Keep it or share it:</span><button type="button" class="btn dgo" id="doneCopy" data-umami-event="done-copy">Copy link to share</button><button type="button" class="btn ghost" id="doneImg" data-umami-event="done-image">Save picture</button></div>
+  <div class="donebar" id="doneBar" hidden><span class="dt"><b>✓ Build complete.</b> Keep it or share it:</span><button type="button" class="btn dgo" id="doneCopy" data-umami-event="done-copy">Copy link to share</button><button type="button" class="btn ghost" id="doneImg" data-umami-event="done-image">Save picture</button><button type="button" class="btn gift" id="doneGift"><img src="img/winter/gifts.webp" alt="" width="40" height="24">Gift this build to a friend</button></div>
   <section class="presets" id="presets" hidden aria-label="Meta and off-meta builds"><div class="prow"><span class="plbl meta">Meta</span><div class="pchips" id="pMeta"></div></div><div class="prow"><span class="plbl off">Off-meta</span><div class="pchips" id="pOff"></div></div></section>
   <section class="myb" id="myb" hidden aria-label="My builds">
     <form class="myb-save" id="mybForm"><input id="mybName" maxlength="40" placeholder="Name this build" aria-label="Build name"><button type="submit" class="btn">Save build</button></form>
@@ -1129,9 +1133,16 @@ setClass("paladin"); load(); render(); renderMine();
   const sc=document.createElement("script");sc.src="https://tally.so/widgets/embed.js";sc.onload=open;sc.onerror=fallback;document.head.appendChild(sc);};
 })();
 </script><script src="js/build-media.js"></script><script>(()=>{const sb=document.getElementById("saveImg");if(!window.TSMedia||!sb){if(sb)sb.hidden=true;return;}TSMedia.css();
+const model=()=>({cls,clsName:CLASSES[cls].name,title:"My "+CLASSES[cls].name+" build",ranks:pts,trees:TREES.map(tr=>({name:tr.name,bg:"img/trees/"+treeBg(tr.name)+".webp",icon:"img/specs/"+cls+"-"+slug(tr.name)+".webp",t:tr.t.map(x=>({n:x[0],m:x[1],r:x[2],c:x[3],i:"img/talents/"+icon(x[0])+".webp"}))}))});
 TSMedia.twoTap(sb,()=>{const n=pts.reduce((a,t)=>a+t.reduce((b,x)=>b+x,0),0);if(!n){if(typeof toast==="function")toast("Spend some points first");return;}
- const m={cls,clsName:CLASSES[cls].name,title:"My "+CLASSES[cls].name+" build",ranks:pts,trees:TREES.map(tr=>({name:tr.name,bg:"img/trees/"+treeBg(tr.name)+".webp",icon:"img/specs/"+cls+"-"+slug(tr.name)+".webp",t:tr.t.map(x=>({n:x[0],m:x[1],r:x[2],c:x[3],i:"img/talents/"+icon(x[0])+".webp"}))}))};
- TSMedia.image(m);});TSMedia.meButton(document.getElementById("doneImg"));})();</script>
+ TSMedia.image(model());});
+/* Gift a build (owner approved Dec 7, winter only): saves the picture with "A gift for X, from Y" */
+const gb=document.getElementById("doneGift");
+if(gb)gb.addEventListener("click",()=>{const ls=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
+ const d=document.createElement("div");d.className="tsm-modal";d.innerHTML='<div class="tsm-card" role="dialog" aria-modal="true" aria-labelledby="gH"><h3 id="gH">Gift this build</h3><p class="tsm-small">Saves the picture with a gift tag. Send it to a friend or a guildmate.</p><label for="gFor">Who is it for?</label><input class="tsm-in" id="gFor" maxlength="20" autocomplete="off"><label for="gFrom">From</label><input class="tsm-in" id="gFrom" maxlength="24" autocomplete="off"><div class="tsm-row" style="margin-top:10px"><button type="button" class="no">Close</button><button type="button" class="yes">Save gift picture</button></div></div>';
+ document.body.appendChild(d);const f=d.querySelector("#gFor"),fr=d.querySelector("#gFrom");fr.value=ls("ts_name");f.focus();
+ const close=()=>d.remove();d.querySelector(".no").onclick=close;d.addEventListener("click",e=>{if(e.target===d)close();});d.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ d.querySelector(".yes").onclick=()=>{const who=f.value.replace(/\s+/g," ").trim().slice(0,20);if(!who){f.focus();return;}const m=model();m.gift=who;m.by=fr.value.replace(/\s+/g," ").trim().slice(0,24);close();if(window.umami)try{umami.track("gift-build")}catch(e){}TSMedia.image(m);};});TSMedia.meButton(document.getElementById("doneImg"));})();</script>
 <script>/* Dec 8 review (owner OK): tree pills on phones */
 (function(){var trees=document.getElementById("trees");if(!trees)return;var dots=document.createElement("div");dots.className="tpills";dots.setAttribute("role","tablist");dots.setAttribute("aria-label","Trees");trees.parentNode.insertBefore(dots,trees);
 function mark(){var x=trees.scrollLeft,best=0,d=1e9;Array.prototype.forEach.call(trees.children,function(t,i){var dd=Math.abs(t.offsetLeft-trees.offsetLeft-x);if(dd<d){d=dd;best=i}});Array.prototype.forEach.call(dots.children,function(b,i){b.classList.toggle("on",i===best);b.setAttribute("aria-selected",i===best)})}

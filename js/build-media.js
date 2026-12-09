@@ -27,9 +27,9 @@
   }
   function preload(m) {
     mine(m);
-    var all = [load(BASE + "img/apple-touch-icon.png"), load(BASE + "img/bigd-icon.webp"), load(m.sup ? BASE + "img/badges/" + m.sup + ".webp" : null)];
+    var all = [load(BASE + "img/apple-touch-icon.png"), load(BASE + "img/bigd-icon.webp"), load(m.sup ? BASE + "img/badges/" + m.sup + ".webp" : null), load(m.gift ? BASE + "img/winter/gifts.webp" : null)];
     m.trees.forEach(function (t) { all.push(load(t.bg), load(t.icon)); t.t.forEach(function (x) { all.push(load(x.i)); }); });
-    return Promise.all(all).then(function (r) { var k = 3, out = { logo: r[0], bigd: r[1], badge: r[2], trees: [] };
+    return Promise.all(all).then(function (r) { var k = 4, out = { logo: r[0], bigd: r[1], badge: r[2], gift: r[3], trees: [] };
       m.trees.forEach(function (t) { var o = { bg: r[k++], icon: r[k++], t: [] }; t.t.forEach(function () { o.t.push(r[k++]); }); out.trees.push(o); }); return out; });
   }
   function ranksAt(m, n) {
@@ -59,8 +59,8 @@
     g.textAlign = "right"; g.font = "600 26px " + FB; g.fillStyle = MUTED; g.fillText("WoW Forever talent builds", W - 48 - WX, 86); g.textAlign = "left";
     g.font = "800 30px " + FB; g.fillStyle = col; g.fillText(String(m.clsName || m.cls || "").toUpperCase(), 48 + WX, 176);
     // optional name + supporter badge (Desk d-support, Nov 27), right side of the class line
-    if (m.by || (m.sup && A.badge)) { g.textAlign = "right"; var xr = W - 48 - WX;
-      if (m.by) { g.font = "600 30px " + FB; g.fillStyle = GOLD2; var bt = "by " + String(m.by).slice(0, 24); g.fillText(bt, xr, 176); xr -= g.measureText(bt).width + 18; }
+    if ((m.by && !m.gift) || (m.sup && A.badge)) { g.textAlign = "right"; var xr = W - 48 - WX;
+      if (m.by && !m.gift) { g.font = "600 30px " + FB; g.fillStyle = GOLD2; var bt = "by " + String(m.by).slice(0, 24); g.fillText(bt, xr, 176); xr -= g.measureText(bt).width + 18; }
       if (m.sup && A.badge) { var bh = 64, bw = A.badge.width * bh / A.badge.height; g.drawImage(A.badge, xr - bw, 176 - bh / 2 - 2, bw, bh); }
       g.textAlign = "left"; }
     g.font = "700 62px " + FD; g.fillStyle = INK; var lines = wrap(g, m.title || "", W - 96 - 2 * WX).slice(0, 2);
@@ -70,7 +70,16 @@
     g.font = "600 32px " + FB; g.fillStyle = MUTED; g.fillText("Split  " + sums.join(" / "), 48 + WX, y0);
     (function () { var N0 = total(m), l0 = n > 0 ? 9 + Math.min(n, N0) : 9; g.textAlign = "right"; g.font = "700 32px " + FB; g.fillStyle = INK; g.fillText(n >= N0 ? "Level 60 · " + N0 + " points" : n ? "Level " + l0 : "Level 10", W - 48 - WX, y0); g.textAlign = "left"; })();
     // trees
-    var top = y0 + 56, cw = (W - 48 * 2 - 24 * 2) / 3, bottom = top + layoutH(m);
+    var GH = m.gift ? 118 : 0;
+    if (m.gift) { // gift tag (mockup Dec 7): presents + "A gift for X" + "from Y"
+      var gx = 48 + WX, gy = y0 + 40, gh = 96, gw = A.gift ? A.gift.width * gh / A.gift.height : 0;
+      g.save(); g.fillStyle = "rgba(233,180,76,.10)"; g.strokeStyle = "rgba(233,180,76,.55)"; g.lineWidth = 2; rr(g, gx, gy, W - 2 * gx, gh + 16, 16); g.fill(); g.stroke(); g.restore();
+      if (A.gift) g.drawImage(A.gift, gx + 14, gy + 8, gw, gh);
+      g.textBaseline = "middle"; g.textAlign = "left"; g.font = "700 44px " + FD; g.fillStyle = GOLD2;
+      g.fillText("A gift for " + String(m.gift).slice(0, 20), gx + gw + 32, gy + (m.by ? 42 : 56));
+      if (m.by) { g.font = "600 30px " + FB; g.fillStyle = MUTED; g.fillText("from " + String(m.by).slice(0, 24), gx + gw + 32, gy + 86); }
+    }
+    var top = y0 + 56 + GH, cw = (W - 48 * 2 - 24 * 2) / 3, bottom = top + layoutH(m);
     m.trees.forEach(function (t, ti) {
       var x = 48 + ti * (cw + 24), y = top, h = bottom - top;
       g.save(); rr(g, x, y, cw, h, 18); g.clip(); g.fillStyle = "#151a26"; g.fillRect(x, y, cw, h);
@@ -116,7 +125,7 @@
     if (endT != null) { g.fillStyle = "rgba(11,14,21," + (.0 + .35 * endT) + ")"; g.fillRect(0, 0, W, H); }
   }
 
-  function headH(m) { var c = document.createElement("canvas").getContext("2d"); c.font = "700 62px " + FD; var n = Math.min(2, wrap(c, m.title || "", W - 96 - 2 * WX).length); return 250 + n * 72 + 6 + 56; }
+  function headH(m) { var c = document.createElement("canvas").getContext("2d"); c.font = "700 62px " + FD; var n = Math.min(2, wrap(c, m.title || "", W - 96 - 2 * WX).length); return 250 + n * 72 + 6 + 56 + (m.gift ? 118 : 0); }
   function canvas(h) { var c = document.createElement("canvas"); c.width = W; c.height = h || H; return c; }
   function fileName(m, ext) { return "talentsmith-" + String((m.cls || "") + "-" + (m.title || "build")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "." + ext; }
   function deliver(blob, name) {

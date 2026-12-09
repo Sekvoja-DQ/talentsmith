@@ -329,3 +329,4 @@ Preview only (html.pv):
 - Calculator PC: build-complete bar buttons line up with the buttons above (Copy + Save picture under My builds, Sign this build under Meta / Off-meta … compare button). Script at the end of calculator.html.
 - Builds index PC: "Compare two builds" bigger; class link row hidden on PC (kept on phone).
 - type.js: the phone-only Meta button grid now really phone-only (@phone).
+- Dec 9 22:30 – Nature's Reach checked in the game files (SpellEffect 16819): +4% hit is EffectAura 54 (melee/ranged hit) AND 55 (spell hit), no spell mask – so it helps cat melee. Feral cat raid build kept; talent text corrected everywhere.

@@ -308,3 +308,7 @@ One array per class (`PALADIN`, `ROGUE`, …) of 3 trees `{name, t:[[name,maxRan
 - Home hotfix banner: gen-pages drops the repeated "Dec 8 hotfix:" prefix (the title already shows the date).
 - Calculator raid-ready line: "✓ Checked against hotfixes up to <date>." (one line on phone).
 - Checked against the pre-bump site (2a26d4a) at 390 px: no other labels gained lines.
+
+## Dec 9 – bigger text, preview only (js/type.js, loaded by thanks.js when tsPreview is set)
+Owner: bigger where it helps reading, but the same size for the same kind of text on a page. Scale: reading 17 (unchanged) · secondary reading 16 · notes/meta 15 · buttons 15.5 · tabs 15 · nav 15 · tags 12.5 · small labels 13–13.5 · footer 14 (all footer lines one size). Talent names in trees unchanged (no room).
+Checked all pages at 390 px with preview on vs off: no labels or buttons gained a line (Meta / Off-meta kept on one line, player level text left at 14).

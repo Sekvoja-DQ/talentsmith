@@ -1,12 +1,11 @@
-/* Talentsmith preview hook: loaded by js/thanks.js only when localStorage.tsPreview is set (?preview=on).
-   Dec 9 ideas (preview only):
+/* Talentsmith small helpers, loaded by js/thanks.js on every page (owner approved Dec 9):
    1 "New since your last visit" on the change log (home + Changes)
    2 "My class only" filter on the Changes page
    4 raid-ready line in the calculator
    (3, the week-one results page, is its own page: vote/week1.html) */
 (function () {
   "use strict";
-  if (!document.documentElement.classList.contains("pv")) return;
+  var HOT = /*HOT*/"Dec 8"/*HOT*/; // newest hotfix date; tools/gen-pages.js rewrites it from the change log
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -61,7 +60,7 @@
   var sum = $(".bar[aria-label='Build summary']");
   if (sum && !$(".pvready")) {
     var p = document.createElement("p"); p.className = "pvready";
-    p.innerHTML = "<b>✓</b> Talent values checked against Blizzard's hotfixes up to <b>Dec 8</b>.";
+    p.innerHTML = "<b>✓</b> Talent values checked against Blizzard's hotfixes up to <b>" + HOT + "</b>.";
     sum.insertBefore(p, $(".act", sum));
   }
 })();

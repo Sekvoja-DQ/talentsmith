@@ -15,6 +15,8 @@
       var ws = document.createElement("script"); ws.src = document.currentScript.src.replace(/thanks\.js.*$/, "winter.js"); document.head.appendChild(ws);
     }
   } catch (e) {}
+  // NEW since last visit, class filter on Changes, raid-ready line (owner approved Dec 9)
+  try { if (document.currentScript) { var nw = document.createElement("script"); nw.src = document.currentScript.src.replace(/thanks\.js.*$/, "news.js?v=1"); document.head.appendChild(nw); } } catch (e) {}
   if (/[?&]expert=1/.test(location.search)) return;
   var now = Date.now(), last = +get("ts_vt") || 0, n = +get("ts_vn") || 0;
   if (!last || now - last > GAP) { n++; set("ts_vn", String(n)); }
@@ -22,7 +24,7 @@
   var tm = 0; function touch() { clearTimeout(tm); tm = setTimeout(function () { set("ts_vt", String(Date.now())); }, 1000); }
   ["click", "scroll", "keydown", "visibilitychange"].forEach(function (e) { addEventListener(e, touch, { passive: true }); });
   // welcome strip (owner Dec 7) – preview only for now; it replaces this note once approved
-  if (get("tsPreview") && document.currentScript) { ["welcome.js", "pv.js"].forEach(function (f) { var sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/thanks\.js.*$/, f); document.head.appendChild(sc); }); return; }
+  if (get("tsPreview") && document.currentScript) { ["welcome.js"].forEach(function (f) { var sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/thanks\.js.*$/, f); document.head.appendChild(sc); }); return; }
   if (n < NEED || get("ts_thx")) return;
 
   function show() {

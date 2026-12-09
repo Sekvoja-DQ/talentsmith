@@ -624,3 +624,7 @@ console.log('pages',urls.length);
   const d=H[u]?(H[u].h===h?H[u].d:today):(old[u]||today);NH[u]={h,d};return d;});
  fs.writeFileSync(hp,JSON.stringify(NH,null,0).replace(/\},"/g,'},\n"')+'\n');
  fs.writeFileSync(R+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u,i)=>`  <url><loc>${SITE}${u}</loc><lastmod>${lm[i]}</lastmod></url>`).join('\n')}\n</urlset>\n`);}
+
+// js/news.js raid-ready line: newest "Mon D hotfixes" date from the home change log (owner approved Dec 9)
+{const m=/<span class="gist">([A-Z][a-z]{2} \d{1,2}) hotfixes/.exec(fs.readFileSync(R+'index.html','utf8'));
+ if(m){const f=R+'js/news.js',s=fs.readFileSync(f,'utf8'),t=s.replace(/\/\*HOT\*\/"[^"]*"\/\*HOT\*\//,'/*HOT*/"'+m[1]+'"/*HOT*/');if(t!==s)fs.writeFileSync(f,t);}}

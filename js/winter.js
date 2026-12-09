@@ -164,7 +164,7 @@
     }
   }
   function frostFrames() {
-    var els = [].slice.call(document.querySelectorAll(".tile, .horn, .fac-btn, .calc-go .btn, .sackbtn, .mbtn"));
+    var els = [].slice.call(document.querySelectorAll(".tile, .horn, .fac-btn, .sackbtn, .mbtn"));
     var best = document.querySelector("#picks .pick"); if (best) els.push(best);
     els.forEach(function (el) {
       if (el.querySelector(":scope > .wfr")) return;

@@ -1,0 +1,41 @@
+{
+  "title": "December 8",
+  "kicker": "WoW Forever hotfix",
+  "meta": "Dec 8 hotfix · prepared Dec 9 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Hunter",
+      "cls": "hunter",
+      "name": "Pet health",
+      "icon": "hunter-endurance-training",
+      "text": "+25% pet health, Mend Pet +25%"
+    },
+    {
+      "who": "Warlock",
+      "cls": "warlock",
+      "name": "Health Funnel",
+      "icon": "warlock-improved-health-funnel",
+      "text": "Heals 25% more, demons +25% HP"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Healthstones",
+      "text": "Heal 25% more, item absorbs +25%"
+    },
+    {
+      "who": "Holy Paladin",
+      "cls": "paladin",
+      "name": "Light's Vigil",
+      "icon": "paladin-light-s-vigil",
+      "text": "Can crit again with Revelation"
+    }
+  ],
+  "losers": [],
+  "noNerfsText": "Pet damage and Touch of the Grave were fixes, not nerfs",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 8 hotfix",
+    "body": "Dec 8 hotfix is mostly Blizz catching up on the Dec 1 Stamina change:\n\n- **Everyone** - Healthstones heal 25% more, same for a bunch of healing items and item absorbs (Talisman of Arathor, Defiler's Talisman, Harm Prevention Belt and more). Lesser Arcanum of Constitution gives 50% more health. Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and the Defias Enforcer's set bonus can't proc off non-damaging attacks or twice off Execute anymore.\n- **Hunter** - pets get 25% more base health and health scaling, Mend Pet heals 25% more. Pet auto attacks do 20% less, Blizz says pets were getting a damage boost by mistake. Pets get the right hit from you now. Hawk damage got cut harder than intended on Dec 4, fixed.\n- **Paladin** - Revelation enchant was getting eaten by the first Holy Shock and Light's Vigil so they couldn't crit, fixed. Missing Apprentice riding gets fixed by using your 40 mount.\n- **Warlock** - demons get 25% more health, Health Funnel heals 25% more. Same 20% pet auto attack fix as hunters. Same riding fix as paladins.\n- **Undead** - Touch of the Grave hits for 4% of your max health now (was 5%) but still heals for 5%. Blizz says the damage is the same as before the Stamina change.\n\nWinners: hunter and lock pets (way tankier), everyone with Healthstones, holy pally (Light's Vigil crits), BM with a hawk.\nLosers: nobody, no real nerfs this time. The pet damage drop fixes a bug and ToG does the same damage as before Dec 1.\n\nNo talent values changed so none of the builds needed changing. The race picker has the new Touch of the Grave numbers.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 8 hotfix: hunter and warlock pets 25% tankier, Healthstones heal 25% more #wowforever #worldofwarcraft"
+}

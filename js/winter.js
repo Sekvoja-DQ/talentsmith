@@ -50,9 +50,37 @@
     /* Dec 7 (approved): ice sword before each nerf in the 'Lump of coal' box */
     ".wl .n ul{padding-left:0}.wl .n li{list-style:none;position:relative;padding-left:30px}" +
     ".wl .n li::before{content:'';position:absolute;left:0;top:2px;width:22px;height:22px;background:url(" + IMG + "ice-sword.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}";
+  css.textContent +=
+    /* Dec 9 (approved): lantern string A over the Builds page picture; stockings hanging from both ends of the faction banner pole */
+    ".phdr{overflow:visible}.wlan{position:absolute;left:-1%;width:102%;height:auto;top:-4px;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}" +
+    ".fban .wstk{position:absolute;height:115%;pointer-events:none;z-index:4;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}";
   document.head.appendChild(css);
 
+  function lanterns() {
+    if (!/\/builds\/(index\.html)?$/.test(location.pathname)) return;
+    var box = document.querySelector(".phdr"); if (!box || box.querySelector(".wlan")) return;
+    var l = new Image(); l.src = IMG + "lanterns.webp"; l.alt = ""; l.className = "wlan"; l.width = 1600; l.height = 248; l.decoding = "async"; box.appendChild(l);
+  }
+  // banner geometry in the art's own pixels: pole height (fraction of the banner), pole ends (fraction of the width); stocking size and where its loop sits
+  var STK = { horde: { pole: 55 / 301, ends: [.045, .955], r: 301 / 900, a: 171 / 360, loop: .421 }, alliance: { pole: 30 / 282, ends: [.06, .94], r: 282 / 900, a: 192 / 360, loop: .357 } };
+  function stockings() {
+    ["horde", "alliance"].forEach(function (f) {
+      var img = document.querySelector('.fban img[src*="banner-' + f + '"]'); if (!img) return;
+      var w = img.parentNode; if (w.querySelector(".wstk")) return; // .fban is exactly the banner's size, so % positions follow it
+      var G = STK[f], wp = 1.15 * G.a * G.r * 100; // stocking width in % of the banner width
+      G.ends.forEach(function (e, i) {
+        var s = new Image(); s.src = IMG + "stocking-" + f + ".webp"; s.alt = ""; s.className = "wstk";
+        var loop = i === 0 ? 1 - G.loop : G.loop; // the left one is mirrored, so its loop moves
+        s.style.left = (e * 100 - loop * wp) + "%"; s.style.width = wp + "%"; s.style.top = (G.pole * 100 - 4) + "%";
+        if (i === 0) s.style.transform = "scaleX(-1)";
+        w.appendChild(s);
+      });
+    });
+  }
+
   function decorate() {
+    lanterns();
+    stockings();
     logoHat();
     raceHats();
     frostFrames();

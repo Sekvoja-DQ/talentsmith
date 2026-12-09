@@ -90,14 +90,14 @@ button.done{background:var(--ok)}
 </style>
 <div class="wrap">
   <div><h1>Ready posts</h1><p class="meta">${esc(D.meta || '')}</p></div>
-  <div class="steps"><a href="https://www.reddit.com/r/wowforever/submit" target="_blank" rel="noopener">Open r/wowforever</a><a class="ghost" href="https://talentsmith.app/changes.html" target="_blank" rel="noopener">Check the site</a></div>
-  <p class="note">Flair: <b>Addons, Apps and Websites</b> · Reddit: paste the title, add the image under Images, paste the body.</p>
+  <div class="steps">${D.reddit ? '<a href="https://www.reddit.com/r/wowforever/submit" target="_blank" rel="noopener">Open r/wowforever</a>' : ''}<a class="ghost" href="https://talentsmith.app/changes.html" target="_blank" rel="noopener">Check the site</a></div>
+  ${D.reddit ? `<p class="note">Flair: <b>Addons, Apps and Websites</b> · Reddit: paste the title, add the image under Images, paste the body.</p>
   <h2>Reddit</h2>
   ${card('t1', 'Title', R.title, 'title')}
-  ${card('t2', 'Body', R.body)}
+  ${card('t2', 'Body', R.body)}` : ''}
   <h2>Winners &amp; losers image${imgs.length > 1 ? 's' : ''}</h2>
   ${imgs.map((b64, i) => `<div class="card"><img src="data:image/jpeg;base64,${b64}" alt="${esc(D.title)} winners and losers${imgs.length > 1 ? ` ${i + 1} of ${imgs.length}` : ''}" width="1080" height="1350"></div>`).join('\n  ')}
-  <p class="note">Long-press an image to save it. Reddit text can't be colored, so the class colors live in the image.</p>
+  <p class="note">Long-press an image to save it.${D.reddit ? " Reddit text can't be colored, so the class colors live in the image." : ""}</p>
   <h2>TikTok / Shorts</h2>
   ${card('t3', 'Caption', D.caption)}
 </div>

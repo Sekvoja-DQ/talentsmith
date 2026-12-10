@@ -567,7 +567,14 @@ ${FIN?`<p style="margin-top:24px" class="old">Other ${Cn} specs: ${C.trees.filte
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>`;
   return {G,title:`${sn} ${Cn} Guide – Talents, Builds & Best Race | WoW Forever`,desc:B?`WoW Forever ${sn} ${Cn} guide: ${sn} builds with leveling order, the best race for each faction, and every ${sn} talent with live values.`:`WoW Forever ${sn} ${Cn} guide: what's new vs Classic, every ${sn} talent with live values, the best race and ${sn} builds with leveling order.`};};
  // Nov 24 owner: version C approved – spec guides replace the spec pages of reviewed classes (Priest, Paladin, Mage; Druid Dec 10 after the owner's Dec 9 review). Other classes keep the old spec page until reviewed.
- for(const c of ['priest','paladin','mage','druid'])ctx.CLASSES[c].trees.forEach((tr,ti)=>{const g=guide(c,ti,'c',true),f=`classes/${c}-${slug(tr.name)}.html`;fs.writeFileSync(R+f,page(true,fit(g.title,`${tr.name} ${ctx.CLASSES[c].name} Guide – WoW Forever`),g.desc,g.G,f));});}
+ for(const c of ['priest','paladin','mage','druid'])ctx.CLASSES[c].trees.forEach((tr,ti)=>{const g=guide(c,ti,'c',true),f=`classes/${c}-${slug(tr.name)}.html`;fs.writeFileSync(R+f,page(true,fit(g.title,`${tr.name} ${ctx.CLASSES[c].name} Guide – WoW Forever`),g.desc,g.G,f));});
+ // Dec 10 night (owner Dec 9: "do it while I'm asleep"): Warrior, Rogue, Hunter spec guides as a PREVIEW inside the old spec page –
+ // shown only with ?preview=on (html.pv); visitors and Google keep the old page. On approval: move the class into the list above and delete this block.
+ for(const c of ['warrior','rogue','hunter'])ctx.CLASSES[c].trees.forEach((tr,ti)=>{const g=guide(c,ti,'c',true),f=`classes/${c}-${slug(tr.name)}.html`;
+  let old=fs.readFileSync(R+f,'utf8');const G=g.G.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'');
+  const a=old.indexOf('</header>')+9,b=old.lastIndexOf('</div></div>\n<footer');if(a<9||b<0)throw 'guide preview: markers missing in '+f;
+  old=old.slice(0,a)+`<style>.pvg{display:none}html.pv .pvg{display:block}html.pv .pvo{display:none}</style><div class="pvg">${G}</div><div class="pvo">`+old.slice(a,b)+'</div>'+old.slice(b);
+  fs.writeFileSync(R+f,old);});}
 // ---- Shockadin guide PREVIEW (Nov 28 nightly, Desk to-do "Short Shockadin guide – proposal first"): hidden – noindex, not linked, not in the sitemap
 {const c='paladin',C=ctx.CLASSES[c],Cn=C.name,B=id=>out.find(b=>b.c===c&&b.id===id);
  const lev=B('shockadin-leveling'),end=B('shockadin-endgame'),full=B('shockadin'),tank=B('shock-tank'),L=[lev,end,full].filter(Boolean);

@@ -5,7 +5,7 @@
    (3, the week-one results page, is its own page: vote/week1.html) */
 (function () {
   "use strict";
-  var HOT = /*HOT*/"Dec 9"/*HOT*/; // newest hotfix date; tools/gen-pages.js rewrites it from the change log
+  var HOT = /*HOT*/"Dec 10"/*HOT*/; // newest hotfix date; tools/gen-pages.js rewrites it from the change log
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

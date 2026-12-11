@@ -32,9 +32,5 @@
   ],
   "losers": [],
   "noNerfsText": "Raid bosses got easier and the trap changes were fixes",
-  "reddit": {
-    "title": "Calculator's updated for the Dec 10 hotfix",
-    "body": "Dec 10 hotfix is mostly raids getting easier, plus some hunter trap fixes:\n\n- **Raids** - Barrow Deeps and Hyjal: all enemies do 25% less melee damage. Chillhowl, Elder Tangleclaw, Well of Sorrow, Bandalar, Ancient of Decay and Anara Chillwind have 20% less health, a bunch of other bosses and abilities are down 10-20%. Hyjal Snow Giants: Frostbolt Volley hits 10 people (was 15) but does 20% more damage and gets cast less often, Frost Nova does 50% less. Blizzard says the early bosses hit too hard, had too much health and needed too much healing.\n- **Hunter** - Explosive Trap now hits consistently and triggers Entrapment. Two hunters can now both have their Explosive Trap and Frost Trap on the same target.\n- **PvP** - WSG flag cap gives 180 honor now (was 80).\n\nWinners: everyone raiding, hunters who take Entrapment, WSG farmers.\nLosers: nobody, no real nerfs this time.\n\nNo talent values changed so none of the builds needed changing. The MM PvP and melee Survival builds already take Entrapment.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
-  },
   "caption": "Dec 10 hotfix: Barrow Deeps and Hyjal got easier, Explosive Trap now triggers Entrapment #wowforever #worldofwarcraft"
 }

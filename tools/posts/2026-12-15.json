@@ -1,0 +1,50 @@
+{
+  "title": "December 15",
+  "kicker": "WoW Forever class tuning",
+  "meta": "Dec 15 class tuning · Blizzard preview posted Dec 12 · not live yet · only Blizzard-confirmed changes",
+  "footer": "Coming Dec 15 · not live yet",
+  "winners": [
+    {
+      "who": "Paladin",
+      "cls": "paladin",
+      "name": "Holy Shock + Oath of Light",
+      "icon": "paladin-holy-shock",
+      "text": "Base heal +100%, Oath 600 (was 345)"
+    },
+    {
+      "who": "Priest",
+      "cls": "priest",
+      "name": "Penance + Soul Warding",
+      "icon": "priest-penance",
+      "text": "Heal +100%, PW:S 60% cheaper"
+    },
+    {
+      "who": "Shaman",
+      "cls": "shaman",
+      "name": "Riptide",
+      "icon": "shaman-riptide",
+      "text": "8 sec cd (was 12), 2x SP per tick"
+    },
+    {
+      "who": "Warrior",
+      "cls": "warrior",
+      "name": "Mortal Strike",
+      "icon": "warrior-mortal-strike",
+      "text": "150% weapon damage (was 100%)"
+    },
+    {
+      "who": "Warrior",
+      "cls": "warrior",
+      "name": "Spearing Strike",
+      "icon": "warrior-spearing-strike",
+      "text": "Gives 15 Rage (used to cost 15)"
+    }
+  ],
+  "losers": [],
+  "noNerfsText": "Only buffs, nothing got weaker",
+  "reddit": {
+    "title": "Short version of the Dec 15 class tuning (healers + warriors)",
+    "body": "Blizzard posted the next class tuning today (Dec 12), it should go live with maintenance next week. Mostly healers that fell behind at 60, plus warriors:\n\n- **Paladin** - Holy Shock base healing +100%. Oath of Light now adds 600 to Holy Shock (was 345) and 350 to Flash of Light (was 175), and costs no mana. Infusion of Light has no charges anymore, Holy Light is 1 sec faster for the full 15 sec. Illumination refunds 70% (was 50%). Light's Vigil 20% cheaper.\n- **Priest** - Penance base healing +100%. Soul Warding makes PW:S 60% cheaper (was 15%). Power Infusion always buffs you too now, and PW:S gets the PI bonus.\n- **Shaman** - Riptide 8 sec cd (was 12), heals right away on cast, 20% SP per tick (was 10%), Chain Heal bonus 50% (was 25%). Purification also cuts Healing Wave and Chain Heal cast time by up to 0.5 sec. Tidal Focus 2-10% (was 1-5%). Mana Tide +25%.\n- **Warrior** - Mortal Strike 150% weapon damage (was 100%). Spearing Strike gives 15 rage instead of costing 15, and its bonus damage now works on targets with an absorb (Ice Barrier, PW:S etc). Enrage now also procs 100% of the time when you get crit (5-25% more physical damage). Iron Will is 3 points now for the same 15%.\n\nWinners: holy pallies, disc priests, resto shamans, arms warriors.\nLosers: nobody, no nerfs in this one.\n\nIt's not live yet, so the calculator still shows the current numbers. I'll switch them over once Blizzard confirms it in the hotfix list. None of the builds need changing, they just get better.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 15 class tuning: Holy Shock and Penance healing doubled, Riptide 8 sec, Mortal Strike 150% #wowforever #worldofwarcraft"
+}

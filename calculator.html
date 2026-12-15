@@ -174,6 +174,7 @@ body.expert .donebar{display:none!important}
 .note{font-size:12.5px!important;opacity:.75;margin:14px 2px 0!important}
 .tree-h em{font-style:normal;font:600 12px/1 var(--f-body);color:var(--muted);margin-left:6px;opacity:.9}
 .tree-h em.done{color:var(--green)}
+.gh{color:#e8c77a;font-weight:600}.gn{color:var(--muted,#c2b8a6)}
 .rk-l{display:inline-block;font:700 11px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:6px}
 .detail p.nxt .rk-l,.tip .nx .rk-l{color:var(--green)}
 .detail p.mx{color:var(--muted);font-size:14px}
@@ -926,7 +927,7 @@ function rankText(txt,r,m){
   out=out.replace(/\(\s*\)/g,'').replace(/\s+([,.;)])/g,'$1').replace(/\b([Aa]) (8\d*|11|18)(?=[\s.%])/g,(a,A,n)=>(A==='A'?'An ':'an ')+n).replace(/^a /,'A ').replace(/\s{2,}/g,' ');
   return {t:out,scaled};
 }
-const effect=x=>x[5];
+const effect=x=>{const g=gtOf(x);return g?gtRank(g,x[1]):x[5];};
 const ALPH="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const offs=()=>TREES.map((_,k)=>TREES.slice(0,k).reduce((a,tr)=>a+tr.t.length,0));
 function addPt(ti,i){if(!canAdd(ti,i)) return false; pts[ti][i]++; ord.push([ti,i]); return true;}
@@ -944,7 +945,20 @@ function synthOrder(){/* rebuild a legal spending order from point totals (old l
 function nextRowNote(ti){const s=treeSum(ti),maxRow=Math.max(...TREES[ti].t.map(x=>x[2]));
   if(s>=(maxRow-1)*5) return ' <em class="done">all rows open</em>';
   const r=Math.floor(s/5)+2; return ` <em>row ${r} at ${(r-1)*5}</em>`;}
-function rankLines(x,r,short){const m=x[1],E=effect(x);
+/* full in-game tooltips (preview): data/tips.json – game wording per rank, cost/range/cooldown line, notes */
+var GT=null;
+if(document.documentElement.classList.contains("pv")){fetch("data/tips.json").then(r=>r.json()).then(j=>{GT=j;try{render();}catch(e){}}).catch(()=>{});}
+function gtOf(x){return GT&&GT[cls]&&GT[cls][x[0]];}
+function gtRank(g,r){return Array.isArray(g.r)?g.r[r-1]:g.r.replace(/\{([^}]+)\}/g,(a,b)=>b.split("/")[r-1]);}
+function rankLines(x,r,short){const m=x[1],g=gtOf(x);
+  if(g){let h=g.h?`<p class="gh">${esc(g.h)}</p>`:"";
+    if(m===1) h+=`<p>${esc(gtRank(g,1))}</p>`;
+    else{if(r>0) h+=`<p><span class="rk-l">Rank ${r}/${m}</span>${esc(gtRank(g,r))}</p>`;
+      if(r<m) h+=`<p class="nxt nx"><span class="rk-l">${r?"Next rank":"Rank 1"}</span>${esc(gtRank(g,r+1))}</p>`;
+      if(!short&&r<m-1) h+=`<p class="mx"><span class="rk-l">At ${m}/${m}</span>${esc(gtRank(g,m))}</p>`;}
+    if(g.n) h+=`<p class="gn">${esc(g.n)}</p>`;
+    return h;}
+  const E=effect(x);
   if(m===1) return `<p>${esc(E)}</p>`;
   if(!rankText(E,1,m).scaled) return `<p><span class="rk-l">At ${m}/${m}</span>${esc(E)}</p>`;
   let h='';

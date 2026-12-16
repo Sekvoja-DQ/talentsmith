@@ -330,11 +330,11 @@ const PALADIN=[
  ["Improved Seals",5,2,3,null,"Your Seals and Judgements deal up to 15% more damage.",null,false],
  ["Purifying Power",2,2,4,null,"Cleanse and Purify cost up to 20% less mana, and Exorcism and Holy Wrath cooldowns are up to 33% shorter (17 / 33%).",null,false],
  ["Divine Favor",1,3,1,null,"Your next Flash of Light, Holy Light or Holy Shock heal is a guaranteed critical strike. 2 min cooldown.",null,false],
- ["Illumination",5,3,2,"Reverence","After a critical heal, up to a 100% chance (20% per rank) to get back 50% of the spell's base mana cost. Also triggers from Light's Vigil.",null,false],
+ ["Illumination",5,3,2,"Reverence","After a critical heal, up to a 100% chance (20% per rank) to get back 70% of the spell's base mana cost. Also triggers from Light's Vigil.",null,false],
  ["Holy Conduit",2,3,3,null,"Consecration, Holy Wrath, Exorcism and Hammer of Wrath cost up to 40% less mana.",null,false],
  ["Divine Precision",2,4,1,null,"Up to 8% hit chance (4 / 8%) with Holy Shock, Exorcism, Consecration, Holy Wrath, Holy Strike, Hammer of Justice, Repentance, Turn Evil and Light's Vigil (not Judgements, Seal of Command or Hammer of Wrath), and silences on you are up to 20% shorter.",null,false],
- ["Infusion of Light",2,4,2,null,"Holy Shock and Flash of Light crits cut your next Holy Light's cast time by up to 1 sec.",null,false],
- ["Oath of Light",1,4,3,null,"Swear an Oath on one ally for 60 min: your Holy Light, Flash of Light and Holy Shock heal them for about 600 / 175 / 345 more (approximate – exact values not confirmed). One Oath at a time; 8% of base mana, 40 yd, instant.",null,false],
+ ["Infusion of Light",2,4,2,null,"Holy Shock and Flash of Light crits make your Holy Light casts up to 1 sec faster for 15 sec (no charges, so every Holy Light in that time).",null,false],
+ ["Oath of Light",1,4,3,null,"Swear an Oath on one ally for 60 min: your Holy Light, Flash of Light and Holy Shock heal them for about 600 / 350 / 600 more at level 60 (the Holy Light value is approximate). One Oath at a time; no mana cost, 40 yd, instant.",null,false],
  ["Consecrated Ground",2,5,1,null,"Your Holy spells deal up to 10% more damage to the first 4 enemies that enter your Consecration.",null,false],
  ["Holy Shock",1,5,2,null,"Instantly damages an enemy or heals an ally with Holy power. 10 sec cooldown.",null,false],
  ["Boundless Light",2,5,3,"Holy Shock","Up to 30% more critical strike chance for Holy Shock on allies that don't have your Oath.",null,false],
@@ -512,11 +512,11 @@ const PRIEST=[
  ["Meditation",3,3,4,null,"Up to 50% of your mana regeneration continues while casting.",null,false],
  ["Improved Inner Fire",3,4,1,null,"Inner Fire gives up to 45% more armor and up to 12 more charges.",null,false],
  ["Improved Mana Burn",2,4,2,null,"Mana Burn casts up to 1 sec faster.",null,false],
- ["Soul Warding",1,4,3,"Improved Power Word: Shield","Power Word: Shield has a 4 sec shorter cooldown and costs 15% less mana.",null,false],
- ["Penance",1,5,2,null,"2 sec channel: 45 Holy damage to an enemy or 134 healing to an ally every second. 150 mana, 36 yd, 12 sec cooldown.",null,false],
+ ["Soul Warding",1,4,3,"Improved Power Word: Shield","Power Word: Shield has a 4 sec shorter cooldown and costs 60% less mana.",null,false],
+ ["Penance",1,5,2,null,"2 sec channel: 45 Holy damage to an enemy or about 268 healing to an ally every second. 150 mana, 36 yd, 12 sec cooldown.",null,false],
  ["Renewed Hope",5,5,3,"Soul Warding","Flash Heal, Lesser Heal, Heal, Greater Heal and Penance get up to +10% crit chance on targets with Weakened Soul, and Weakened Soul is up to 5 sec shorter.",null,false],
  ["Divine Aegis",3,6,3,null,"Non-periodic critical heals also shield the target for up to 15% of the heal (max 1,200 damage) for 12 sec.",null,false],
- ["Power Infusion",1,7,2,"Penance","+20% spell damage and healing for 15 sec. 3 min cooldown.",null,false]
+ ["Power Infusion",1,7,2,"Penance","+20% spell damage and healing for 15 sec for the target and always for you too. Power Word: Shield also gets the bonus. 3 min cooldown.",null,false]
 ]},
 {name:"Holy",t:[
  ["Twilight Focus",3,1,1,null,"Up to a 70% chance that taking damage doesn't delay your spell casts.",null,false],
@@ -597,7 +597,7 @@ const SHAMAN=[
 ]},
 {name:"Restoration",t:[
  ["Improved Healing Wave",5,1,2,null,"Healing Wave casts up to 0.5 sec faster.",null,false],
- ["Tidal Focus",5,1,3,null,"Healing spells cost up to 5% less mana, and up to +5% hit chance.",null,false],
+ ["Tidal Focus",5,1,3,null,"Healing spells cost up to 10% less mana, and up to +5% hit chance.",null,false],
  ["Mindfulness",3,2,1,null,"Up to 50% of your mana regeneration continues while casting.",null,false],
  ["Natural Grace",3,2,2,null,"Your spells cause up to 15% less threat.",null,false],
  ["Totemic Focus",5,2,3,null,"Totems, and summoning or moving them, cost up to 25% less mana.",null,false],
@@ -607,11 +607,11 @@ const SHAMAN=[
  ["Water Shield",1,3,3,null,"3 water globes for 10 min: being hit or landing a spell crit uses a globe (at most one every few seconds) to restore 2% of your maximum mana.",null,false],
  ["Tidal Mastery",5,4,1,null,"Up to +5% critical strike chance with healing spells.",null,false],
  ["Restorative Totems",5,4,2,null,"Mana Spring Totem up to 25% stronger and Healing Stream Totem up to 50% stronger.",null,false],
- ["Mana Tide Totem",1,4,3,null,"A totem for 12 sec that restores 88 mana every 3 sec to group members within 30 yd. 10 mana, 5 min cooldown.",null,false],
+ ["Mana Tide Totem",1,4,3,null,"A totem for 12 sec that restores 110 mana every 3 sec to group members within 30 yd. 10 mana, 5 min cooldown.",null,false],
  ["Healing Way",3,5,2,null,"Healing Wave heals up to 25% more.",null,false],
  ["Nature's Swiftness",1,5,3,null,"Your next Nature spell with a cast time under 10 sec is instant. 3 min cooldown.",null,false],
- ["Purification",5,6,3,null,"Your healing spells heal up to 10% more.",null,false],
- ["Riptide",1,7,2,"Healing Way","Heals the target for 445 over 15 sec, and Chain Heal on that target is 25% stronger. 150 mana, 40 yd, 12 sec cooldown.",null,false]
+ ["Purification",5,6,3,null,"Your healing spells heal up to 10% more, and Healing Wave and Chain Heal cast up to 0.5 sec faster.",null,false],
+ ["Riptide",1,7,2,"Healing Way","Heals the target once right away and then for 445 over 15 sec, and Chain Heal on that target is 50% stronger. 150 mana, 40 yd, 8 sec cooldown.",null,false]
 ]}];
 const WARLOCK=[
 {name:"Affliction",t:[
@@ -682,7 +682,7 @@ const WARRIOR=[
  ["Improved Overpower",2,2,4,null,"Overpower gets up to +50% critical strike chance.",null,false],
  ["Anger Management",1,3,2,"Improved Tactical Mastery","In combat you generate 1 Rage every 3 sec, and you lose 30% less Rage out of combat.",null,false],
  ["Deep Wounds",3,3,3,"Improved Rend","Your critical strikes make the target bleed for up to 60% of your weapon's average damage over 12 sec.",null,false],
- ["Spearing Strike",1,4,1,null,"Battle Stance attack for 75% weapon damage, plus 75% more against Giants, Dragonkin and mounted targets (it also dismounts them). 15 Rage, instant, 20 sec cooldown.",null,false],
+ ["Spearing Strike",1,4,1,null,"Battle Stance attack for 75% weapon damage, plus 75% more against Giants, Dragonkin, mounted targets (it also dismounts them) and targets with a Physical damage absorb such as Ice Barrier or Power Word: Shield. Generates 15 Rage, instant, 15 sec cooldown.",null,false],
  ["Two-Handed Weapon Specialization",3,4,2,null,"Up to 6% more damage (2 / 4 / 6%) with two-handed melee weapons.",null,false],
  ["Impale",2,4,3,"Deep Wounds","Your abilities' critical strikes deal up to 20% more bonus damage.",null,false],
  ["Bloodthrill",2,5,1,null,"Main-hand hits on targets with your Rend have up to a 20% chance (10 / 20%) to enable Overpower.",null,false],
@@ -690,7 +690,7 @@ const WARRIOR=[
  ["Weaponmaster",5,5,3,null,"Bonus by weapon type, up to: Axe/Polearm +5% crit chance, Mace/Staff ignore 15% of target armor, Sword 5% chance for an extra attack.",null,false],
  ["Improved Slam",2,6,1,null,"Slam's cast time and global cooldown are up to 0.5 sec shorter and it doesn't interrupt or delay your melee swing. Its 15 sec cooldown is up to 5 sec shorter (2.5 / 5 sec).",null,false],
  ["Improved Hamstring",3,6,3,null,"Hamstring has up to a 15% chance to root the target for 5 sec. The root shares one diminishing-returns group with Entrapment, Counterattack, Improved Wing Clip and Frostbite.",null,false],
- ["Mortal Strike",1,7,2,"Sweeping Strikes","Weapon damage plus 85, and the target receives 50% less healing for 10 sec. 30 Rage, 6 sec cooldown.",null,false]
+ ["Mortal Strike",1,7,2,"Sweeping Strikes","150% weapon damage plus 85, and the target receives 50% less healing for 10 sec. 30 Rage, 6 sec cooldown.",null,false]
 ]},
 {name:"Fury",t:[
  ["Booming Voice",5,1,2,null,"Shouts cover up to 50% more area and cost up to 25% less Rage, and Piercing Howl costs up to 25% less Rage too.",null,false],
@@ -700,7 +700,7 @@ const WARRIOR=[
  ["Furious Precision",3,3,1,null,"Up to +10% hit chance with off-hand attacks.",null,false],
  ["Piercing Howl",1,3,2,null,"Enemies within 10 yd are Dazed: 50% slower for 6 sec. 10 Rage, instant.",null,false],
  ["Blood Craze",3,3,3,null,"After you take a critical hit, or a single hit for over 20% of your max health, you regenerate up to 3% of your health over 6 sec. The healing causes no threat and doesn't trigger while sitting.",null,false],
- ["Enrage",5,3,4,null,"When you are hit, a 30% chance to deal up to 10% more Physical damage for 12 sec.",null,false],
+ ["Enrage",5,3,4,null,"When you are hit, a 30% chance to deal up to 10% more Physical damage for 12 sec. When you are hit by a critical strike, a 100% chance to deal up to 25% more Physical damage for 12 sec instead.",null,false],
  ["Dual Wield Specialization",5,4,1,null,"Off-hand damage up to +25%, and off-hand attacks generate up to 50% more Rage.",null,false],
  ["Reckless Swings",1,4,2,null,"Costs 25% of your base health: your next 4 melee attacks within 8 sec generate 5 extra Rage each. 15 sec cooldown.",null,false],
  ["Improved Execute",2,4,4,null,"Execute costs up to 5 less Rage.",null,false],
@@ -715,7 +715,7 @@ const WARRIOR=[
 {name:"Protection",t:[
  ["Improved Bloodrage",2,1,1,null,"Bloodrage generates up to 50% more Rage.",null,false],
  ["Shield Specialization",5,1,2,null,"Up to +5% block chance, and up to a 100% chance to gain 5 Rage when you block.",null,false],
- ["Iron Will",5,1,3,null,"Stun and Fear effects on you are up to 15% shorter.",null,false],
+ ["Iron Will",3,1,3,null,"Stun and Fear effects on you are up to 15% shorter.",null,false],
  ["Anticipation",5,2,1,null,"Up to +20 Defense skill.",null,false],
  ["Improved Revenge",3,2,3,null,"Revenge deals up to 60% more damage.",null,false],
  ["Improved Thunder Clap",3,2,4,null,"Thunder Clap costs up to 6 less Rage.",null,false],

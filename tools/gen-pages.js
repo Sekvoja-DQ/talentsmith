@@ -213,7 +213,7 @@ for(const c of ORDER){const C=ctx.CLASSES[c],Cn=C.name,trees=C.trees;
   const ch=trees.flatMap(tr=>tr.t.filter(x=>x[7]).map(x=>`<tr><td>${ti(c,x[0])}</td><td class="n">${tr.name}</td><td class="new">${esc(x[6]||x[5])}</td></tr>`)).join('');
   const body=`<p class="crumb"><a href="./">Classes</a> › ${Cn}</p><h1><img src="../img/icons/class-${c}.webp" alt="">${Cn} in WoW Forever</h1>
 <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="color:var(--muted)">Specs:</span> ${specLinks}</p>
-<p style="margin-top:14px"><a class="btn" href="../calculator.html?c=${c}">${Cn} talent calculator</a> <a class="btn ghost" href="../?class=${Cn}#picker">Race picker</a></p>
+<p style="margin-top:14px"><a class="btn" href="../calculator.html?c=${c}">${Cn} talent calculator</a> <a class="btn ghost" href="../?class=${Cn}#picker">Race picker</a> <a class="btn ghost" href="${c}-changes.html" data-umami-event="class-changes-open" data-umami-event-class="${c}">${Cn} hotfix history</a></p>
 <h2>${Cn} builds</h2>${bl}
 <h2>Best race for each ${Cn} spec</h2><p class="lede">Top-scoring race from our racial scores: <span class="h">Horde</span> first, <span class="a">Alliance</span> below. Open the race picker for the full ranking and why.</p>
 <div class="tbl" tabindex="0" style="display:inline-block;max-width:100%"><table class="races"><thead><tr><th>Spec</th>${ctx.CTX.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${specs}</tbody></table></div>`;
@@ -567,7 +567,23 @@ const LOGCSS2=`.log .lns{display:flex;flex-direction:column;gap:5px}.log .ln{dis
  if(h!==idx)fs.writeFileSync(R+'index.html',h);}
 const log='<style>'+LOGCSS+LOGCSS2+'</style>'+readable(idx.slice(idx.indexOf('<ol class="log">'),idx.indexOf('</ol>')+5));
 fs.writeFileSync(R+'changes.html',page(false,'WoW Forever Hotfixes & Changes Tracker | Talentsmith','WoW Forever hotfixes and racial changes, checked against the live game, plus what is coming next.',
-`${phdr('changes','')}<h1>Hotfixes &amp; changes</h1><p class="lede">Live WoW Forever hotfixes and racial changes, newest first. The talent calculator includes every class hotfix up to Dec 15 (including the Dec 15 healer and Warrior tuning).</p>${wl}${log}`,'changes.html'));
+`${phdr('changes','')}<h1>Hotfixes &amp; changes</h1><p class="lede">Live WoW Forever hotfixes and racial changes, newest first. The talent calculator includes every class hotfix up to Dec 15 (including the Dec 15 healer and Warrior tuning).</p><p class="cmpgo" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="color:var(--muted)">Hotfix history by class:</span> ${ORDER.map(c=>`<a class="pill" href="classes/${c}-changes.html" data-umami-event="class-changes-open" data-umami-event-class="${c}">${esc(ctx.CLASSES[c].name)}</a>`).join(' ')}</p>${wl}${log}`,'changes.html'));
+// ---- per-class hotfix history (Dec 16 nightly): every class line of the change log, newest first. Preview entries are left out (their live version has its own entry).
+{const L=readable(idx.slice(idx.indexOf('<ol class="log">'),idx.indexOf('</ol>',idx.indexOf('<ol class="log">'))));
+ const days=L.split(/<li><details/).slice(1).map(d=>({t:(/<time>([^<]*)/.exec(d)||[])[1]||'',g:(/class="gist">([^<]*)/.exec(d)||[])[1]||'',d}));
+ const CHCSS=`.chd{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid #3b352f;display:flex;flex-direction:column;gap:16px;max-width:80ch}.chd>li{position:relative}.chd>li::before{content:"";position:absolute;left:-28px;top:7px;width:10px;height:10px;transform:rotate(45deg);background:var(--gold)}.chd time{font:800 17px var(--f-display);color:var(--gold-soft)}.chd .gist{display:block;color:var(--muted);font-size:15px;margin:2px 0 8px}.chd .lns{display:flex;flex-direction:column;gap:5px;color:#d8cfbf;overflow-wrap:anywhere}.chd .ln.sp:not(:first-child){margin-top:7px}.chd .spl{color:var(--gold-soft);font-weight:700}.chd em.up,.chd em.dn{font-style:normal;font-weight:700}.chd em.up{color:#6fd08c}.chd em.dn{color:#ff8571}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}`;
+ const chips=cur=>`<p class="chips"><span style="color:var(--muted)">Other classes:</span> ${ORDER.filter(x=>x!==cur).map(x=>`<a class="pill" href="${x}-changes.html">${esc(ctx.CLASSES[x].name)}</a>`).join(' ')}</p>`;
+ for(const c of ORDER){const Cn=ctx.CLASSES[c].name,re=new RegExp(`<li><b class="tg c-${c}">[^<]*</b>(<span class="lns">[\\s\\S]*?</span>)</li>`,'g');
+  const rows=days.filter(x=>!/preview/i.test(x.g)).map(x=>({...x,ls:[...x.d.matchAll(re)].map(m=>m[1])})).filter(x=>x.ls.length);
+  const n=rows.reduce((a,x)=>a+x.ls.reduce((b,l)=>b+(l.match(/class="ln/g)||[]).length,0),0);
+  const fn=`classes/${c}-changes.html`;urls.push(fn);
+  const body=`<style>${CHCSS}</style><p class="crumb"><a href="./">Classes</a> › <a href="${c}.html">${Cn}</a> › Hotfix history</p><h1><img src="../img/icons/class-${c}.webp" alt="">${Cn} hotfix history</h1>
+<p class="lede">Every ${Cn} talent and class change in WoW Forever since launch, newest first – ${rows.length} hotfix days, from Blizzard's official notes. The <a href="../calculator.html?c=${c}">${Cn} calculator</a> already includes all of them (checked up to ${HOTFIX.date}).</p>
+<p class="bpair" style="margin-top:14px"><a class="btn" href="../calculator.html?c=${c}">${Cn} talent calculator</a> <a class="btn ghost" href="${c}.html">${Cn} builds</a> <a class="btn ghost" href="../changes.html">All hotfixes</a></p>
+<ol class="chd">${rows.map(x=>`<li><time>${esc(x.t)}</time><span class="gist">${x.g}</span>${x.ls.join('')}</li>`).join('')}</ol>
+<p class="old" style="margin-top:22px">Changes that hit every class (raids, Stamina, world buffs) are on the <a href="../changes.html">full hotfix tracker</a>.</p>${chips(c)}`;
+  if(!rows.length)throw new Error('no change log lines for '+c);
+  fs.writeFileSync(R+fn,page(true,fit(`${Cn} Hotfix History – Every Change | WoW Forever`,`${Cn} Hotfix History – WoW Forever`),`Every WoW Forever ${Cn} talent and class change since launch, newest first: ${rows.length} hotfix days from Blizzard's notes, with the values that changed.`,body,fn));}}
 // ---- patch page: Nov 10 class hotfixes (EU live after the Nov 11 restart)
 // Review #27: calculator + builds buttons under every class table on patch pages (reuse on future patch pages)
 const patchCta=cls=>{const c=cls.toLowerCase();return `<p class="pcta"><a class="btn" href="calculator.html?c=${c}" data-umami-event="patch-class-calc" data-umami-event-class="${c}">Open ${cls} in the calculator →</a><a class="btn ghost" href="builds/#${c}" data-umami-event="patch-class-builds" data-umami-event-class="${c}">${cls} builds</a></p>`;};

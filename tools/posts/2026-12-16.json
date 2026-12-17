@@ -1,0 +1,45 @@
+{
+  "title": "December 16",
+  "kicker": "WoW Forever hotfix",
+  "meta": "Dec 16 hotfix · prepared Dec 17 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Fury Warrior",
+      "cls": "warrior",
+      "name": "Enrage",
+      "icon": "warrior-enrage",
+      "text": "Full 5-25% damage when you get crit"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Barrow Deeps bosses",
+      "text": "10-40% less health, softer hits"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Hyjal Summit bosses",
+      "text": "Wild King -60% HP, Battalion -40%"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Raid trash",
+      "text": "15% less health, 10% less melee"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Onyxia",
+      "text": "33% less health"
+    }
+  ],
+  "losers": [],
+  "noNerfsText": "Only the raid bosses got weaker",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 16 hotfix",
+    "body": "Almost nothing for classes this time, it's nearly all raid nerfs:\n\n- **Warrior** - Enrage wasn't giving the right damage bonus when you got crit, that's fixed. It's 5/10/15/20/25% now like it should be.\n- **Everyone** - trash in Barrow Deeps and Hyjal has 15% less health and 10% less melee damage. Most bosses lost 10-40% health, Wild King lost 60%, and most of their abilities hit softer. Onyxia has 33% less health.\n\nWinners: fury warriors and anyone raiding.\nLosers: nobody, no real nerfs this time.\n\nNone of the builds needed changing.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 16 hotfix: raid bosses lost up to 60% health, and Fury's Enrage works right now #wowforever #worldofwarcraft"
+}

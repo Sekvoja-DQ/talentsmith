@@ -1,0 +1,40 @@
+{
+  "title": "December 17",
+  "kicker": "WoW Forever hotfix",
+  "meta": "Dec 17 hotfix · prepared Dec 18 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Arcane Mage",
+      "cls": "mage",
+      "name": "Arcane Wrath + Counterspell",
+      "icon": "mage-arcane-wrath",
+      "text": "Now work with Arcane Subtlety"
+    },
+    {
+      "who": "Gnome",
+      "cls": "alliance",
+      "name": "Eureka!",
+      "icon": "r-eureka",
+      "text": "Now works with Arcane Wrath"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Herbs",
+      "text": "2x herbs per node, bonus Lotus chance"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Mana potions",
+      "text": "Drop twice as often"
+    }
+  ],
+  "losers": [],
+  "noNerfsText": "Only bug fixes for classes",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 17 hotfix",
+    "body": "Good one for anyone tired of farming consumables, classes only got small fixes:\n\n- **Mage** - Arcane Wrath works with Arcane Subtlety and the Gnome racial Eureka! now. Counterspell works with Arcane Subtlety too.\n- **Druid** - LotP and Moonkin Aura don't stack with the Camp Chair buff anymore, that was a bug.\n- **Warlock** - Rain of Fire's channel doesn't get faster with haste anymore, also a bug.\n- **Everyone** - herb nodes give 100% more herbs on average, high level herbs have a 1-3% chance for a bonus Black Lotus, and mana pots drop twice as often. Wild King's health nerf is 40%, the 60% from the day before was a typo.\n\nWinners: arcane mages, gnomes and whoever pays for the raid pots.\nLosers: nobody, no real nerfs this time.\n\nNone of the builds needed changing.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 17 hotfix: double herbs per node, more mana pots, and Arcane Wrath works with Arcane Subtlety #wowforever #worldofwarcraft"
+}

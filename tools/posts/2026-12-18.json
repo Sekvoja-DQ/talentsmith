@@ -1,20 +1,39 @@
 {
   "title": "December 18",
   "kicker": "WoW Forever hotfix",
-  "meta": "Dec 18 hotfix · prepared Dec 18 · only Blizzard-confirmed changes",
+  "meta": "Dec 18 hotfix, full list · prepared Dec 19 · only Blizzard-confirmed changes",
   "winners": [
+    {
+      "who": "Warrior",
+      "cls": "warrior",
+      "name": "Iron Will",
+      "icon": "warrior-iron-will",
+      "text": "Now really shortens fears and stuns"
+    },
     {
       "who": "Everyone",
       "cls": "all",
       "name": "Camping buffs",
       "text": "Class buffs don't remove them anymore"
+    },
+    {
+      "who": "Everyone",
+      "cls": "all",
+      "name": "Some set bonuses",
+      "text": "Now count for ranged attack power too"
+    },
+    {
+      "who": "Paladin + Warlock",
+      "cls": "all",
+      "name": "Missing level 40 riding",
+      "text": "Learn Apprentice Riding for free"
     }
   ],
   "losers": [],
-  "noNerfsText": "Just this one change",
+  "noNerfsText": "Only bug fixes for classes",
   "reddit": {
-    "title": "Calculator's updated for the Dec 18 hotfix",
-    "body": "Small one tonight, but your campfire finally survives the raid paladin:\n\n- **Everyone** - camping buffs don't get wiped anymore when someone gives you a similar buff. They drop to 0 while the other buff is up and come back when it runs out or you cancel it.\n- **Paladin** - Blizzard's example is Blessing of Wisdom on top of Mana Well. Any rank pauses Mana Well, even if your Wisdom is the weaker one, so a low rank can still cost people mana.\n\nWinners: everyone who sits down at a campfire before the pull.\nLosers: nobody, no real nerfs this time.\n\nNone of the builds needed changing.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+    "title": "Calculator's updated for the full Dec 18 hotfix list",
+    "body": "Turns out the camping buff fix was only part of it, the full Dec 18 list is out now:\n\n- **Warrior** - Iron Will wasn't shortening fears and stuns at all, that's fixed. So if you took it and still sat in full fears, it wasn't you.\n- **Paladin** and **Warlock** - if you did the level 40 class quest but never got Apprentice Riding, there's an NPC now that teaches it for free (Stormwind for Alliance, Orgrimmar for locks, Bandarion Keep for Forsaken paladins).\n- **Everyone** - some set bonuses with AP vs one enemy type weren't counting for ranged AP, fixed. Blizzard didn't say which sets. Camping buffs don't get wiped by class buffs anymore, and Shadowshard Fragments in Mara drop for the whole group.\n\nWinners: warriors with Iron Will, and anyone who kept losing their campfire buff.\nLosers: nobody, no real nerfs this time.\n\nNone of the builds needed changing.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
   },
-  "caption": "Dec 18 hotfix: class buffs don't wipe your camping buffs anymore #wowforever #worldofwarcraft"
+  "caption": "Dec 18 hotfix: Iron Will now really shortens fears and stuns, and camping buffs stay on #wowforever #worldofwarcraft"
 }

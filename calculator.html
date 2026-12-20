@@ -407,7 +407,7 @@ const ROGUE=[
  ["Venom",1,5,2,null,"Passive: Shank makes your poisons deal 30% more damage and apply 20% more often for 6 sec.",null,false],
  ["Improved Kidney Shot",2,5,3,null,"Targets stunned by your Kidney Shot take up to 10% more damage from your attacks and poisons.",null,false],
  ["Seal Fate",3,6,3,null,"Crits from combo-point abilities have up to a 100% chance (33 / 66 / 100%) to add an extra combo point.",null,false],
- ["Mutilate",1,7,2,"Venom","Dagger attack with both weapons for 100% weapon damage plus 40 per weapon, and 50% more damage to poisoned targets. Adds 2 combo points. 60 Energy.",null,false]
+ ["Mutilate",1,7,2,"Venom","Dagger attack with both weapons for 100% weapon damage plus 44 per weapon, and 50% more damage to poisoned targets. Adds 2 combo points. 60 Energy.",null,false]
 ]},
 {name:"Combat",t:[
  ["Coup de Grace",3,1,1,null,"Eviscerate deals up to 20% more damage (7 / 13 / 20%), and Death Mark deals up to 20% more and stores damage up to 20% faster.",null,false],
@@ -425,7 +425,7 @@ const ROGUE=[
  ["Aggression",3,4,4,null,"Sinister Strike and Eviscerate deal up to 30% more damage (10 / 20 / 30%).",null,false],
  ["Weapon Expertise",2,4,3,"Precision","Your attacks are up to 2% less likely to be dodged or parried.",null,false],
  ["Blade Flurry",1,5,2,null,"For 15 sec: +20% melee attack speed and your hits also strike a nearby enemy. 2 min cooldown.",null,false],
- ["Dual Wield Specialization",2,5,1,null,"Off-hand damage up to +50% (25 / 50%).",null,false],
+ ["Dual Wield Specialization",2,5,1,null,"Off-hand damage up to +100% (50 / 100%).",null,false],
  ["Hack and Slash",5,5,3,null,"Bonus by weapon type, up to: Axe/Sword 5% chance for an extra attack, Dagger/Fist +5% crit, Mace ignores 15% armor.",null,false],
  ["Flash of Steel",5,6,3,null,"Shank gives up to 15 extra Energy (3 per rank) and its cooldown is up to 2 sec shorter (0.4 sec per rank). Shank is the level-24 Rogue ability: an off-hand strike for 50% weapon damage that can't miss, 5 Energy, gives back 15 Energy, 10 sec cooldown.",null,false],
  ["Adrenaline Rush",1,7,2,"Blade Flurry","Doubles Energy regeneration for 15 sec. 5 min cooldown.",null,false]
@@ -556,7 +556,7 @@ const PRIEST=[
  ["Shadow Reach",2,2,4,null,"Offensive Shadow spells get up to 20% more range.",null,false],
  ["Improved Psychic Scream",2,3,2,"Blackout","Psychic Scream's cooldown is up to 4 sec shorter.",null,false],
  ["Mind Flay",1,3,3,null,"Channel: 63 Shadow damage over 3 sec and slows the target by 50%. 45 mana, 20 yd.",null,false],
- ["Improved Mind Flay",2,3,4,"Mind Flay","Each Mind Flay tick deals up to 25% more than the one before (18 / 25%).",null,false],
+ ["Improved Mind Flay",2,3,4,"Mind Flay","Each Mind Flay tick deals up to 35% more than the one before (18 / 35%).",null,false],
  ["Dark Inspiration",5,4,1,null,"Mind Blast and fully channeled Mind Flay raise your party's Spirit (and yours) by up to 15% for 10 sec.",null,false],
  ["Vampiric Embrace",1,4,2,null,"For 30 sec your party is healed for 10% of your Shadow spell damage on the target, and you for 20%; this healing cannot crit. 30 sec cooldown.",null,false],
  ["Shadow Weaving",3,4,3,null,"Your Shadow spells have up to a 100% chance to make the target take 3% more Shadow damage for 15 sec, stacking 5 times.",null,false],
@@ -814,7 +814,7 @@ const DRUID=[
  ["Nature's Splendor",1,3,3,"Nature's Majesty","Moonfire and Rejuvenation last 3 sec longer, Regrowth 6 sec and Insect Swarm 2 sec.",null,false],
  ["Insect Swarm",1,4,1,null,"A swarm deals 48 Nature damage over 12 sec and lowers the target's hit chance by 2%.",null,false],
  ["Vengeance",5,4,2,"Moon and Stars","Arcane and Nature spell crits deal up to 100% more bonus damage.",null,false],
- ["Improved Starfire",2,4,3,null,"Gives up to a 15% chance (8 / 15%). Blizzard's Nov 25 notes don't say what the chance does yet.",null,false],
+ ["Improved Starfire",2,4,3,null,"Starfire has up to a 15% chance to stun its target for 3 sec (8 / 15%).",null,false],
  ["Overgrowth",2,5,1,null,"Entangling Roots hits up to 2 more targets.",null,false],
  ["Nature's Grace",1,5,2,null,"After a non-periodic spell crit, your casts and global cooldown are 10% faster for 3 sec.",null,false],
  ["Eclipse",3,5,3,null,"Wrath makes your next 2 Starfires cast up to 0.5 sec faster (up to 4 charges, 15 sec), and Wrath always has up to +20% crit chance (7 / 13 / 20%).",null,false],
@@ -859,36 +859,36 @@ const DRUID=[
  ["Living Spirit",3,5,2,null,"Up to 15% more Spirit.",null,false],
  ["Improved Tranquility",2,5,4,null,"Tranquility causes up to 100% less threat and its cooldown is up to 60% shorter.",null,false],
  ["Improved Regrowth",5,6,3,"Improved Rejuvenation","Regrowth gets up to +50% critical effect chance.",null,false],
- ["Wild Growth",1,7,2,"Living Spirit","3 sec cast: heals the target and its party members within 43.5 yd of it for 336 over 7 sec, fast at first and slower later. 550 mana, 40 yd, 6 sec cooldown.",null,false]
+ ["Wild Growth",1,7,2,"Living Spirit","3 sec cast: heals the target and its party members within 43.5 yd of it for 280 over 7 sec, fast at first and slower later. 550 mana, 40 yd, 6 sec cooldown.",null,false]
 ]}];
 const CLASSES={
  paladin:{name:"Paladin",trees:PALADIN,
   lede:"The Paladin talent trees as they are in the live game: Holy, Protection and Retribution. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  hunter:{name:"Hunter",trees:HUNTER,
   lede:"The Hunter talent trees as they are in the live game: Beast Mastery, Marksmanship and Survival. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  priest:{name:"Priest",trees:PRIEST,
   lede:"The Priest talent trees as they are in the live game: Discipline, Holy and Shadow. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  shaman:{name:"Shaman",trees:SHAMAN,
   lede:"The Shaman talent trees as they are in the live game: Elemental, Enhancement and Restoration. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  warlock:{name:"Warlock",trees:WARLOCK,
   lede:"The Warlock talent trees as they are in the live game: Affliction, Demonology and Destruction. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  warrior:{name:"Warrior",trees:WARRIOR,
   lede:"The Warrior talent trees as they are in the live game: Arms, Fury and Protection. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  mage:{name:"Mage",trees:MAGE,
   lede:"The Mage talent trees as they are in the live game: Arcane, Fire and Frost. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."},
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."},
  druid:{name:"Druid",trees:DRUID,
   lede:"The Druid talent trees as they are in the live game: Balance, Feral Combat and Restoration. Tap a talent to see what every rank gives.",
   note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026; Balance updated for the Nov 25 hotfix."},
  rogue:{name:"Rogue",trees:ROGUE,
   lede:"The Rogue talent trees as they are in the live game: Assassination, Combat and Subtlety. Tap a talent to see what every rank gives.",
-  note:"Talent values checked against the live game client (build 1.60.1.70862) on Nov 9, 2026."}};
+  note:"Talent texts are the game's own tooltips (build 1.60.1.71346, Dec 14, 2026), plus Blizzard's hotfixes since."}};
 const SOON=[];
 const CORDER=["warrior","paladin","hunter","rogue","priest","shaman","mage","warlock","druid"];
 const CCOL={warrior:"#C69B6D",paladin:"#F48CBA",hunter:"#AAD372",rogue:"#FFF468",priest:"#FFFFFF",shaman:"#0070DD",mage:"#3FC7EB",warlock:"#8788EE",druid:"#FF7C0A"};
@@ -955,9 +955,9 @@ function synthOrder(){/* rebuild a legal spending order from point totals (old l
 function nextRowNote(ti){const s=treeSum(ti),maxRow=Math.max(...TREES[ti].t.map(x=>x[2]));
   if(s>=(maxRow-1)*5) return ' <em class="done">all rows open</em>';
   const r=Math.floor(s/5)+2; return ` <em>row ${r} at ${(r-1)*5}</em>`;}
-/* full in-game tooltips (preview): data/tips.json – game wording per rank, cost/range/cooldown line, notes */
+/* full in-game tooltips (live for everyone since Dec 20): data/tips.json – game wording per rank, cost/range/cooldown line, notes */
 var GT=null;
-if(document.documentElement.classList.contains("pv")){fetch("data/tips.json").then(r=>r.json()).then(j=>{GT=j;try{render();}catch(e){}}).catch(()=>{});}
+fetch("data/tips.json").then(r=>r.json()).then(j=>{GT=j;try{render();}catch(e){}}).catch(()=>{});
 function gtOf(x){return GT&&GT[cls]&&GT[cls][x[0]];}
 function gtRank(g,r){return Array.isArray(g.r)?g.r[r-1]:g.r.replace(/\{([^}]+)\}/g,(a,b)=>b.split("/")[r-1]);}
 function rankLines(x,r,short){const m=x[1],g=gtOf(x);

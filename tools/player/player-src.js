@@ -93,7 +93,7 @@ function mount(root,D,opt){opt=opt||{};if(window.TSMedia)TSMedia.css();
  const seek=q('input[type=range]');
  function compute(kk){P=D.trees.map(t=>t.t.map(()=>0));for(let j=0;j<kk;j++){const s=D.seq[j];P[s.t][s.i]=s.r;}}
  function nextNew(kk){const cur=kk>0?D.seq[kk-1]:null;for(let j=kk;j<N;j++){const s=D.seq[j];if(!cur||s.t!==cur.t||s.i!==cur.i)return s;}return null;}
- const txt=(s)=>{const x=nameOf(s.t,s.i);try{return rankText(x.x||"",s.r,x.m).t;}catch(e){return x.x||"";}};
+ const txt=(s)=>{const x=nameOf(s.t,s.i);if(Array.isArray(x.x))return x.x[s.r-1];if(/\{[^}]+\}/.test(x.x))return x.x.replace(/\{([^}]+)\}/g,(a,b)=>b.split("/")[s.r-1]);try{return rankText(x.x||"",s.r,x.m).t;}catch(e){return x.x||"";}};
  function paint(){compute(k);
   D.trees.forEach((t,ti)=>{let sum=0;t.t.forEach((x,i)=>{const r=P[ti][i];sum+=r;const n=nodeEl[ti][i];n.classList.toggle("some",r>0&&r<x.m);n.classList.toggle("max",r>=x.m);n.querySelector(".rk").textContent=r+"/"+x.m;});root.querySelector(`.tree[data-t="${ti}"] .th span`).textContent=sum;});
   const cur=k>0?D.seq[k-1]:null,nx=nextNew(k),act=cur?cur.t:(nx?nx.t:0);

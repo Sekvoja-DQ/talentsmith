@@ -1,0 +1,49 @@
+{
+  "title": "December 22",
+  "kicker": "WoW Forever patch",
+  "meta": "Dec 22 Mage tuning · US Dec 22, EU Dec 23 · only Blizzard-confirmed changes",
+  "winners": [
+    {
+      "who": "Arcane Mage",
+      "cls": "mage",
+      "name": "Arcane Wrath",
+      "icon": "mage-arcane-wrath",
+      "text": "Base damage +19%"
+    },
+    {
+      "who": "Arcane Mage",
+      "cls": "mage",
+      "name": "Arcane Blast",
+      "icon": "mage-arcane-blast",
+      "text": "Base damage +14%"
+    },
+    {
+      "who": "Arcane Mage",
+      "cls": "mage",
+      "name": "Arcane Missiles",
+      "icon": "mage-missile-barrage",
+      "text": "Base damage +13%"
+    },
+    {
+      "who": "Fire Mage",
+      "cls": "mage",
+      "name": "Fireball + Pyroblast",
+      "icon": "mage-pyroblast",
+      "text": "Hit +13% and +11%, burn unchanged"
+    },
+    {
+      "who": "Fire Mage",
+      "cls": "mage",
+      "name": "Scorch + Fire Blast",
+      "icon": "mage-improved-scorch",
+      "text": "Scorch +12%, Fire Blast +9%"
+    }
+  ],
+  "losers": [],
+  "noNerfsText": "Pure buffs, Frost stays the same",
+  "reddit": {
+    "title": "Calculator's updated for the Dec 22 mage buffs",
+    "body": "Mages finally got some love, Fire and Arcane only. Live in the US with today's maintenance, EU gets it tomorrow:\n\n- **Mage** - Arcane Wrath +19%, Arcane Blast +14%, Arcane Missiles +13%. Fireball +13% and Pyroblast +11% on the hit (the burn is the same), Scorch +12%, Fire Blast +9%. Frost didn't get anything, Blizzard says more mage changes are coming in January.\n\nWinners: arcane and fire mages, frostfire too.\nLosers: nobody, no real nerfs this time.\n\nNone of the builds needed changing. The calculator shows the new Pyroblast, Arcane Wrath and Arcane Blast damage as our math for now, until the exact game numbers are in.\n\nhttps://talentsmith.app/changes.html\n\nHow it differs: builds come with a leveling order you can watch as a short video, a race picker that scores every racial for your build, and each hotfix shows which talents and builds it touches. Free, no ads, no account. AI disclosure: yes – I use AI (Claude) to help write the site code and keep it updated after hotfixes. Talent numbers come from Blizzard hotfix posts and I review the builds myself."
+  },
+  "caption": "Dec 22 mage buffs: Arcane Wrath +19%, Arcane Blast +14%, Fireball +13% #wowforever #worldofwarcraft"
+}

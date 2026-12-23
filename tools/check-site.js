@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 8123;
+const TABS = Math.max(1, Math.min(4, require('os').cpus().length)); // pages checked at the same time
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.woff2': 'font/woff2' };
 const MISSING = '/does-not-exist';
 
@@ -34,7 +35,7 @@ async function run(pages, time) {
   if (time) await ctx.clock.install({ time: new Date(time) });
   await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort()); // analytics, APIs, fonts: offline
   const out = [];
-  for (const u of pages) {
+  const one = async (u, i) => {
     const pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push('JS ' + e.message));
     pg.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|status of 404/.test(m.text())) errs.push('console ' + m.text()); });
@@ -49,9 +50,11 @@ async function run(pages, time) {
       if (sw > iw) errs.push(`horizontal scroll ${sw}>${iw}`);
       winter = await pg.evaluate(() => [...document.scripts].some(s => /winter/.test(s.src)) || !!document.querySelector('.wfr,.worb,.rhat,.whw'));
     } catch (e) { errs.push('load ' + e.message); }
-    out.push({ u, errs: [...new Set(errs)], winter });
+    out[i] = { u, errs: [...new Set(errs)], winter };
     await pg.close();
-  }
+  };
+  let next = 0;
+  await Promise.all(Array.from({ length: TABS }, async () => { while (next < pages.length) { const i = next++; await one(pages[i], i); } }));
   await browser.close();
   return out;
 }

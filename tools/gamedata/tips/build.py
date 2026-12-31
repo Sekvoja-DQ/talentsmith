@@ -9,6 +9,7 @@ for t in OURS:
         for pat,rep in o.get('sub',[]):
             r=rep[i] if isinstance(rep,list) else rep
             txt=re.sub(pat,lambda m:r,txt,flags=re.S)
+        txt=re.sub(r'\|c[0-9A-Fa-f]{8}(.*?)\|r',r'\1',txt,flags=re.I)  # game colour codes
         txt=re.sub(r'\s+([.,])',r'\1',txt).strip()
         if not txt.endswith('.'): txt+='.'
         txt=txt.replace(' sec. becomes',' sec becomes')
